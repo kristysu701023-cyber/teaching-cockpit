@@ -220,43 +220,6 @@
   .u5-count b { color: var(--ans); font-size: 1.3rem; }
   @media (max-width: 640px) { .u5-stage { height: 320px; } .u5-face { width: 58px; height: 58px; } .u5-face > b { font-size: 1rem; } }
 /* U5_CSS_END */
-  /* YT_CSS_START */
-  .yt { container-type: inline-size; }
-  .yt-cover { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; cursor: pointer;
-              font: inherit; color: var(--ink); text-align: left; overflow: hidden;
-              background-color: var(--cbg);
-              background-image: linear-gradient(color-mix(in srgb, var(--c) 14%, transparent) 1px, transparent 1px),
-                                linear-gradient(90deg, color-mix(in srgb, var(--c) 14%, transparent) 1px, transparent 1px);
-              background-size: 4.5cqw 4.5cqw; }
-  .yt-cover::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2.6cqw; background: var(--c);
-                      border-bottom: 3px solid var(--pen); }
-  .yt-text { position: absolute; left: 5cqw; right: 31cqw; top: 7.5cqw; bottom: 6cqw; display: flex; flex-direction: column;
-             align-items: flex-start; gap: 2.2cqw; }
-  .yt-tag { font: 900 max(11px, 2.6cqw) var(--hand); color: #fff; background: var(--pen);
-            border-radius: 999px; padding: .25em 1em; letter-spacing: .08em; }
-  .yt-code { font-weight: 900; font-size: max(11px, 2.5cqw); color: var(--cink); line-height: 1.5;
-             background: #fff; border: 2px solid var(--c); border-radius: 999px; padding: .1em .9em; }
-  .yt-title { margin-top: 1cqw; font: 900 max(19px, 6cqw)/1.25 var(--hand); color: var(--ink); text-wrap: balance; }
-  .yt-title.long { font-size: max(16px, 4.8cqw); }
-  .yt-title mark { background: linear-gradient(transparent 62%, var(--hl) 62%); color: inherit; padding: 0 .05em;
-                   -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  .yt-play { margin-top: auto; display: inline-flex; align-items: center; gap: .55em;
-             font: 900 max(14px, 3.1cqw) var(--hand); color: var(--ink); }
-  .yt-play i { display: grid; place-items: center; width: 2.6em; height: 2.6em; border-radius: 50%; background: var(--c);
-               border: 3px solid var(--pen); box-shadow: 3px 3px 0 var(--pen); transition: transform .15s, box-shadow .15s; }
-  .yt-play i::after { content: ""; margin-left: .22em; border-style: solid; border-width: .62em 0 .62em 1em;
-                      border-color: transparent transparent transparent #fff; }
-  .yt-cover:hover .yt-play i, .yt-cover:focus-visible .yt-play i { transform: translate(-2px,-2px) scale(1.06); box-shadow: 5px 5px 0 var(--pen); }
-  .yt-cover:focus-visible { outline: 4px solid var(--hl); outline-offset: -6px; }
-  .yt-mascot { position: absolute; right: 3cqw; bottom: 0; width: 27cqw; height: auto; pointer-events: none;
-               filter: drop-shadow(3px 4px 0 rgba(0,0,0,.12)); }
-  .yt-say { position: absolute; right: 30cqw; bottom: 34cqw; font: 900 2.6cqw var(--hand); background: #fff;
-            border: 2.5px solid var(--pen); border-radius: 1em; padding: .35em .8em; white-space: nowrap; }
-  .yt-say::after { content: ""; position: absolute; right: -.7em; top: 55%; border: .4em solid transparent;
-                   border-left: .7em solid var(--pen); border-right: 0; }
-  @container (max-width: 480px) { .yt-say, .yt-tag { display: none; } .yt-text { top: 7cqw; right: 27cqw; gap: 1.5cqw; }
-                                  .yt-title.long { font-size: 15px; } .yt-play i { width: 2.2em; height: 2.2em; } }
-/* YT_CSS_END */
 </style>
 </head>
 <body>
@@ -370,7 +333,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="zf_VzO5O-Nk" data-title="數4-6（1）乘法數字謎 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：乘法數字謎"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數4-6（1）</span><span class="yt-title"><mark>乘法數字謎</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/zf_VzO5O-Nk?rel=0" title="數4-6（1）乘法數字謎 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>乘法數字謎：先從個位下手</li><li><i class="sq"></i> × 7 的個位是 6</li><li>只有 7 × 8 ＝ 56 → <i class="sq"></i> 是 8</li><li>428 × 7 ＝ 2996（第一行部分積）</li><li>積是 243<i class="sq"></i>6，大約兩萬四千三百多</li><li>428 × 50 ＝ 21400；428 × 60 ＝ 25680 太大</li><li>十位是 5 → 428 × 57</li><li>428 × 5 ＝ 2140（往左移一格寫）</li><li>2996 ＋ 21400 ＝ 24396</li><li>答案：428 × 57 ＝ 24396 ✓</li></ol>
       <div class="ending"><p class="final">答案：428 × 57 ＝ 24396</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -390,7 +354,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="3mHTLOTfP4I" data-title="數4-6（2）除法數字謎 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：除法數字謎"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數4-6（2）</span><span class="yt-title"><mark>除法數字謎</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/3mHTLOTfP4I?rel=0" title="數4-6（2）除法數字謎 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>除法數字謎：從最後一步往回推</li><li>最後相減等於 0 → 上下兩個數一樣</li><li>十位是 2、個位是 9 → 兩個數都是 <i class="sq"></i>29</li><li><i class="sq"></i>29 是「除數 × 7」算出來的</li><li>7 × <i class="sq"></i> 的個位是 9 → 只有 7 × 7 ＝ 49</li><li>除數是 47，47 × 7 ＝ 329</li><li>9 是移下來的 → 被除數個位是 9</li><li>前面的 32 是第一次相減的餘數</li><li>個位：4 − <i class="sq"></i> ＝ 2 → <i class="sq"></i> 是 2</li><li>47 的倍數中，只有 47 × 6 ＝ 282 合格</li><li>商是 67；282 ＋ 32 ＝ 314</li><li>被除數是 3149</li><li>驗算：47 × 67 ＝ 3149 ✓</li></ol>
       <div class="ending"><p class="final">答案：3149 ÷ 47 ＝ 67</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -417,7 +382,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="vJlCqK4m_Xs" data-title="數4-5 精熟四、5 雙數列對應相減巧算 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：雙數列對應相減巧算"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數4-5 精熟四、5</span><span class="yt-title"><mark>雙數列對應相減巧算</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/vJlCqK4m_Xs?rel=0" title="數4-5 精熟四、5 雙數列對應相減巧算 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>利用加法交換律，將後面括號反寫成 (888 ＋ 886 ＋ 884 ＋ …… ＋ 2)</li><li>去括號並兩兩對應相減：(8888 − 888) ＋ (8886 − 886) ＋ …… ＋ (8002 − 2)</li><li>每一對相減的結果全部都是 8000</li><li>看後面括號的偶數 2、4、……、888，共有 888 ÷ 2 ＝ 444 個數（前面括號也剛好 444 個數）</li><li>總和 ＝ 8000 × 444 ＝ 3552000</li></ol>
       <div class="ending"><p class="final">答案：3552000</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -443,7 +409,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="3pEpf_lrRM0" data-title="數4-5 精熟四、6 八個一組週期加減巧算 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：八個一組週期加減巧算"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數4-5 精熟四、6</span><span class="yt-title"><mark>八個一組週期加減巧算</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/3pEpf_lrRM0?rel=0" title="數4-5 精熟四、6 八個一組週期加減巧算 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>觀察符號規律：4 個加、4 個減，每 8 個數分成 1 組</li><li>每組兩兩配對相減：(2008−2004)＋(2007−2003)＋(2006−2002)＋(2005−2001) ＝ 4＋4＋4＋4 ＝ 16</li><li>每一組的結果全部固定都是 16（最後一組 8＋7＋6＋5−4−3−2−1 也是 16）</li><li>從 2008 到 1 共 2008 個數，共有 2008 ÷ 8 ＝ 251 組</li><li>總和 ＝ 16 × 251 ＝ 4016</li></ol>
       <div class="ending"><p class="final">答案：4016</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -474,7 +441,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="FZFnaH5Q-7w" data-title="數4-6 資優二、5 二次分配律巧算 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：二次分配律巧算"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數4-6 資優二、5</span><span class="yt-title"><mark>二次分配律巧算</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/FZFnaH5Q-7w?rel=0" title="數4-6 資優二、5 二次分配律巧算 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>第一次分配律（前兩項抽 119、後兩項抽 31）：(1726 − 226) × 119 ＋ (1726 − 226) × 31</li><li>括號內剛好等於 1500 → 1500 × 119 ＋ 1500 × 31</li><li>第二次分配律（抽出 1500）：1500 × (119 ＋ 31) ＝ 1500 × 150</li><li>15 × 15 ＝ 225，再補上三個 0 → 225000</li></ol>
       <div class="ending"><p class="final">答案：225000</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -507,7 +475,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="kjdBEPBhBKs" data-title="數4-6 資優二、6 倍數變形＋分配律巧算 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：倍數變形＋分配律巧算"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數4-6 資優二、6</span><span class="yt-title"><mark>倍數變形＋分配律巧算</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/kjdBEPBhBKs?rel=0" title="數4-6 資優二、6 倍數變形＋分配律巧算 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>觀察倍數關係：99999 ＝ 33333 × 3；66666 ＝ 33333 × 2</li><li>用乘法結合律改寫：33333 × (3×27) − 33333 × 51 ＋ 33333 × (2×35)</li><li>化簡得：33333 × 81 − 33333 × 51 ＋ 33333 × 70</li><li>用乘法分配律抽出 33333：33333 × (81 − 51 ＋ 70) ＝ 33333 × 100 ＝ 3333300</li></ol>
       <div class="ending"><p class="final">答案：3333300</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -540,7 +509,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="j-iEl5Yv5JY" data-title="數4-7 資優三、1 襪子雙重優惠（3雙140＋買十送一） 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：襪子雙重優惠（3雙140＋買十送一）"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數4-7 資優三、1</span><span class="yt-title long"><mark>襪子雙重優惠（3雙140＋買十送一）</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/j-iEl5Yv5JY?rel=0" title="數4-7 資優三、1 襪子雙重優惠（3雙140＋買十送一） 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>先盡量買「3 雙 140 元」：800 ÷ 140 ＝ 5（組）…… 100（元）</li><li>5 組共有 5 × 3 ＝ 15（雙）</li><li>剩下的 100 元單買：100 ÷ 49 ＝ 2（雙）…… 2（元）</li><li>實際付錢買了 15 ＋ 2 ＝ 17（雙）</li><li>開幕買十送一：17 ÷ 10 ＝ 1 …… 7 → 送 1 雙（買不到 20 雙，最多送 1 雙）</li><li>總計：17 ＋ 1 ＝ 18（雙）</li></ol>
       <div class="ending"><p class="final">答案：18 雙</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -574,7 +544,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="RA_S_kDkAnc" data-title="數4-7 資優三、2 甲乙丙的錢（和倍＋內部給錢） 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：甲乙丙的錢（和倍＋內部給錢）"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數4-7 資優三、2</span><span class="yt-title long"><mark>甲乙丙的錢（和倍＋內部給錢）</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/RA_S_kDkAnc?rel=0" title="數4-7 資優三、2 甲乙丙的錢（和倍＋內部給錢） 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>乙給甲 36 元，兩人總和 528 元不變；後來乙是甲的 5 倍，共 1 ＋ 5 ＝ 6 份</li><li>後來的甲 ＝ 528 ÷ 6 ＝ 88（元）</li><li>原本的甲 ＝ 88 − 36 ＝ 52（元）</li><li>原本的乙 ＝ 528 − 52 ＝ 476（元）（驗算：476−36＝440，440÷88＝5 倍 ✓）</li><li>丙 ＝ (52 ＋ 28) × 3 ＝ 80 × 3 ＝ 240（元）</li></ol>
       <div class="ending"><p class="final">答案：甲 52 元、乙 476 元、丙 240 元</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -600,7 +571,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="39tym2DeSpY" data-title="數4-7 資優三、4 醉漢進 5 步退 2 步問題 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：醉漢進 5 步退 2 步問題"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數4-7 資優三、4</span><span class="yt-title long"><mark>醉漢進 5 步退 2 步問題</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/39tym2DeSpY?rel=0" title="數4-7 資優三、4 醉漢進 5 步退 2 步問題 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>1 個循環共走 5 ＋ 2 ＝ 7（步），實際前進 5 − 2 ＝ 3（步）</li><li>最後一次到家後不再退 2 步，先扣掉最後最多前進的 5 步：180 − 5 ＝ 175（步）</li><li>175 ÷ 3 ＝ 58 …… 1（58 循環前進 174 步，再進 5 步只到 179 步還沒到家，仍須退 2 步）</li><li>因此需要 58 ＋ 1 ＝ 59 個完整循環，到達 59 × 3 ＝ 177（步）</li><li>最後再前進 180 − 177 ＝ 3（步）即到家，總步數 ＝ 59 × 7 ＋ 3 ＝ 416（步）</li></ol>
       <div class="ending"><p class="final">答案：416 步</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -626,7 +598,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="b7ZnMAGwXAI" data-title="數4-7 ★素養新試界 大冠練書法宣紙問題（104 會考） 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：大冠練書法宣紙問題（104 會考）"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數4-7 ★素養新試界</span><span class="yt-title long"><mark>大冠練書法宣紙問題（104 會考）</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/b7ZnMAGwXAI?rel=0" title="數4-7 ★素養新試界 大冠練書法宣紙問題（104 會考） 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>無論從星期幾開始，每連續 7 天共寫 1＋2＋3＋4＋5＋6＋7 ＝ 28（張）</li><li>5 月 1 日到 5 月 30 日共 30 天：30 ÷ 7 ＝ 4（週）…… 2（天）</li><li>4 週共寫 28 × 4 ＝ 112（張），要超過 120 張，多出的 2 天總和必須 ＞ 120 − 112 ＝ 8（張）</li><li>檢查連續 2 天（5/29＋5/30）：週四＋週五＝9、週五＋週六＝11、週六＋週日＝13（均 ＞ 8 ✓）</li><li>週日＋週一 ＝ 7＋1 ＝ 8（剛好 120 張，未超過 ✗）；其餘皆 ＜ 8</li><li>故 5 月 30 日可能為星期五、星期六或星期日</li></ol>
       <div class="ending"><p class="final">答案：星期五、星期六或星期日</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -731,7 +704,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="6nHzObx_3eU" data-title="數5-5 展開圖：哪兩條邊會重合？ 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：展開圖：哪兩條邊會重合？"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數5-5 填充題 第 3 題</span><span class="yt-title long"><mark>展開圖：哪兩條邊會重合？</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/6nHzObx_3eU?rel=0" title="數5-5 展開圖：哪兩條邊會重合？ 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>這是 2-2-2 階梯型展開圖。先摺相鄰的直角：同一個轉角的兩條邊會碰在一起。</li><li>依序摺好後，最上排左邊那一格的左邊（邊 A）會和最下排左邊那一格的底邊重合，也就是邊 B。</li><li>可以用紙剪下來摺摺看驗證。</li></ol>
       <div class="ending"><p class="final">答案：B</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -751,7 +725,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="5yAJfB1ZeEg" data-title="數5-5 展開圖：A 點會碰到誰？ 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：展開圖：A 點會碰到誰？"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數5-5 填充題 第 4 題</span><span class="yt-title long"><mark>展開圖：A 點會碰到誰？</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/5yAJfB1ZeEg?rel=0" title="數5-5 展開圖：A 點會碰到誰？ 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>中間一排 4 格會圍成正方體的 4 個側面，第 1 格和第 4 格相鄰。</li><li>上面那一格摺成頂面，它的左邊會貼到第 4 格的上邊，遠邊會貼到第 3 格的上邊。</li><li>A 點是這兩條邊的交點，對應到第 3、4 格上邊的交點，也就是 C 點。</li></ol>
       <div class="ending"><p class="final">答案：C</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -770,7 +745,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="3vWHcWmn5nI" data-title="數5-6 階梯積木的表面積 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：階梯積木的表面積"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數5-6 應用題 第 8 題</span><span class="yt-title"><mark>階梯積木的表面積</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/3vWHcWmn5nI?rel=0" title="數5-6 階梯積木的表面積 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>由 6 個方向看：上、下各看到 4×4=16 個面。</li><li>前、後、左、右各看到 1+2+3+4=10 個面。</li><li>共 16×2+10×4=72 個小正方形面，每面 2×2=4 平方公分。</li><li>表面積 =72×4=288（平方公分）。</li></ol>
       <div class="ending"><p class="final">答案：288 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -789,7 +765,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="-_i1bBFrWpw" data-title="數5-7 挖了三個洞的正方體 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：挖了三個洞的正方體"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數5-7 應用題 第 2 題</span><span class="yt-title"><mark>挖了三個洞的正方體</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/-_i1bBFrWpw?rel=0" title="數5-7 挖了三個洞的正方體 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>外表面：30×30×6−10×10×6=5400−600=4800。</li><li>每個洞穿過中心時，中間 10×10×10 的部分是三個洞共用的空間，沒有牆。</li><li>每個洞剩兩段長 10 公分的通道，每段有 4 面牆：10×10×4×2=800，三個洞共 800×3=2400。</li><li>表面積 =4800+2400=7200（平方公分）。</li></ol>
       <div class="ending"><p class="final">答案：7200 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -809,7 +786,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="yoGLjHGwjzY" data-title="數5-7 一個頂點三個面的數字和 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：一個頂點三個面的數字和"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數5-7 應用題 第 5 題</span><span class="yt-title"><mark>一個頂點三個面的數字和</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/yoGLjHGwjzY?rel=0" title="數5-7 一個頂點三個面的數字和 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>找相對面：57↔21、65↔73、38↔50。</li><li>交於同一頂點的三個面，一定是從每一組相對面各取一個。</li><li>每組取大的：57+73+50=180。</li></ol>
       <div class="ending"><p class="final">答案：180</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -828,7 +806,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="JLSLclyaf8w" data-title="數5-8 由展開圖求體積 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：由展開圖求體積"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數5-8 應用題 第 7 題</span><span class="yt-title"><mark>由展開圖求體積</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/JLSLclyaf8w?rel=0" title="數5-8 由展開圖求體積 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>設長方體三邊為甲、乙、丙。由展開圖：甲+乙=8、甲+丙=12、乙+丙=10。</li><li>三式相加：(甲+乙+丙)×2=30，甲+乙+丙=15。</li><li>甲 =15−10=5、乙 =15−12=3、丙 =15−8=7。</li><li>體積 =5×3×7=105（cm³）。</li></ol>
       <div class="ending"><p class="final">答案：105 cm³</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -847,7 +826,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="vFpz9JENZMg" data-title="數5-8 拿掉 8 塊小正方體 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：拿掉 8 塊小正方體"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數5-8 應用題 第 9 題</span><span class="yt-title"><mark>拿掉 8 塊小正方體</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/vFpz9JENZMg?rel=0" title="數5-8 拿掉 8 塊小正方體 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>原來表面積 =4×4×6=96。</li><li>拿掉前面一條 2 格寬、4 格高的小正方體：前面少 8 個面、上面少 2 個、下面少 2 個。</li><li>凹槽露出新的面：後牆 8 個、左右兩邊牆各 4 個，共 16 個。</li><li>表面積 =96−8−2−2+16=100（平方公分）。</li></ol>
       <div class="ending"><p class="final">答案：100 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -866,7 +846,8 @@
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
-    <div class="yt" data-yt="zhmMCLdND64" data-title="數5-8 塗色長方體切成小正方體 解題影片"><button type="button" class="yt-cover" aria-label="播放解題影片：塗色長方體切成小正方體"><span class="yt-text"><span class="yt-tag">▶ 解題影片</span><span class="yt-code">數5-8 專題討論 第 1 題</span><span class="yt-title"><mark>塗色長方體切成小正方體</mark></span><span class="yt-play"><i></i>按我播放</span></span><span class="yt-say">一起來破案！</span><img class="yt-mascot" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"></button></div>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/zhmMCLdND64?rel=0" title="數5-8 塗色長方體切成小正方體 解題影片"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>塗 1 面（上）：6×5=30 個。</li><li>塗 2 面（上、下）：30×2=60 個。</li><li>塗 3 面（上、下、右）：上、下各 5×5=25，右面中間 5×2=10，共 25×2+10=60 個。</li><li>塗 4 面（上、下、左、右）：上、下各 4×5=20，左、右各 5×2=10，共 20×2+10×2=60 個。</li><li>全部共 30+60+60+60=210（個）。</li><li>「最多」是指選擇塗哪幾面：塗 1 面選最大的 6×5 面、塗 2 面選相對的上下兩面，只塗一面的小正方體才會最多（就是圖中的塗法）。</li></ol>
       <div class="ending"><p class="final">答案：210 個</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
@@ -1143,19 +1124,5 @@
 })();
 </script>
 <!-- U5_JS_END -->
-<!-- YT_JS_START -->
-<script>
-document.querySelectorAll(".yt-cover").forEach(function (b) {
-  b.addEventListener("click", function () {
-    var box = b.parentNode, f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.yt + "?rel=0&autoplay=1&playsinline=1";
-    f.title = box.dataset.title;
-    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    f.setAttribute("allowfullscreen", "");
-    box.replaceChild(f, b);
-  });
-});
-</script>
-<!-- YT_JS_END -->
 </body>
 </html>
