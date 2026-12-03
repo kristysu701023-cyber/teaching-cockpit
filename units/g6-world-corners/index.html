@@ -30,6 +30,14 @@
     @media (max-width: 560px) { .sort-card { grid-template-columns: 1fr; } }
     .why { display: none; color: var(--chalk); background: #fff8e6; border-radius: 8px; padding: 8px 12px; }
     .done .why { display: block; }
+    .ref-wrap { margin-top: 6px; }
+    .ref-btn { display: inline-flex; align-items: center; gap: 6px; background: #f5efe2; border: 1.5px dashed #b9995a; color: #5b4620; border-radius: 999px; padding: 5px 14px; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+    .ref-btn.locked { opacity: .62; cursor: not-allowed; background: #f3f1ec; border-color: #c8c2b6; color: #7a7468; }
+    .ref-btn:not(.locked):hover, body.teacher .ref-btn:hover { background: #fff3d1; border-style: solid; }
+    body.teacher .ref-btn.locked { opacity: 1; cursor: pointer; background: #fff3d1; border-color: #c8961e; border-style: solid; color: #4a3508; }
+    .ref-body { display: none; margin-top: 8px; background: #fff8e6; border-left: 4px solid #e0a82e; border-radius: 8px; padding: 10px 14px; color: var(--chalk); font-size: .92rem; line-height: 1.65; }
+    .ref-wrap.open .ref-body { display: block; }
+    .ref-note { font-size: .82rem; color: var(--chalk-dim); margin-top: 6px; }
     .m-text { width: 100%; min-height: 84px; font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--board-2); color: var(--chalk); resize: vertical; }
     .m-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .m-status { color: var(--chalk-dim); }
@@ -253,15 +261,46 @@
           } else if (it.type === 'open') {
             st.text = h('textarea', 'm-text');
             st.text.placeholder = '寫下你的想法';
-            st.text.oninput = update;
             card.appendChild(st.text);
+            var refs = it.refs || (it.why ? [it.why] : null);
+            if (refs && refs.length) {
+              var minLen = it.minLen || 8;
+              var rw = h('div', 'ref-wrap'), rb = h('button', 'ref-btn locked'), rbody = h('div', 'ref-body');
+              rb.type = 'button';
+              rbody.innerHTML = '<b>參考想法：</b><br>' + refs.map(function (r) { return '▸ ' + r; }).join('<br>') +
+                '<div class="ref-note">沒有標準答案，你的真實想法和這些不一樣也很好，具體說出理由最重要。</div>';
+              st.syncRef = function () {
+                var isT = document.body.classList.contains('teacher');
+                var unlocked = isT || box.classList.contains('done') || st.text.value.trim().length >= minLen;
+                rb.classList.toggle('locked', !unlocked);
+                if (rw.classList.contains('open')) rb.textContent = '▾ 收起參考想法';
+                else if (isT) rb.textContent = '▸ 公布參考想法';
+                else if (unlocked) rb.textContent = '▸ 看看參考想法';
+                else rb.textContent = '▸ 看看參考想法（先寫滿 ' + minLen + ' 個字，或交卷後解鎖）';
+              };
+              rb.onclick = function () {
+                var isT = document.body.classList.contains('teacher');
+                var unlocked = isT || box.classList.contains('done') || st.text.value.trim().length >= minLen;
+                if (!unlocked) { st.text.focus(); return; }
+                rw.classList.toggle('open');
+                st.syncRef();
+              };
+              rw.appendChild(rb); rw.appendChild(rbody);
+              card.appendChild(rw);
+              st.refWrap = rw;
+              st.syncRef();
+            }
+            st.text.oninput = function () { update(); if (st.syncRef) st.syncRef(); };
           }
-          var why = h('div', 'why');
-          why.innerHTML = it.why || '';
-          if (it.why) card.appendChild(why);
+          if (it.type !== 'open' && it.why) {
+            var why = h('div', 'why');
+            why.innerHTML = it.why;
+            card.appendChild(why);
+          }
           box.appendChild(card);
           states.push(st);
         });
+        new MutationObserver(function () { states.forEach(function (st) { if (st.syncRef) st.syncRef(); }); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
         function answered(st) {
           var it = st.it;
@@ -334,7 +373,8 @@
             if (ok !== null) { graded++; if (ok) right++; st.card.classList.add(ok ? 'ok' : 'bad'); }
           });
           box.classList.add('done');
-          score.textContent = graded ? '答對 ' + right + ' / ' + graded + ' 題' + (right === graded ? '，全部答對！' : '，紅色的地方看看正確答案和解說，再想一想。') : '看看下面的參考答案。';
+          states.forEach(function (st) { if (st.syncRef) st.syncRef(); });
+          score.textContent = graded ? '答對 ' + right + ' / ' + graded + ' 題' + (right === graded ? '，全部答對！' : '，紅色的地方看看正確答案和解說，再想一想。') : '已完成作答，可以點開各題的「看看參考想法」對照看看。';
           btn.textContent = '重新作答';
           stampDone(id);
         }
@@ -345,10 +385,11 @@
             if (st.bank) {
               st.card.querySelectorAll('.blank').forEach(function (z) { z.classList.remove('right', 'wrong'); });
               shuffle(Array.prototype.slice.call(st.card.querySelectorAll('.chip-d'))).forEach(function (c) { c.classList.remove('right', 'wrong', 'sel'); st.bank.appendChild(c); });
-            } else if (st.it.type === 'open') { st.text.readOnly = false; }
+            } else if (st.it.type === 'open') { st.text.readOnly = false; if (st.refWrap) st.refWrap.classList.remove('open'); }
             else { st.pick = []; st.btns.forEach(function (b) { b.disabled = false; b.className = 'g-btn'; }); }
           });
           box.classList.remove('done');
+          states.forEach(function (st) { if (st.syncRef) st.syncRef(); });
           score.textContent = '';
           btn.textContent = '交卷看答案';
           update();
@@ -443,7 +484,11 @@
           ['破洞、發霉的鞋', 1]
         ], why: '要能包住雙腳、防護沙蚤，又適合當地環境。拖鞋、涼鞋會露出腳；高跟鞋、雨鞋不適合當地走路和天氣。' },
         { type: 'choice', q: '捐鞋之前，一定要先做什麼？', opts: ['想到就馬上寄出', '丟進舊衣回收箱', '交給學校老師', '先上官網，確認「開放寄送期間」'], a: 3, why: '不要隨時寄送！在開放期間外寄去的鞋沒有人處理，反而造成麻煩。' },
-        { type: 'open', q: '你鞋櫃裡用不到的一雙鞋，可能開啟別人的希望。我可以怎麼做？', why: '例如：整理鞋櫃，挑出還能穿的包鞋綁好，等官網開放時和家人一起寄出；把舊鞋救命的故事告訴同學。' }
+        { type: 'open', q: '你鞋櫃裡用不到的一雙鞋，可能開啟別人的希望。我可以怎麼做？', refs: [
+          '實際整理捐贈：回家和家人一起整理鞋櫃，挑出沒有破洞、還能穿的平底包鞋或運動鞋刷乾淨、成雙綁好，先上「舊鞋救命」官網確認開放寄送期間再寄出。',
+          '分享倡議行動：把沙蚤病與「為什麼一定要捐包鞋、不能隨時亂寄」的知識分享給同學和家人，邀大家在募集期間一起響應。',
+          '日常惜物行動：平時好好愛惜自己穿的每一雙鞋，買新鞋前先想一想「是需要還是想要」，減少資源浪費。'
+        ] }
       ], ['assets/ans2_step30.jpg', 'assets/ans2_donate.jpg']),
 
       horn: mission('horn', [
@@ -476,7 +521,11 @@
           ['捐出狀態良好的二手鞋或衣物', 1], ['支持公益計畫', 1],
           ['把世界的角落的故事告訴家人朋友', 2], ['和同學分享舊鞋救命的故事', 2]
         ], why: '幫助別人也能讓自己快樂，微小的改變，就能點亮世界的角落。' },
-        { type: 'open', q: '身為小學生的你，能為世界的角落做些什麼？寫下一件你這個星期就能做到的事。' }
+        { type: 'open', q: '身為小學生的你，能為世界的角落做些什麼？寫下一件你這個星期就能做到的事。', refs: [
+          '珍惜糧食與水資源：這星期每天把營養午餐和家裡的飯菜吃乾淨不浪費，洗手刷牙隨手關緊水龍頭。',
+          '負責任的消費習慣：翻看自己衣服上的產地標籤認識它從哪裡來，好好愛惜衣物、不盲目追逐快時尚亂買用不到的東西。',
+          '傳遞故事發揮影響力：今天回家把東非舊鞋救命、非洲之角旱災或孟加拉尤努斯社會企業的故事說給家人聽，讓更多人關心世界。'
+        ] }
       ], ['assets/ans5_citizen.jpg'])
     };
     Cockpit.renderUnit({
@@ -569,15 +618,34 @@
     /* 標題已經有「第幾站」，拿掉框架自動加的 1. 2. 編號 */
     document.querySelectorAll('.cp-section h2, .pills .pill').forEach(function (n) { n.textContent = n.textContent.replace(/^\d+\.\s*/, ''); });
     function mmss(t) { return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
-    function addVideo(secId, ytId, start, title, questions, end) {
+    var videoRefSyncs = [];
+    new MutationObserver(function () { videoRefSyncs.forEach(function (fn) { fn(); }); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    function attachVideoAnswers(qBox, answers) {
+      if (!qBox || !answers || !answers.length) return;
+      var rw = document.createElement('div'); rw.className = 'ref-wrap';
+      var rb = document.createElement('button'); rb.className = 'ref-btn'; rb.type = 'button';
+      var rbody = document.createElement('div'); rbody.className = 'ref-body';
+      rbody.innerHTML = '<b>參考答案與想法：</b><br>' + answers.map(function (a, i) { return (i + 1) + '. ' + a; }).join('<br>');
+      function sync() {
+        var isT = document.body.classList.contains('teacher');
+        rb.textContent = rw.classList.contains('open') ? '▾ 收起參考答案' : (isT ? '▸ 公布「邊看邊想」參考答案' : '▸ 先自己想一想，點開看參考答案');
+      }
+      rb.onclick = function () { rw.classList.toggle('open'); sync(); };
+      rw.appendChild(rb); rw.appendChild(rbody);
+      qBox.appendChild(rw);
+      videoRefSyncs.push(sync);
+      sync();
+    }
+    function addVideo(secId, ytId, start, title, questions, end, answers) {
       var sec = document.getElementById(secId), task = sec && Array.prototype.filter.call(sec.querySelectorAll('h3'), function (t) { return t.textContent === '動手操作'; })[0];
       if (!task) return;
       var wrap = document.createElement('div');
       wrap.innerHTML = '<h3>影片時間：' + title + (end ? '（播放 ' + mmss(start) + '–' + mmss(end) + '）' : '') + '</h3><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0' + (start ? '&start=' + start : '') + (end ? '&end=' + end : '') + '" title="' + title + '" loading="lazy" allowfullscreen></iframe></div>' +
         (questions ? '<div class="m-item" style="margin-top:10px"><div class="m-q">邊看邊想</div><div>' + questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('<br>') + '</div></div>' : '');
+      attachVideoAnswers(wrap.querySelector('.m-item'), answers);
       while (wrap.firstChild) sec.insertBefore(wrap.firstChild, task);
     }
-    /* 最後的延伸影片：補上摘要、邊看邊想和教師版答案 */
+    /* 最後的延伸影片：補上摘要、邊看邊想和可收合參考答案 */
     (function () {
       var v = document.getElementById('video'); if (!v) return;
       var h2 = v.querySelector('h2'); if (h2) h2.textContent = '延伸影片：舊鞋救命創辦人楊右任的故事';
@@ -585,19 +653,73 @@
       box.innerHTML = '<div class="m-item" style="margin-bottom:10px"><div class="m-q">影片摘要（約 3 分鐘）</div><div>只讀到國中、曾在澳洲街頭塗鴉被警察追的楊右任，因為遇見一位曾混過幫派的牧師而改變人生。他在部落格貼出一張募鞋海報，號召了 20 萬人響應，發起「舊鞋救命」。走進非洲後，他發現問題環環相扣，很多人過著赤貧的生活，需要水井、學校和診所。臺灣的一點點資源，到了非洲就能帶來很大的改變。</div></div>';
       v.insertBefore(box.firstChild, vw);
       box.innerHTML = '<div class="m-item" style="margin-top:10px"><div class="m-q">邊看邊想</div><div>1. 楊右任年輕時是什麼樣的人？是誰改變了他？<br>2. 舊鞋救命一開始做什麼？後來發現非洲還需要什麼？<br>3. 發完鞋子，孩子們隔天又光著腳，為什麼？<br>4. 跟著楊右任去非洲當志工的年輕人，住在哪裡？他們有什麼改變？</div></div>' +
-        '<div class="teacher-only teacher-box"><div class="label">教學提示</div><ul><li>延伸影片參考答案：1. 只讀到國中，被送出國後在街頭塗鴉、被警察追；在澳洲遇到一位曾混過幫派、全身刺青的牧師，看見自己想要的生活，牧師鼓勵他回臺灣幫助迷失的年輕人。2. 先幫村民治療被沙蚤侵害的腳、發鞋給貧困的孩子；幾個月後發現問題環環相扣，還需要水井、學校和診所。3. 媽媽們把鞋子收起來，要留到半個月後的聖誕節當禮物，她們從沒想過能送孩子這麼好的禮物。4. 住在貧窮的村落，不住高級飯店；很多志工的生命因此改變，有人後來成為國際救援工作者。</li></ul></div>';
+        '<div class="teacher-only teacher-box"><div class="label">教學提示</div><ul><li>延伸影片參考答案已同步收入上方「邊看邊想」按鈕，教師模式下可直接點開投影。</li></ul></div>';
+      attachVideoAnswers(box.querySelector('.m-item'), [
+        '只讀到國中，出國後曾在街頭塗鴉被警察追；在澳洲遇見一位曾混過幫派的牧師，牧師鼓勵他回臺灣幫助年輕人，改變了他的人生。',
+        '一開始幫村民治療沙蚤、發鞋給孩子；走進當地幾個月後發現問題環環相扣，還需要乾淨水井、學校教室和診所。',
+        '當地家人把鞋子珍貴地收起來，想留到半個月後的聖誕節當成送給孩子人生最好的禮物。',
+        '志工直接住在貧困村落裡而不是住高級飯店；許多人的生命因此改變，後來投入國際人道救援工作。'
+      ]);
       while (box.firstChild) v.appendChild(box.firstChild);
     })();
-    addVideo('sec1', '3b49PIRb9G8', 197, '東非動物大遷徙', ['東非大裂谷是怎麼形成的？它讓這裡的草原有什麼好處？', '每年七月，為什麼兩百萬隻牛羚和斑馬要從坦尚尼亞走到肯亞？什麼時候再回來？', '斑馬、牛羚、瞪羚怎麼「輪流」吃同一片草？', '遷徙路上最危險的難關是什麼？'], 579);
-    addVideo('sec2', 'oyr18hd2Ouk', 191, '沒有鞋子穿的東非孩子', ['影片裡五歲的男孩和三歲的弟弟，腳發生了什麼事？為什麼會這樣？', '舊鞋救命的診所怎麼治療沙蚤？以前的方法和現在有什麼不同？', '得了沙蚤病，孩子和媽媽的生活會受到什麼影響？', '為什麼送的一定要是包鞋？'], 550);
-    addVideo('sec3', 'b9FibGg-crA', 0, '一雙鞋 一口活水（公視《獨立特派員》2024）', ['沙蚤會帶給感染的人，還有上學的孩子什麼困擾？', '什麼樣的鞋子才適合捐？哪些鞋子反而會造成麻煩？', '為什麼舊鞋救命除了送鞋，還要蓋水井？', '在挖不到水的索馬利蘭，舊鞋救命和法國社會企業家挖的人工湖，怎麼幫助當地？']);
-    addVideo('sec4', 'PZbUL2kO96M', 28, '40 年大旱襲非洲之角（寰宇新聞 2022）', ['聯合國兒童基金會的官員說，大約有多少人的生活受到威脅？他們遇到哪些困難？', '除了「不下雨」，還有哪些原因讓非洲之角的糧食問題更嚴重？', '世界糧食計畫署估計，受災人數可能會從多少人增加到多少人？', '旱災對哪一群人的影響最深？醫院院長看到了什麼情形？'], 116);
-    addVideo('sec4', 'VNkJLPPDXuk', 0, '世界糧食計畫署獲諾貝爾和平獎（TVBS 2020）', ['2020 年諾貝爾和平獎頒給了哪一個組織？它為什麼能得獎？', '影片說 2020 年全球的糧食供應遇到哪些危機？請說出兩個。', '沙漠蝗蟲在東非造成什麼影響？', '影片裡說「如果能結束戰爭，就能結束飢餓」，你覺得戰爭和飢餓有什麼關係？'], 177);
-    addVideo('sec5', '0fQ4bZKbY48', 0, '快時尚把孟加拉的河流染黑（TVBS 2023）', ['孟加拉的成衣工廠為什麼要像陀螺一樣「不停生產再生產」？', '做衣服會怎樣汙染孟加拉的河流？', '如果大家都少買衣服、工廠減少生產，孟加拉的工廠和工人可能會怎樣？你覺得該怎麼兼顧？', '我們洗衣服時，合成纖維衣服會對海洋造成什麼影響？'], 230);
-    addVideo('sec5', 'vy2P8xbz9pQ', 0, '鐵與血之歌：拆船工人 片段一（國家地理雜誌 2015）', ['全世界的舊船，為什麼常常送到孟加拉拆？', '一艘船大約用幾年就要回收？孟加拉每年大約拆多少艘船？', '拆船有哪些步驟？拆下來的鋼板最後變成什麼？', '拆船工人會遇到哪些危險？哪一種工作最危險？為什麼？'], 166);
-    addVideo('sec5', 'vy2P8xbz9pQ', 226, '鐵與血之歌：拆船工人 片段二', ['關心拆船工人的人，希望怎麼改善拆船業？'], 270);
-    addVideo('sec5', 'ekMHlrSrTgk', 0, '尤努斯：我的目標是把貧窮送進博物館（遠見雜誌 2019）', ['尤努斯在哪一年創立鄉村銀行？他在哪一年得到諾貝爾和平獎？', '孟加拉的村子一開始遇到什麼衛生問題？尤努斯怎麼一步一步解決？', '尤努斯說「慈善」有什麼限制？「社會企業」的錢有什麼不一樣？', '巴黎奧運的選手村，比賽結束後打算給誰住？', '尤努斯想創造的「三零世界」，是哪三個零？', '「把貧窮送進博物館」是什麼意思？'], 308);
-    addVideo('sec5', 'eP1vqnBGUVM', 0, '孟加拉的彩繪人力車（民視 2023）', ['孟加拉的人力車上都畫了些什麼？', '人力車在孟加拉人的生活中扮演什麼角色？', '為什麼老藝術家擔心人力車彩繪會消失？'], 88);
+    addVideo('sec1', '3b49PIRb9G8', 197, '東非動物大遷徙', ['東非大裂谷是怎麼形成的？它讓這裡的草原有什麼好處？', '每年七月，為什麼兩百萬隻牛羚和斑馬要從坦尚尼亞走到肯亞？什麼時候再回來？', '斑馬、牛羚、瞪羚怎麼「輪流」吃同一片草？', '遷徙路上最危險的難關是什麼？'], 579, [
+      '約 3000 萬年前板塊運動撕裂陸地形成大裂谷；火山帶來的礦物讓土壤肥沃、水草豐美。',
+      '熱帶莽原乾溼季分明：七月乾季坦尚尼亞草枯水少，動物往北走到肯亞找水和草，十一月雨季前再南返，順時針繞行約 3000 公里。',
+      '斑馬先吃最上層較硬的長草，牛羚接著吃下層嫩草，等新草長出來再由後方的瞪羚吃。',
+      '渡過馬拉河——河裡有飢餓的尼羅鱷埋伏。'
+    ]);
+    addVideo('sec2', 'oyr18hd2Ouk', 191, '沒有鞋子穿的東非孩子', ['影片裡五歲的男孩和三歲的弟弟，腳發生了什麼事？為什麼會這樣？', '舊鞋救命的診所怎麼治療沙蚤？以前的方法和現在有什麼不同？', '得了沙蚤病，孩子和媽媽的生活會受到什麼影響？', '為什麼送的一定要是包鞋？'], 550, [
+      '腳趾和腳底嚴重腫脹潰爛（沙蚤病），因為從沒穿過鞋，沙蚤從赤腳鑽進皮膚寄生。',
+      '先洗淨雙腳，再泡進專用藥水約 3 分鐘殺死沙蚤；以前只能用刀片或針挖出蟲卵非常疼痛，現在泡藥水溫和許多。',
+      '痛到無法走路，孩子沒辦法上學，家人也沒辦法工作；嚴重感染時甚至可能截肢。',
+      '涼鞋、拖鞋會露出腳趾，擋不住沙蚤；必須穿包住整隻腳的包鞋並配合衛生教育才能預防。'
+    ]);
+    addVideo('sec3', 'b9FibGg-crA', 0, '一雙鞋 一口活水（公視《獨立特派員》2024）', ['沙蚤會帶給感染的人，還有上學的孩子什麼困擾？', '什麼樣的鞋子才適合捐？哪些鞋子反而會造成麻煩？', '為什麼舊鞋救命除了送鞋，還要蓋水井？', '在挖不到水的索馬利蘭，舊鞋救命和法國社會企業家挖的人工湖，怎麼幫助當地？'], null, [
+      '沙蚤鑽進皮膚吃肉產卵讓手腳變形劇痛，孩子上學常因羞恥躲起來、無法專心讀書。',
+      '耐穿、沒有脫膠裂開的平底包鞋與運動鞋才適合；拖鞋、破損發霉或久放氧化一捏就碎的鞋只能當垃圾，反而耗費救援經費處理。',
+      '沒有乾淨水源，孩子喝了與動物共用的混濁髒水仍會生病喪命；蓋水井能減少疾病，也省下每天走兩三公里取水的時間去上學。',
+      '索馬利蘭往下挖兩百公尺也找不到地下水，因此改用多道石頭過濾與人工湖集水壩留住雨水，供牲畜飲用與灌溉牧草，讓乾涸土地恢復生機。'
+    ]);
+    addVideo('sec4', 'PZbUL2kO96M', 28, '40 年大旱襲非洲之角（寰宇新聞 2022）', ['聯合國兒童基金會的官員說，大約有多少人的生活受到威脅？他們遇到哪些困難？', '除了「不下雨」，還有哪些原因讓非洲之角的糧食問題更嚴重？', '世界糧食計畫署估計，受災人數可能會從多少人增加到多少人？', '旱災對哪一群人的影響最深？醫院院長看到了什麼情形？'], 116, [
+      '約 2000 萬人；面臨嚴重缺糧、營養不良、缺水、牲畜死亡、失去收入，甚至被迫跨國逃難。',
+      '沙漠蝗蟲吃光農作物，加上國際戰爭導致全球糧價與油價飆漲、救援捐款減少。',
+      '受災人數可能從 1400 萬人惡化增加到 2000 萬人。',
+      '對兒童（特別是五歲以下幼兒）影響最深；醫院裡住滿了嚴重營養不良的孩子。'
+    ]);
+    addVideo('sec4', 'VNkJLPPDXuk', 0, '世界糧食計畫署獲諾貝爾和平獎（TVBS 2020）', ['2020 年諾貝爾和平獎頒給了哪一個組織？它為什麼能得獎？', '影片說 2020 年全球的糧食供應遇到哪些危機？請說出兩個。', '沙漠蝗蟲在東非造成什麼影響？', '影片裡說「如果能結束戰爭，就能結束飢餓」，你覺得戰爭和飢餓有什麼關係？'], 177, [
+      '聯合國世界糧食計畫署（WFP）；因為它致力對抗全球飢餓，並防止飢餓被當作戰爭武器，促進衝突地區和平。',
+      '全球疫情、極端氣候天災（水災、野火）、沙漠蝗蟲肆虐（任選兩個即可）。',
+      '龐大蝗蟲群把農作物與牧草吃光，嚴重威脅當地人民的糧食與生計。',
+      '參考想法：戰爭會破壞農田與道路、讓農民無法耕種、救援物資送不進去，甚至有人故意切斷糧食當武器；所以和平是消除飢餓的關鍵。'
+    ]);
+    addVideo('sec5', '0fQ4bZKbY48', 0, '快時尚把孟加拉的河流染黑（TVBS 2023）', ['孟加拉的成衣工廠為什麼要像陀螺一樣「不停生產再生產」？', '做衣服會怎樣汙染孟加拉的河流？', '如果大家都少買衣服、工廠減少生產，孟加拉的工廠和工人可能會怎樣？你覺得該怎麼兼顧？', '我們洗衣服時，合成纖維衣服會對海洋造成什麼影響？'], 230, [
+      '快時尚利潤極低，當地工廠面對國際大品牌缺乏議價能力，只能靠大量接單生產維持營運。',
+      '染整布料使用大量水與化學染料，未經妥善處理排入河川，把整條河染黑發臭。',
+      '直接停買會讓工人失業；兼顧的做法是工廠改用永續再生布料與環保製程，消費者則「買少一點、選好一點、穿久一點」。',
+      '洗滌合成纖維衣物時會脫落微小塑膠纖維，順著廢水流進海洋停留數百年，進入海洋食物鏈。'
+    ]);
+    addVideo('sec5', 'vy2P8xbz9pQ', 0, '鐵與血之歌：拆船工人 片段一（國家地理雜誌 2015）', ['全世界的舊船，為什麼常常送到孟加拉拆？', '一艘船大約用幾年就要回收？孟加拉每年大約拆多少艘船？', '拆船有哪些步驟？拆下來的鋼板最後變成什麼？', '拆船工人會遇到哪些危險？哪一種工作最危險？為什麼？'], 166, [
+      '因為當地工資非常低廉，且環保與安全法規較寬鬆。',
+      '一艘船約使用 25～30 年淘汰；孟加拉每年拆解約 150～200 艘巨型舊船。',
+      '先把舊船衝上沙灘，切割後趁退潮用絞盤把巨大鋼板拖上岸，再切小塊送進工廠熔煉成建築用鋼筋。',
+      '工人缺乏防護裝備、每天工作長達 16 小時，會吸入石綿與毒煙或被鋼板砸傷；最危險的是進入船艙內部切割，容易遇到殘留毒氣或可燃氣體爆炸。'
+    ]);
+    addVideo('sec5', 'vy2P8xbz9pQ', 226, '鐵與血之歌：拆船工人 片段二', ['關心拆船工人的人，希望怎麼改善拆船業？'], 270, [
+      '要求船隻送往孟加拉前必須先清除船上所有有毒物質，並停止在開放海灘上直接拆船，保護工人安全與海洋環境。'
+    ]);
+    addVideo('sec5', 'ekMHlrSrTgk', 0, '尤努斯：我的目標是把貧窮送進博物館（遠見雜誌 2019）', ['尤努斯在哪一年創立鄉村銀行？他在哪一年得到諾貝爾和平獎？', '孟加拉的村子一開始遇到什麼衛生問題？尤努斯怎麼一步一步解決？', '尤努斯說「慈善」有什麼限制？「社會企業」的錢有什麼不一樣？', '巴黎奧運的選手村，比賽結束後打算給誰住？', '尤努斯想創造的「三零世界」，是哪三個零？', '「把貧窮送進博物館」是什麼意思？'], 308, [
+      '1976 年創立鄉村銀行（格萊珉銀行），2006 年獲頒諾貝爾和平獎。',
+      '村民沒有廁所容易傳染疾病；他先提供「廁所小額貸款」，發現市售太貴後乾脆成立社會企業用成本價製造平價衛生廁所。',
+      '慈善捐款花出去就沒了，只能用一次；社會企業解決社會問題後資金會回收，同一筆錢能不斷循環幫助更多人。',
+      '改造成社會住宅，提供給無家可歸與弱勢居民居住。',
+      '零貧窮、零失業、零淨碳排放。',
+      '參考想法：希望未來世界上再也沒有人受貧窮所苦，以後的孩子只能去博物館裡認識「原來以前人類曾經有過貧窮」。'
+    ]);
+    addVideo('sec5', 'eP1vqnBGUVM', 0, '孟加拉的彩繪人力車（民視 2023）', ['孟加拉的人力車上都畫了些什麼？', '人力車在孟加拉人的生活中扮演什麼角色？', '為什麼老藝術家擔心人力車彩繪會消失？'], 88, [
+      '用鮮豔色彩手繪電影明星、建築、花鳥圖騰，連車輪細框都畫滿圖案。',
+      '幾十年來是居民最主要的日常交通工具，也是孟加拉城市街頭的文化象徵（2023 年列入聯合國非物質文化遺產）。',
+      '因為汽機車與捷運越來越普及，加上手繪一塊車布價格高昂，願意花錢請師傅手繪的人越來越少。'
+    ]);
 
     /* 課堂討論：老師按卡片逐一翻開答案，答案不畫在簡報圖上，方便日後修改 */
     function addReveal(secId, title, groups) {

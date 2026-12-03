@@ -30,6 +30,14 @@
     @media (max-width: 560px) { .sort-card { grid-template-columns: 1fr; } }
     .why { display: none; color: var(--chalk); background: #fff8e6; border-radius: 8px; padding: 8px 12px; }
     .done .why { display: block; }
+    .ref-wrap { margin-top: 6px; }
+    .ref-btn { display: inline-flex; align-items: center; gap: 6px; background: #f5efe2; border: 1.5px dashed #b9995a; color: #5b4620; border-radius: 999px; padding: 5px 14px; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+    .ref-btn.locked { opacity: .62; cursor: not-allowed; background: #f3f1ec; border-color: #c8c2b6; color: #7a7468; }
+    .ref-btn:not(.locked):hover, body.teacher .ref-btn:hover { background: #fff3d1; border-style: solid; }
+    body.teacher .ref-btn.locked { opacity: 1; cursor: pointer; background: #fff3d1; border-color: #c8961e; border-style: solid; color: #4a3508; }
+    .ref-body { display: none; margin-top: 8px; background: #fff8e6; border-left: 4px solid #e0a82e; border-radius: 8px; padding: 10px 14px; color: var(--chalk); font-size: .92rem; line-height: 1.65; }
+    .ref-wrap.open .ref-body { display: block; }
+    .ref-note { font-size: .82rem; color: var(--chalk-dim); margin-top: 6px; }
     .why .fame { margin: 4px 0 8px; padding-left: 1.2em; }
     .why .fame li { margin: 4px 0; }
     .why .works { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; max-width: 760px; }
@@ -319,15 +327,46 @@
           } else if (it.type === 'open') {
             st.text = h('textarea', 'm-text');
             st.text.placeholder = '寫下你的想法';
-            st.text.oninput = update;
             card.appendChild(st.text);
+            var refs = it.refs || (it.why ? [it.why] : null);
+            if (refs && refs.length) {
+              var minLen = it.minLen || 8;
+              var rw = h('div', 'ref-wrap'), rb = h('button', 'ref-btn locked'), rbody = h('div', 'ref-body');
+              rb.type = 'button';
+              rbody.innerHTML = '<b>參考想法：</b><br>' + refs.map(function (r) { return '▸ ' + r; }).join('<br>') +
+                '<div class="ref-note">沒有標準答案，你的真實想法和這些不一樣也很好，具體說出理由最重要。</div>';
+              st.syncRef = function () {
+                var isT = document.body.classList.contains('teacher');
+                var unlocked = isT || box.classList.contains('done') || st.text.value.trim().length >= minLen;
+                rb.classList.toggle('locked', !unlocked);
+                if (rw.classList.contains('open')) rb.textContent = '▾ 收起參考想法';
+                else if (isT) rb.textContent = '▸ 公布參考想法';
+                else if (unlocked) rb.textContent = '▸ 看看參考想法';
+                else rb.textContent = '▸ 看看參考想法（先寫滿 ' + minLen + ' 個字，或交卷後解鎖）';
+              };
+              rb.onclick = function () {
+                var isT = document.body.classList.contains('teacher');
+                var unlocked = isT || box.classList.contains('done') || st.text.value.trim().length >= minLen;
+                if (!unlocked) { st.text.focus(); return; }
+                rw.classList.toggle('open');
+                st.syncRef();
+              };
+              rw.appendChild(rb); rw.appendChild(rbody);
+              card.appendChild(rw);
+              st.refWrap = rw;
+              st.syncRef();
+            }
+            st.text.oninput = function () { update(); if (st.syncRef) st.syncRef(); };
           }
-          var why = h('div', 'why');
-          why.innerHTML = it.why || '';
-          if (it.why) card.appendChild(why);
+          if (it.type !== 'open' && it.why) {
+            var why = h('div', 'why');
+            why.innerHTML = it.why;
+            card.appendChild(why);
+          }
           box.appendChild(card);
           states.push(st);
         });
+        new MutationObserver(function () { states.forEach(function (st) { if (st.syncRef) st.syncRef(); }); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
         function answered(st) {
           var it = st.it;
@@ -402,7 +441,8 @@
             if (ok !== null) { graded++; if (ok) right++; st.card.classList.add(ok ? 'ok' : 'bad'); }
           });
           box.classList.add('done');
-          score.textContent = graded ? '答對 ' + right + ' / ' + graded + ' 題' + (right === graded ? '，全部答對！' : '，紅色的地方看看正確答案和解說，再想一想。') : '看看下面的參考答案。';
+          states.forEach(function (st) { if (st.syncRef) st.syncRef(); });
+          score.textContent = graded ? '答對 ' + right + ' / ' + graded + ' 題' + (right === graded ? '，全部答對！' : '，紅色的地方看看正確答案和解說，再想一想。') : '已完成作答，可以點開各題的「看看參考想法」對照看看。';
           btn.textContent = '重新作答';
           stampDone(id);
         }
@@ -413,11 +453,12 @@
             if (st.bank) {
               st.card.querySelectorAll('.blank').forEach(function (z) { z.classList.remove('right', 'wrong'); });
               shuffle(Array.prototype.slice.call(st.card.querySelectorAll('.chip-d'))).forEach(function (c) { c.classList.remove('right', 'wrong', 'sel'); st.bank.appendChild(c); });
-            } else if (st.it.type === 'open') { st.text.readOnly = false; }
+            } else if (st.it.type === 'open') { st.text.readOnly = false; if (st.refWrap) st.refWrap.classList.remove('open'); }
             else if (st.it.type === 'grid') { st.boxes.forEach(function (b) { b.disabled = false; }); }
             else { st.pick = []; st.btns.forEach(function (b) { b.disabled = false; b.className = 'g-btn'; }); }
           });
           box.classList.remove('done');
+          states.forEach(function (st) { if (st.syncRef) st.syncRef(); });
           score.textContent = '';
           btn.textContent = '交卷看答案';
           update();
@@ -460,7 +501,11 @@
           ['女生柔弱需要被保護，男生才應該當勇敢的英雄', 1],
           ['男生應該強勢當領導者，女生應該溫順配合', 2]
         ], why: '廣告、卡通、偶像劇看久了，容易讓人以為「男生女生本來就該這樣」。你還看過哪些不同的例子？可以寫進學習單表格裡！' },
-        { type: 'open', q: '有人只因為個性或興趣跟別人不一樣，就被說「不像男生」或「不像女生」。你認為被這樣評論的人可能有什麼感受？這樣的評論公平嗎？', why: '參考方向：可能覺得難過、丟臉、想隱藏真正的自己。「像不像」的標準是社會和文化給的，會隨時代改變；每個人的個性和興趣都應該被尊重，所以這樣的評論並不公平。' }
+        { type: 'open', q: '有人只因為個性或興趣跟別人不一樣，就被說「不像男生」或「不像女生」。你認為被這樣評論的人可能有什麼感受？這樣的評論公平嗎？', refs: [
+          '感受與公平性：被這樣說的人可能會覺得很委屈、尷尬或受傷，甚至不敢表現真正的自己；這樣的評論不公平，因為興趣和個性本來就不該用性別來限制。',
+          '文化與時代角度：所謂「像男生、像女生」只是社會習慣貼上的刻板標籤，會隨時代改變；溫柔的男生、勇敢愛運動的女生都一樣值得被尊重。',
+          '換位思考角度：如果我喜歡畫畫或打球卻一直被別人挑剔「不像某個性別」，我也會覺得被框住很不自在，所以不該這樣評論別人。'
+        ] }
       ]),
 
       traits: mission('traits', [
@@ -497,7 +542,11 @@
         { type: 'vote', q: '你選的這句話，限制了誰？', opts: ['男生', '女生', '男生和女生都有'], why: '參考方向：「男生不能哭」讓男生不敢表達情緒；「女生要文靜」讓女生不敢大聲發言。仔細想想，很多話其實男生女生都被限制了：男生不能做的事，常常就變成「只有女生該做」。' },
         { type: 'grid', q: '家事小表：這些家事，現在家裡誰在做？在「現在誰在做」打勾（可以複選），再在「我可以幫忙」打勾。', head: '家事', rows: ['煮飯（買飯）', '洗碗', '洗衣服、晾衣服', '倒垃圾', '打掃家裡'], cols: ['男性家人', '女性家人', '我', '我可以幫忙'], why: '沒有標準答案，勾選結果不會存起來，也不會傳出去。每個家庭的分工都不一樣，重點是看看自己可以多幫忙哪些事。' },
         { type: 'vote', q: '看完你的家事小表，我發現：', opts: ['大多是女性家人在做', '大多是男性家人在做', '大家一起做'], why: '沒有標準答案。家是大家的，家事也是；不管現在是誰在做，我都可以從「我可以幫忙」的那幾項開始。' },
-        { type: 'open', q: '請你為家裡設計一張「公平的家事分工表」：你會考慮哪些因素？為什麼「每個人做一樣多」不一定公平？', why: '參考方向：公平不等於平均，要考慮每個人的時間、體力、擅長的事和整潔標準；大家都不喜歡的工作可以輪流；孩子也要依能力分擔；看見別人的付出、記得說謝謝（影片 1:14–1:22）。' }
+        { type: 'open', q: '請你為家裡設計一張「公平的家事分工表」：你會考慮哪些因素？為什麼「每個人做一樣多」不一定公平？', refs: [
+          '考慮時間與體力：如果某位家人當天工作或上課特別晚、身體不舒服，硬要每個人做完全一樣多的家事反而不體貼；依時間和體力彈性調整才真正公平。',
+          '考慮擅長項目與輪流制：可以依每個人擅長的事分工（如有人擅長煮飯、有人擅長收納），而大家都不喜歡的工作（如倒垃圾、刷浴室）就排班輪流做。',
+          '溝通共識與互相感謝：每個人的乾淨標準不同，先一起討論出全家的共識，小學生也依能力分擔，並且看見家人的付出、常說謝謝。'
+        ] }
       ]),
 
       careers: mission('careers', [
@@ -526,8 +575,15 @@
         { type: 'choice', q: '影片（同工不同酬）：兩個小孩做的工作一樣嗎？拿到的糖果呢？', opts: ['女生做得比較多，所以拿比較多', '兩人做一樣的工作，女生拿到的糖果卻比較少', '男生做得比較多，所以拿比較多', '兩人都沒有拿到糖果'], a: 1, why: '影片 0:24–1:30：兩人都把藍球、紅球分好，女生的糖果卻比較少，原因只是「因為妳是女生」。' },
         { type: 'choice', q: '影片：「同工不同酬」是什麼意思？', opts: ['做不同的工作，拿不同的薪水', '做一樣的工作，卻因為性別拿到不一樣的薪水', '工作越久，薪水越高', '老闆喜歡誰就多給誰'], a: 1, why: '影片 0:12–0:50：很多國家已經規定性別歧視違法，但同工不同酬的問題還是常常發生。' },
         { type: 'choice', q: '影片：知道原因後，男生怎麼說、怎麼做？', opts: ['覺得自己比較厲害，拿多一點是應該的', '說「她跟我一樣厲害，應該拿一樣多」，把糖果分成一樣多', '什麼都沒說', '把自己的糖果全部吃掉'], a: 1, why: '影片 1:36–2:27：孩子們都覺得「這樣不公平」、「女生沒有理由拿的比男生少」，主動把糖果分成一樣多。' },
-        { type: 'open', q: '吳媽媽說：「我只有一件事做對了，就是沒有去阻止他。」如果媽媽當初阻止了，結果可能會怎樣？為什麼大人的態度這麼重要？', why: '參考方向：他可能會放棄自己的天分，世界就少了一位設計師；大人的支持或反對，會影響孩子敢不敢做自己（影片 4:21–4:29）。' },
-        { type: 'open', q: '我將來想從事什麼職業？這個職業需要哪些特質？有哪些特質，我可以向其他性別的人學習？', why: '參考方向：特質要和職業有關，例如醫師需要細心、耐心、冷靜判斷；理由不寫「因為我是男生／女生」。' }
+        { type: 'open', q: '吳媽媽說：「我只有一件事做對了，就是沒有去阻止他。」如果媽媽當初阻止了，結果可能會怎樣？為什麼大人的態度這麼重要？', refs: [
+          '天分發展角度：如果當初被阻止，吳季剛可能覺得喜歡縫紉是丟臉的事而放棄天分，世界上就少了一位優秀的服裝設計師。',
+          '安全感與自信角度：孩子還在探索自己是誰時，最在乎身邊大人的眼光；大人的接納與支持，能給孩子不怕外界嘲笑、勇敢做自己的底氣。'
+        ] },
+        { type: 'open', q: '我將來想從事什麼職業？這個職業需要哪些特質？有哪些特質，我可以向其他性別的人學習？', refs: [
+          '醫療照護範例：我想當獸醫，需要細心觀察、有耐心和冷靜判斷的能力；我可以向身邊不同性別但很溫柔細心的同學學習怎麼安撫緊張的小動物。',
+          '工程設計範例：我想當建築師或工程師，需要空間創意、團隊溝通與解決問題的毅力；不論男生女生的好點子與溝通技巧，都值得我觀察學習。',
+          '教育運動範例：我想當老師或運動教練，需要清楚表達、同理心與領導力；這些專業特質看的是練習與投入，不分性別都能互相學習。'
+        ] }
       ]),
 
       respect: mission('respect', [
@@ -540,8 +596,16 @@
           ['聽到有人被嘲笑，說「這樣不好笑」', 0],
           ['女生想打球，說「女生打什麼球」', 1]
         ], why: '排擠、取綽號、用性別限制別人想做的事，都是不尊重；先問一聲、不嘲笑、替被笑的人說話，就是尊重。' },
-        { type: 'open', q: '和不同性別的同學相處時，哪些言語或行為能讓對方感到被尊重？請寫出兩個你做得到的具體做法。', why: '參考方向：分組時主動邀請沒有組的同學；聽到別人拿性別開玩笑時說「換個話題吧」；借東西、碰到對方之前先問一聲。' },
-        { type: 'open', q: '我的尊重宣言：完成這句話「我會＿＿＿＿，讓每個人都能自在地做自己。」', why: '參考方向：要具體、做得到，例如「我會在分組時主動邀請沒有組的同學」「我會在聽到有人被嘲笑時說『這樣不好笑』」。' }
+        { type: 'open', q: '和不同性別的同學相處時，哪些言語或行為能讓對方感到被尊重？請寫出兩個你做得到的具體做法。', refs: [
+          '身體與物品界線：① 借東西或需要碰到對方肩膀、物品前，一定先開口問一聲；② 尊重每個人喜歡的距離，不隨便拉扯或開身體玩笑。',
+          '分組與合作態度：① 體育課或專題分組時看能力和意願，主動邀請落單的同學，不說「女生不會打球／男生粗心」；② 認真聽完對方的意見。',
+          '言語友善不貼標籤：① 不幫同學取「娘娘腔、男人婆、愛哭鬼」等綽號；② 聽到有人拿性別開玩笑時，不跟著起鬨，溫和說「換個話題吧」。'
+        ] },
+        { type: 'open', q: '我的尊重宣言：完成這句話「我會＿＿＿＿，讓每個人都能自在地做自己。」', refs: [
+          '言語尊重宣言：「我會不拿別人的氣質或興趣開玩笑，並在聽到嘲笑時溫和說『這樣不好笑』，讓每個人都能自在地做自己。」',
+          '團隊友善宣言：「我會在分組和打球時欣賞每個人的專長、不貼性別標籤，讓每個人都能自在地做自己。」',
+          '同理支持宣言：「我會尊重別人喜歡的顏色、興趣與身體界線，當同學被誤解時給他支持，讓每個人都能自在地做自己。」'
+        ] }
       ])
     };
 
@@ -677,7 +741,25 @@
     /* 各站影片：放在簡報後面、闖關任務前面。segs 是要播放的片段 [開始秒, 結束秒]，
        每段各一個播放器，播到結束秒會自動停，不必手動跳過不播的部分。 */
     function mmss(t) { return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
-    function addVideo(secId, ytId, segs, title, questions) {
+    var videoRefSyncs = [];
+    new MutationObserver(function () { videoRefSyncs.forEach(function (fn) { fn(); }); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    function attachVideoAnswers(qBox, answers) {
+      if (!qBox || !answers || !answers.length) return;
+      var rw = document.createElement('div'); rw.className = 'ref-wrap';
+      var rb = document.createElement('button'); rb.className = 'ref-btn'; rb.type = 'button';
+      var rbody = document.createElement('div'); rbody.className = 'ref-body';
+      rbody.innerHTML = '<b>參考答案與想法：</b><br>' + answers.map(function (a, i) { return (i + 1) + '. ' + a; }).join('<br>');
+      function sync() {
+        var isT = document.body.classList.contains('teacher');
+        rb.textContent = rw.classList.contains('open') ? '▾ 收起參考答案' : (isT ? '▸ 公布「邊看邊想」參考答案' : '▸ 先自己想一想，點開看參考答案');
+      }
+      rb.onclick = function () { rw.classList.toggle('open'); sync(); };
+      rw.appendChild(rb); rw.appendChild(rbody);
+      qBox.appendChild(rw);
+      videoRefSyncs.push(sync);
+      sync();
+    }
+    function addVideo(secId, ytId, segs, title, questions, answers) {
       var sec = document.getElementById(secId), task = sec && Array.prototype.filter.call(sec.querySelectorAll('h3'), function (t) { return t.textContent === '動手操作'; })[0];
       if (!task) return;
       var names = ['片段一', '片段二', '片段三'], html = '<h3>影片時間：' + title + '</h3>';
@@ -687,15 +769,46 @@
       });
       if (questions) html += '<div class="m-item" style="margin-top:10px"><div class="m-q">邊看邊想</div><div>' + questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('<br>') + '</div></div>';
       var wrap = document.createElement('div'); wrap.innerHTML = html;
+      attachVideoAnswers(wrap.querySelector('.m-item'), answers);
       while (wrap.firstChild) sec.insertBefore(wrap.firstChild, task);
     }
-    addVideo('sec1', 'V_M9ZId2QAY', [[0, 50], [207, 275]], '〈不一樣又怎樣〉葉永鋕篇：葉媽媽的話', ['葉媽媽說，永鋕在家是一個怎樣的孩子？', '心理醫師怎麼說永鋕？', '葉媽媽最後想對年輕人說什麼？']);
-    addVideo('sec1', 'DdCJRnPFZEc', [[0, 236]], '五月天 feat. 蔡依林〈玫瑰少年〉（Live 版）', ['這首歌是以葉永鋕的故事為靈感寫成的。聽完後，哪一句歌詞最讓你印象深刻？', '歌詞裡說「別讓誰去改變了你，你是你或是妳都行」，你覺得這句話想對每個人說什麼？']);
-    addVideo('sec2', 'CfV4oR9hCSE', [[0, 145]], '只是開玩笑有這麼嚴重嗎？（公視《青春發言人》）', ['刻板印象在什麼時候會變成「歧視」？', '為什麼影片說「開玩笑不是免死金牌」？', '被開玩笑的，常常是哪一方的人？', '同一句玩笑，由班上人緣最好的同學說，和由常被欺負的同學說，效果為什麼不一樣？可以怎麼溫柔地提出來？']);
-    addVideo('sec4', 'oFWR9XKwrNA', [[0, 116]], '家務共好（臺灣吧×旭立）', ['除了傳統的性別偏見，為什麼家事常常是女性先去做？', '「乾淨程度 90 分，就比 80 分好嗎？」想說明什麼？', '影片開頭那句「每個人家裡都有個不做家事的男人」，你同意嗎？', '要讓家事分工更公平，影片建議家人怎麼做？']);
-    addVideo('sec5', 'F6r9ODYINkU', [[56, 161], [222, 347]], '服裝設計師吳季剛（TVBS《看板人物》）', ['吳季剛小時候最喜歡做什麼？', '有人問他「小男生為什麼要喜歡衣服？」，他怎麼回應？', '吳媽媽說，她只有哪一件事做對了？']);
-    addVideo('sec5', 'esv9SJL3uX8', [[0, 155]], '因為是女孩！同工不同酬的小實驗（三立新聞）', ['兩個小孩做的工作一樣嗎？拿到的糖果一樣多嗎？', '知道原因後，男生說了什麼？', '影片最後問：「為什麼這些小孩都能理解，你的老闆卻不會？」你怎麼想？']);
-    addVideo('sec3', 'V-siux-rWQM', [[0, 190]], '娃娃選擇開車（Audi 西班牙廣告）', ['玩具店裡，粉紅色走道和藍色走道各放了哪些玩具？', '娃娃一路開著跑車闖關，最後是誰把她和跑車一起帶走？', '媽媽說「它們不搭吧？」，男孩最後怎麼選？', '影片最後說：「玩，就像開車一樣，不應該分性別。」你同意嗎？']);
+    addVideo('sec1', 'V_M9ZId2QAY', [[0, 50], [207, 275]], '〈不一樣又怎樣〉葉永鋕篇：葉媽媽的話', ['葉媽媽說，永鋕在家是一個怎樣的孩子？', '心理醫師怎麼說永鋕？', '葉媽媽最後想對年輕人說什麼？'], [
+      '非常貼心溫柔，會主動幫忙做家事、關心家人；家人下班晚，他會先炒好菜準備開飯。',
+      '心理醫師說永鋕非常正常，反而是覺得他不正常的人才需要反省。',
+      '鼓勵大家要勇敢做自己，不要害怕。'
+    ]);
+    addVideo('sec1', 'DdCJRnPFZEc', [[0, 236]], '五月天 feat. 蔡依林〈玫瑰少年〉（Live 版）', ['這首歌是以葉永鋕的故事為靈感寫成的。聽完後，哪一句歌詞最讓你印象深刻？', '歌詞裡說「別讓誰去改變了你，你是你或是妳都行」，你覺得這句話想對每個人說什麼？'], [
+      '參考想法：可自由挑選最有共鳴的一句（例如「生而為人無罪，你不需要抱歉」「最好的報復是美麗，最美的盛開是反擊」）。',
+      '參考想法：每個人的特質與樣子都獨一無二，不必勉強迎合別人的刻板眼光，無論是什麼樣子都值得被尊重與善待。'
+    ]);
+    addVideo('sec2', 'CfV4oR9hCSE', [[0, 145]], '只是開玩笑有這麼嚴重嗎？（公視《青春發言人》）', ['刻板印象在什麼時候會變成「歧視」？', '為什麼影片說「開玩笑不是免死金牌」？', '被開玩笑的，常常是哪一方的人？', '同一句玩笑，由班上人緣最好的同學說，和由常被欺負的同學說，效果為什麼不一樣？可以怎麼溫柔地提出來？'], [
+      '當刻板印象進一步變成實際行動、造成不公平的差別待遇時，就成了歧視。',
+      '就算說話的人覺得沒有惡意，玩笑仍可能刺傷當事人，並加深社會對某群人的負面刻板印象。',
+      '常常是群體裡相對弱勢、或人數較少的一方。',
+      '有影響力的人說、旁人跟著笑時，會形成群體壓力讓當事人不敢反駁；我們可以不跟著笑，溫和說「這個梗不太好笑，我們換個話題吧」。'
+    ]);
+    addVideo('sec4', 'oFWR9XKwrNA', [[0, 116]], '家務共好（臺灣吧×旭立）', ['除了傳統的性別偏見，為什麼家事常常是女性先去做？', '「乾淨程度 90 分，就比 80 分好嗎？」想說明什麼？', '影片開頭那句「每個人家裡都有個不做家事的男人」，你同意嗎？', '要讓家事分工更公平，影片建議家人怎麼做？'], [
+      '因為每個人對髒亂的容忍度不同，先看不下去的人往往就會先動手做。',
+      '乾淨的標準沒有絕對的對錯，重點是全家人一起溝通出彼此舒服的共識。',
+      '不同意，這句話本身也是以偏概全的刻板印象，現實中也有許多勤勞分擔家務的男性家人。',
+      '公平不等於機械式平均：考慮每個人的時間、體力與專長，沒人愛做的家事輪流做，孩子也依能力分擔，並記得向付出的家人說謝謝。'
+    ]);
+    addVideo('sec5', 'F6r9ODYINkU', [[56, 161], [222, 347]], '服裝設計師吳季剛（TVBS《看板人物》）', ['吳季剛小時候最喜歡做什麼？', '有人問他「小男生為什麼要喜歡衣服？」，他怎麼回應？', '吳媽媽說，她只有哪一件事做對了？'], [
+      '幫娃娃設計、縫製各式各樣的衣服。',
+      '他專注並堅持自己熱愛的興趣，沒有因為別人的刻板質疑而放棄。',
+      '「我只有一件事做對了，就是沒有去阻止他。」'
+    ]);
+    addVideo('sec5', 'esv9SJL3uX8', [[0, 155]], '因為是女孩！同工不同酬的小實驗（三立新聞）', ['兩個小孩做的工作一樣嗎？拿到的糖果一樣多嗎？', '知道原因後，男生說了什麼？', '影片最後問：「為什麼這些小孩都能理解，你的老闆卻不會？」你怎麼想？'], [
+      '兩人做完全一樣的工作（把藍球、紅球分類放好），但女生拿到的糖果卻比較少。',
+      '小男孩說：「她跟我一樣厲害，所以應該拿到一樣多的獎賞，不然這樣就不公平！」並主動把自己的糖果分給她。',
+      '參考想法：孩子沒有被偏見框住，一眼就能看出「同工應該同酬」的基本公平；大人世界更不該把長久的不公平當成理所當然。'
+    ]);
+    addVideo('sec3', 'V-siux-rWQM', [[0, 190]], '娃娃選擇開車（Audi 西班牙廣告）', ['玩具店裡，粉紅色走道和藍色走道各放了哪些玩具？', '娃娃一路開著跑車闖關，最後是誰把她和跑車一起帶走？', '媽媽說「它們不搭吧？」，男孩最後怎麼選？', '影片最後說：「玩，就像開車一樣，不應該分性別。」你同意嗎？'], [
+      '粉紅色走道放洋娃娃、嬰兒車、馬車；藍色走道放跑車、士兵玩偶。',
+      '一位小男孩把娃娃和藍色跑車一起帶走。',
+      '小男孩雖然愣了一下，最後還是決定把娃娃和跑車兩樣都帶走，展現喜歡什麼不必受性別限制。',
+      '參考想法：同意，不論是玩具、運動還是未來的職業，都應該看個人的興趣，而不是看性別顏色分類。'
+    ]);
 
     /* 闖關任務不用框架的「動手操作」標題；沒有資訊圖表的段落把佔位框拿掉 */
     document.querySelectorAll('section[id^="sec"] h3').forEach(function (t) {

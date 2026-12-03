@@ -90,6 +90,15 @@
     }
     .grad { display: none; }
     .grad.show { display: grid; gap: 8px; }
+    body.teacher .grad { display: grid; gap: 8px; }
+    .ref-wrap { margin-top: 6px; }
+    .ref-btn { display: inline-flex; align-items: center; gap: 6px; background: #f5efe2; border: 1.5px dashed #b9995a; color: #5b4620; border-radius: 999px; padding: 5px 14px; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+    .ref-btn.locked { opacity: .62; cursor: not-allowed; background: #f3f1ec; border-color: #c8c2b6; color: #7a7468; }
+    .ref-btn:not(.locked):hover, body.teacher .ref-btn:hover { background: #fff3d1; border-style: solid; }
+    body.teacher .ref-btn.locked { opacity: 1; cursor: pointer; background: #fff3d1; border-color: #c8961e; border-style: solid; color: #4a3508; }
+    .ref-body { display: none; margin-top: 8px; background: #fff8e6; border-left: 4px solid #e0a82e; border-radius: 8px; padding: 10px 14px; color: var(--chalk); font-size: .92rem; line-height: 1.65; }
+    .ref-wrap.open .ref-body { display: block; }
+    .ref-note { font-size: .82rem; color: var(--chalk-dim); margin-top: 6px; }
     @media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
   </style>
 </head>
@@ -802,23 +811,67 @@
     });
 
     /* ── 依案件主題嵌入對應影片（綜合短片留在頁面最後的影片區） ── */
-    function addCaseVideo(secId, ytId, title) {
+    var videoRefSyncs = [];
+    new MutationObserver(function () { videoRefSyncs.forEach(function (fn) { fn(); }); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    function attachVideoAnswers(qBox, answers) {
+      if (!qBox || !answers || !answers.length) return;
+      var rw = document.createElement('div'); rw.className = 'ref-wrap';
+      var rb = document.createElement('button'); rb.className = 'ref-btn'; rb.type = 'button';
+      var rbody = document.createElement('div'); rbody.className = 'ref-body';
+      rbody.innerHTML = '<b>參考答案與想法：</b><br>' + answers.map(function (a, i) { return (i + 1) + '. ' + a; }).join('<br>');
+      function sync() {
+        var isT = document.body.classList.contains('teacher');
+        rb.textContent = rw.classList.contains('open') ? '▾ 收起參考答案' : (isT ? '▸ 公布「邊看邊想」參考答案' : '▸ 先自己想一想，點開看參考答案');
+      }
+      rb.onclick = function () { rw.classList.toggle('open'); sync(); };
+      rw.appendChild(rb); rw.appendChild(rbody);
+      qBox.appendChild(rw);
+      videoRefSyncs.push(sync);
+      sync();
+    }
+    function addCaseVideo(secId, ytId, title, questions, answers) {
       var sec = document.getElementById(secId);
       if (!sec) return;
       var anchor = Array.prototype.filter.call(sec.querySelectorAll('h3'), function (t) {
         return t.textContent === '動手操作' || t.textContent === '想一想';
       })[0];
       var wrap = document.createElement('div');
-      wrap.innerHTML = '<h3>影片時間：' + title + '</h3><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0" title="' + title + '" loading="lazy" allowfullscreen></iframe></div>';
+      wrap.innerHTML = '<h3>影片時間：' + title + '</h3><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0" title="' + title + '" loading="lazy" allowfullscreen></iframe></div>' +
+        (questions ? '<div class="game" style="margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--board-2)"><div style="font-weight:700;margin-bottom:4px">邊看邊想</div><div>' + questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('<br>') + '</div></div>' : '');
+      attachVideoAnswers(wrap.querySelector('.game'), answers);
       while (wrap.firstChild) {
         if (anchor) sec.insertBefore(wrap.firstChild, anchor);
         else sec.appendChild(wrap.firstChild);
       }
     }
-    addCaseVideo('sec1', 'W19I6Yiz-D4', '張忠謀的金字塔理論（中視《與卓越同行》）');
-    addCaseVideo('sec3', 'iiSRaVC7i5Q', '三資小豬（110 年資安影片 第 1 名）');
-    addCaseVideo('sec4', 'rDggcZP6JkI', '魔女宅急騙（112 年資安影片 佳作）');
-    addCaseVideo('sec5', 'BFvaEO53OAU', '猜猜我是誰（CIB 刑事警察局反詐騙微電影）');
+    addCaseVideo('sec1', 'W19I6Yiz-D4', '張忠謀的金字塔理論（中視《與卓越同行》）', [
+      '張忠謀先生的金字塔從底層往上，依序是哪幾層？和課堂學的「資料→資訊→知識→智慧」哪裡最像？',
+      '為什麼擁有海量「資料」還不夠，越往金字塔頂端越珍貴？'
+    ], [
+      '他的版本是「資料 → 資訊 → 知識 → 洞察力 → 創新」，等於把最高層的「智慧」再細分為看穿問題的洞察力與做出新價值的創新。',
+      '零散的原始資料人人都能收集，唯有經過整理分析、轉化為判斷與創新決策，才能真正解決難題。'
+    ]);
+    addCaseVideo('sec3', 'iiSRaVC7i5Q', '三資小豬（110 年資安影片 第 1 名）', [
+      '故事裡的小豬們犯了哪些常見的密碼與個資壞習慣，才讓大野狼有機可乘？',
+      '想守住自己的數位房子，影片提醒我們哪兩個最重要的防護動作？'
+    ], [
+      '使用太簡單好猜的密碼、在網路上隨意公開個人生活線索或共用同一組密碼。',
+      '設定夠長且不重複的強密語，並開啟「雙重驗證（2FA）」加上第二道安全鎖。'
+    ]);
+    addCaseVideo('sec4', 'rDggcZP6JkI', '魔女宅急騙（112 年資安影片 佳作）', [
+      '影片中的釣魚訊息用了什麼誘餌讓人忍不住想點開連結？',
+      '收到要求輸入帳號密碼或刷卡補繳小額費用的連結時，正確的查證步驟是什麼？'
+    ], [
+      '利用「包裹異常、限時好康、中獎通知」製造急迫感或貪小便宜心理，誘騙點擊假網址。',
+      '先停下來不點連結！自己打開官方網站／官方 App 查詢，或撥打 165 反詐騙專線求證。'
+    ]);
+    addCaseVideo('sec5', 'BFvaEO53OAU', '猜猜我是誰（CIB 刑事警察局反詐騙微電影）', [
+      '詐騙集團怎麼讓接電話的長輩深信「真的是親人出事急需用錢」？',
+      '回家後，我們可以和家人一起做好哪個防詐約定來破解這種騙術？'
+    ], [
+      '先裝熟讓長輩自己喊出親友名字，再用「換電話號碼、千萬別告訴別人、馬上匯款」製造慌張與孤立。',
+      '和家人當面約定一組從沒寫在網路上的「家庭通關密語」，接到急事借錢電話一律先掛斷，用原本存的號碼回撥查證。'
+    ]);
 
     /* ── 偵探證與徽章：答完一個案件的「想一想」就亮一枚徽章 ──
      * 只存在這台平板的瀏覽器裡（localStorage），不會傳到任何地方，也不記錄姓名。 */
@@ -837,7 +890,13 @@
         '<div class="badges" id="badgeList"></div>' +
         '<div class="grad" id="grad"><h3>恭喜畢業！你是正式的資安偵探了</h3>' +
         '<label for="pledge">我的偵探宣言：在網路上，我會……</label>' +
-        '<input id="pledge" class="g-input" maxlength="60" placeholder="例如：轉傳前先想一想"></div>';
+        '<input id="pledge" class="g-input" maxlength="60" placeholder="例如：轉傳前先想一想">' +
+        '<div class="ref-wrap" id="pledgeRef"><button type="button" class="ref-btn locked" id="pledgeRefBtn"></button>' +
+        '<div class="ref-body"><b>參考想法：</b><br>' +
+        '▸ 守護帳號與個資：「我會使用四個英文單字組成的長密語、離開公用電腦隨手登出，拍照打卡前先檢查有沒有拍到門牌與制服名牌。」<br>' +
+        '▸ 防範詐騙與假訊息：「收到急著要錢、借點數或奇怪的投票連結時，我會先停下來打電話向本人查證，不亂點也不亂轉傳。」<br>' +
+        '▸ 友善數位公民：「貼別人照片前我會先問過對方同意；看到網路霸凌時我不按讚、不轉傳，並私訊關心或告訴師長。」' +
+        '<div class="ref-note">寫出你自己做得到的資安行動最重要！</div></div></div></div>';
       var top = document.getElementById('intro') || document.getElementById('top');
       top.parentNode.insertBefore(panel, top.nextSibling);
 
@@ -852,8 +911,26 @@
       });
       var nameIn = panel.querySelector('#detName'), pledgeIn = panel.querySelector('#pledge');
       nameIn.value = state.name; pledgeIn.value = state.pledge;
+      var pledgeWrap = panel.querySelector('#pledgeRef'), pledgeBtn = panel.querySelector('#pledgeRefBtn');
+      function syncPledgeRef() {
+        var isT = document.body.classList.contains('teacher');
+        var unlocked = isT || pledgeIn.value.trim().length >= 5;
+        pledgeBtn.classList.toggle('locked', !unlocked);
+        if (pledgeWrap.classList.contains('open')) pledgeBtn.textContent = '▾ 收起參考想法';
+        else if (isT) pledgeBtn.textContent = '▸ 公布參考想法';
+        else if (unlocked) pledgeBtn.textContent = '▸ 看看參考想法';
+        else pledgeBtn.textContent = '▸ 看看參考想法（先寫滿 5 個字後解鎖）';
+      }
+      pledgeBtn.onclick = function () {
+        var isT = document.body.classList.contains('teacher');
+        if (!isT && pledgeIn.value.trim().length < 5) { pledgeIn.focus(); return; }
+        pledgeWrap.classList.toggle('open');
+        syncPledgeRef();
+      };
+      new MutationObserver(syncPledgeRef).observe(document.body, { attributes: true, attributeFilter: ['class'] });
       nameIn.oninput = function () { state.name = nameIn.value; save(); };
-      pledgeIn.oninput = function () { state.pledge = pledgeIn.value; save(); };
+      pledgeIn.oninput = function () { state.pledge = pledgeIn.value; save(); syncPledgeRef(); };
+      syncPledgeRef();
 
       function refresh() {
         var all = true;

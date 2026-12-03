@@ -30,6 +30,14 @@
     @media (max-width: 560px) { .sort-card { grid-template-columns: 1fr; } }
     .why { display: none; color: var(--chalk); background: #fff8e6; border-radius: 8px; padding: 8px 12px; }
     .done .why { display: block; }
+    .ref-wrap { margin-top: 6px; }
+    .ref-btn { display: inline-flex; align-items: center; gap: 6px; background: #f5efe2; border: 1.5px dashed #b9995a; color: #5b4620; border-radius: 999px; padding: 5px 14px; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+    .ref-btn.locked { opacity: .62; cursor: not-allowed; background: #f3f1ec; border-color: #c8c2b6; color: #7a7468; }
+    .ref-btn:not(.locked):hover, body.teacher .ref-btn:hover { background: #fff3d1; border-style: solid; }
+    body.teacher .ref-btn.locked { opacity: 1; cursor: pointer; background: #fff3d1; border-color: #c8961e; border-style: solid; color: #4a3508; }
+    .ref-body { display: none; margin-top: 8px; background: #fff8e6; border-left: 4px solid #e0a82e; border-radius: 8px; padding: 10px 14px; color: var(--chalk); font-size: .92rem; line-height: 1.65; }
+    .ref-wrap.open .ref-body { display: block; }
+    .ref-note { font-size: .82rem; color: var(--chalk-dim); margin-top: 6px; }
     .m-text { width: 100%; min-height: 84px; font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--board-2); color: var(--chalk); resize: vertical; }
     .m-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .m-status { color: var(--chalk-dim); }
@@ -243,15 +251,46 @@
           } else if (it.type === 'open') {
             st.text = h('textarea', 'm-text');
             st.text.placeholder = '寫下你的想法';
-            st.text.oninput = update;
             card.appendChild(st.text);
+            var refs = it.refs || (it.why ? [it.why] : null);
+            if (refs && refs.length) {
+              var minLen = it.minLen || 8;
+              var rw = h('div', 'ref-wrap'), rb = h('button', 'ref-btn locked'), rbody = h('div', 'ref-body');
+              rb.type = 'button';
+              rbody.innerHTML = '<b>參考想法：</b><br>' + refs.map(function (r) { return '▸ ' + r; }).join('<br>') +
+                '<div class="ref-note">沒有標準答案，你的真實想法和這些不一樣也很好，具體說出理由最重要。</div>';
+              st.syncRef = function () {
+                var isT = document.body.classList.contains('teacher');
+                var unlocked = isT || box.classList.contains('done') || st.text.value.trim().length >= minLen;
+                rb.classList.toggle('locked', !unlocked);
+                if (rw.classList.contains('open')) rb.textContent = '▾ 收起參考想法';
+                else if (isT) rb.textContent = '▸ 公布參考想法';
+                else if (unlocked) rb.textContent = '▸ 看看參考想法';
+                else rb.textContent = '▸ 看看參考想法（先寫滿 ' + minLen + ' 個字，或交卷後解鎖）';
+              };
+              rb.onclick = function () {
+                var isT = document.body.classList.contains('teacher');
+                var unlocked = isT || box.classList.contains('done') || st.text.value.trim().length >= minLen;
+                if (!unlocked) { st.text.focus(); return; }
+                rw.classList.toggle('open');
+                st.syncRef();
+              };
+              rw.appendChild(rb); rw.appendChild(rbody);
+              card.appendChild(rw);
+              st.refWrap = rw;
+              st.syncRef();
+            }
+            st.text.oninput = function () { update(); if (st.syncRef) st.syncRef(); };
           }
-          var why = h('div', 'why');
-          why.innerHTML = it.why || '';
-          if (it.why) card.appendChild(why);
+          if (it.type !== 'open' && it.why) {
+            var why = h('div', 'why');
+            why.innerHTML = it.why;
+            card.appendChild(why);
+          }
           box.appendChild(card);
           states.push(st);
         });
+        new MutationObserver(function () { states.forEach(function (st) { if (st.syncRef) st.syncRef(); }); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
         function answered(st) {
           var it = st.it;
@@ -313,7 +352,8 @@
             if (ok !== null) { graded++; if (ok) right++; st.card.classList.add(ok ? 'ok' : 'bad'); }
           });
           box.classList.add('done');
-          score.textContent = graded ? '答對 ' + right + ' / ' + graded + ' 題' + (right === graded ? '，全部答對！' : '，紅色的地方看看正確答案和解說，再想一想。') : '看看下面的參考答案。';
+          states.forEach(function (st) { if (st.syncRef) st.syncRef(); });
+          score.textContent = graded ? '答對 ' + right + ' / ' + graded + ' 題' + (right === graded ? '，全部答對！' : '，紅色的地方看看正確答案和解說，再想一想。') : '已完成作答，可以點開各題的「看看參考想法」對照看看。';
           btn.textContent = '重新作答';
           stampDone(id);
         }
@@ -324,10 +364,11 @@
             if (st.bank) {
               st.card.querySelectorAll('.blank').forEach(function (z) { z.classList.remove('right', 'wrong'); });
               shuffle(Array.prototype.slice.call(st.card.querySelectorAll('.chip-d'))).forEach(function (c) { c.classList.remove('right', 'wrong', 'sel'); st.bank.appendChild(c); });
-            } else if (st.it.type === 'open') { st.text.readOnly = false; }
+            } else if (st.it.type === 'open') { st.text.readOnly = false; if (st.refWrap) st.refWrap.classList.remove('open'); }
             else { st.pick = []; st.btns.forEach(function (b) { b.disabled = false; b.className = 'g-btn'; }); }
           });
           box.classList.remove('done');
+          states.forEach(function (st) { if (st.syncRef) st.syncRef(); });
           score.textContent = '';
           btn.textContent = '交卷看答案';
           update();
@@ -378,7 +419,11 @@
           '明明很努力了，還是覺得自己不夠好'
         ], why: '這些都是五年級同學很常見的「隱形壓力」。先認出壓力從哪裡來，接下來才知道怎麼處理它。' },
         { type: 'choice', q: '小恩怕沒考第一名會被同學笑，自己又規定每科都要滿分，結果壓力大到不想去學校。這件事包含了哪些壓力源？', opts: ['(A) 只有課業', '(B) 只有家庭', '(C) 同時包含課業、人際和自己', '(D) 只有 3C 與社群'], a: 2, why: '同一件事情常常不只一種壓力源：考試本身是「課業」，怕被同學笑是「人際」，規定自己每科滿分則是「自己」。' },
-        { type: 'open', q: '寫下最近讓你有壓力的三件事，並在後面寫它屬於哪一類（寫的內容只留在這台平板，不會上傳）。', why: '例如：下週數學競賽（課業）、和好朋友吵架還沒和好（人際）、想把每科都拿滿分（自己）。' }
+        { type: 'open', q: '寫下最近讓你有壓力的三件事，並在後面寫它屬於哪一類（寫的內容只留在這台平板，不會上傳）。', refs: [
+          '組合範例一：下週數學競賽快到了（課業）、和好朋友意見不合還沒和好（人際）、規定自己每科都要拿滿分（自己）。',
+          '組合範例二：獨立研究報告進度落後（課業）、家人期待我這次比賽一定要得名（家庭）、班級群組訊息一直跳怕漏看（3C 與社群）。',
+          '組合範例三：同時參加樂團和科展時間不夠用（課業）、同學找我借作業抄我不敢拒絕（人際）、看到別人畫圖很厲害覺得自己不夠好（自己）。'
+        ] }
       ]),
 
       body: mission('body', [
@@ -403,10 +448,22 @@
         ], why: '麟洋配和韓信一樣，在很大的壓力下全力以赴。壓力本身不好也不壞，關鍵是面對它的方式。' },
         // 以下對應學習單情3-2「壓力也讓我變厲害」
         { type: 'pick', q: '壓力也讓我變厲害：有沒有一次，你因為有壓力，反而讓自己進步了？那時候我遇到：', opts: ['考試', '比賽', '上台報告', '其他'] },
-        { type: 'open', q: '事情是：（例如：三年級第一次參加朗讀比賽）' },
+        { type: 'open', q: '事情是：（例如：三年級第一次參加朗讀比賽）', minLen: 4, refs: [
+          '範例一：四年級第一次代表班上參加國語朗讀比賽。',
+          '範例二：上學期期末要在全班和老師面前發表獨立研究簡報。',
+          '範例三：參加大隊接力決賽，我負責跑關鍵的最後一棒。'
+        ] },
         { type: 'pick', q: '我當時的感覺：', opts: ['緊張', '害怕', '擔心', '其他'] },
-        { type: 'open', q: '我做了什麼？', why: '例如：每天對著鏡子練習，請家人當聽眾。' },
-        { type: 'open', q: '後來我學會了／變厲害的地方：', why: '例如：上台說話比較不怕了。' },
+        { type: 'open', q: '我做了什麼？', minLen: 4, refs: [
+          '範例一：每天回家對著鏡子練發音和表情，並請家人當聽眾幫我計時。',
+          '範例二：把簡報拆成三小段，先把每一頁的重點寫成提示小卡反覆練習。',
+          '範例三：每天下課和前一棒同學去操場練習助跑與交接棒口令。'
+        ] },
+        { type: 'open', q: '後來我學會了／變厲害的地方：', minLen: 4, refs: [
+          '範例一：上台說話聲音變穩了，就算看到台下很多人也不會腦袋空白。',
+          '範例二：學會把複雜的題目用清楚的圖表講給別人聽，時間控制得剛剛好。',
+          '範例三：傳接棒變得超順暢，也發現適度的緊張能讓我跑得比平常更快！'
+        ] },
         { type: 'pick', q: '這件事讓我知道，壓力可以：', opts: ['讓我更努力', '讓我更專心', '讓我想出好辦法', '其他'], why: '壓力剛剛好的時候，能讓我們更努力、更專心，也更能想出好辦法。' }
       ]),
 
@@ -430,8 +487,16 @@
       master: mission('master', [
         { type: 'multi', q: '影片中的學生說自己有哪些壓力？', opts: ['(A) 六日補習班，睡不飽', '(B) 同學 IG 追蹤都破千，只有我沒有', '(C) 臉上痘痘消不了', '(D) 被選上當班長'], a: [0, 1, 2], why: '影片 0:15–0:27。哥哥姊姊也有很多壓力，壓力是每個人都會遇到的。' },
         { type: 'choice', q: '根據影片，只有大約多少國高中生遇到煩惱，會跟輔導室討論？', opts: ['(A) 1.3%', '(B) 13%', '(C) 50.8%', '(D) 80%'], a: 0, why: '影片 1:42。很多人覺得「去輔導室就代表有問題」而不敢去，其實輔導室是讓你找人聊聊的地方，輔導老師不會隨便告訴別人。' },
-        { type: 'open', q: '我的抗壓計畫：從第二站寫的壓力挑一個，寫出它屬於哪一類（課業、人際、家庭、自己、3C 與社群），選一招最適合的抗壓妙方，再寫一個你可以求助的人。', why: '例如：專題報告快來不及了（課業）→ 第 3 招分解步驟，每天做一小段 → 求助導師。' },
-        { type: 'open', q: '在你的成長經驗中，有沒有因為壓力而帶來能力提升的經驗？（可以用：那時候我遇到…、我用了…、後來我學會了…）', why: '例如：三年級第一次參加朗讀比賽，我很緊張，每天對著鏡子練習，後來上台說話比較不怕了。' }
+        { type: 'open', q: '我的抗壓計畫：從第二站寫的壓力挑一個，寫出它屬於哪一類（課業、人際、家庭、自己、3C 與社群），選一招最適合的抗壓妙方，再寫一個你可以求助的人。', refs: [
+          '課業壓力範例：專題報告快來不及了（課業）→ 用第 3 招「提升處事能力」把報告拆成查資料、做圖表、練講稿三小步，每天完成一步 → 卡住時求助資優班老師或導師。',
+          '人際壓力範例：不敢拒絕同學借東西的要求（人際）→ 用第 1 招「找出原因」換個想法：「溫和拒絕不會破壞真正的友誼」 → 跟信任的家人或輔導老師討論怎麼說出口。',
+          '自我要求範例：每次沒考滿分就睡不好（自己）→ 用第 2 招「建立合理期望」允許自己從錯誤中學習，搭配第 5 招去打球運動放鬆 → 找家人聊聊心情。'
+        ] },
+        { type: 'open', q: '在你的成長經驗中，有沒有因為壓力而帶來能力提升的經驗？（可以用：那時候我遇到…、我用了…、後來我學會了…）', refs: [
+          '比賽成長範例：那時候我遇到音樂發表會要獨奏，手一直發抖；我用了「每天分段慢練＋模擬上台給家人聽」的方法；後來我學會了在緊張時也能穩穩彈完一整首曲子。',
+          '報告成長範例：那時候我遇到第一次做科展海報完全沒頭緒；我用了「分解步驟＋請教老師」的方法；後來我學會怎麼整理實驗數據和上台清楚解說。',
+          '團隊成長範例：那時候我們班大隊接力預賽落後很多很有壓力；大家一起加練傳接棒並互相打氣；後來我們在決賽跑出全班最快成績，也更團結了。'
+        ] }
       ])
     };
 
@@ -532,29 +597,97 @@
     /* 本單元的影片放在各站裡，拿掉框架最後的影片區 */
     (function () { var v = document.getElementById('video'); if (v) v.remove(); document.querySelectorAll('.pills .pill').forEach(function (p) { if (p.getAttribute('href') === '#video') p.remove(); }); })();
     function mmss(t) { return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
-    function addVideo(secId, ytId, start, title, questions, end, extra) {
+    var videoRefSyncs = [];
+    new MutationObserver(function () { videoRefSyncs.forEach(function (fn) { fn(); }); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    function attachVideoAnswers(qBox, answers) {
+      if (!qBox || !answers || !answers.length) return;
+      var rw = document.createElement('div'); rw.className = 'ref-wrap';
+      var rb = document.createElement('button'); rb.className = 'ref-btn'; rb.type = 'button';
+      var rbody = document.createElement('div'); rbody.className = 'ref-body';
+      rbody.innerHTML = '<b>參考答案與想法：</b><br>' + answers.map(function (a, i) { return (i + 1) + '. ' + a; }).join('<br>');
+      function sync() {
+        var isT = document.body.classList.contains('teacher');
+        rb.textContent = rw.classList.contains('open') ? '▾ 收起參考答案' : (isT ? '▸ 公布「邊看邊想」參考答案' : '▸ 先自己想一想，點開看參考答案');
+      }
+      rb.onclick = function () { rw.classList.toggle('open'); sync(); };
+      rw.appendChild(rb); rw.appendChild(rbody);
+      qBox.appendChild(rw);
+      videoRefSyncs.push(sync);
+      sync();
+    }
+    function addVideo(secId, ytId, start, title, questions, end, extra, answers) {
       var sec = document.getElementById(secId), task = sec && Array.prototype.filter.call(sec.querySelectorAll('h3'), function (t) { return t.textContent === '動手操作'; })[0];
       if (!task) return;
       var wrap = document.createElement('div');
       wrap.innerHTML = '<h3>影片時間：' + title + (end ? '（播放 ' + mmss(start) + '–' + mmss(end) + '）' : '') + '</h3><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0' + (start ? '&start=' + start : '') + (end ? '&end=' + end : '') + (extra || '') + '" title="' + title + '" loading="lazy" allowfullscreen></iframe></div>' +
         (questions ? '<div class="m-item" style="margin-top:10px"><div class="m-q">邊看邊想</div><div>' + questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('<br>') + '</div></div>' : '');
+      attachVideoAnswers(wrap.querySelector('.m-item'), answers);
       while (wrap.firstChild) sec.insertBefore(wrap.firstChild, task);
     }
     var tedCC = '&cc_load_policy=1&cc_lang_pref=zh-TW&hl=zh-TW';
-    addVideo('sec1', '7snnRaC4t5c', 0, 'Why do people get so anxious about math?（TED-Ed）', ['照影片開頭的例子，考數學時的「壓力源、壓力感、壓力反應」分別是什麼？', '對數學感到很焦慮，就代表這個人數學不好嗎？影片舉了哪位數學家的例子？', '為什麼太焦慮時，連本來會算的基本題都突然算不出來？'], 147, tedCC);
-    addVideo('sec2', 'ZQUxL4Jm1Lo', 0, 'What is imposter syndrome and how can you combat it?（TED-Ed）', ['影片開頭提到哪兩位很有名的人，也曾懷疑自己的成就不是靠自己得來的？', '什麼是「多數的無知」？為什麼我們常常以為只有自己在懷疑自己？', '影片說，對抗這種「覺得自己不夠格」最有效的方式是什麼？', '影片裡那位科學家每次出錯都怪自己，後來用了什麼方法才發現不是自己的錯？'], 244, tedCC);
+    addVideo('sec1', '7snnRaC4t5c', 0, 'Why do people get so anxious about math?（TED-Ed）', ['照影片開頭的例子，考數學時的「壓力源、壓力感、壓力反應」分別是什麼？', '對數學感到很焦慮，就代表這個人數學不好嗎？影片舉了哪位數學家的例子？', '為什麼太焦慮時，連本來會算的基本題都突然算不出來？'], 147, tedCC, [
+      '壓力源＝考數學；壓力感＝擔心自己不夠聰明、怕解不出來；壓力反應＝心跳加速、手掌出汗、胃翻騰、無法集中注意力。',
+      '不代表數學不好！例如法國數學家洛朗・施瓦茨學生時期也曾有數學焦慮，後來拿到數學界最高榮譽菲爾茲獎。',
+      '因為擔心考不好佔用了大腦的「工作記憶」，留給解題的空間變少，連原本會算的基本題也突然算不出來。'
+    ]);
+    addVideo('sec2', 'ZQUxL4Jm1Lo', 0, 'What is imposter syndrome and how can you combat it?（TED-Ed）', ['影片開頭提到哪兩位很有名的人，也曾懷疑自己的成就不是靠自己得來的？', '什麼是「多數的無知」？為什麼我們常常以為只有自己在懷疑自己？', '影片說，對抗這種「覺得自己不夠格」最有效的方式是什麼？', '影片裡那位科學家每次出錯都怪自己，後來用了什麼方法才發現不是自己的錯？'], 244, tedCC, [
+      '作家馬雅・安傑洛與科學家愛因斯坦。',
+      '每個人私底下都會懷疑自己，但因為大家都不說出口，就誤以為只有自己這樣。',
+      '開口說出來，和信任的老師、大人或同學聊聊，就會發現很多人都曾有同樣的感覺。',
+      '她把每次實驗出錯的時間與原因客觀記錄下來，才發現大部分其實是設備故障，並不是自己能力不好。'
+    ]);
     addVideo('sec3', 'v-t1Z5-oPtU', 0, 'How stress affects your body（TED-Ed）第 1 段', null, 224, tedCC);
-    addVideo('sec3', 'v-t1Z5-oPtU', 241, 'How stress affects your body（TED-Ed）第 2 段', ['壓力只是一種情緒嗎？影片怎麼說？', '壓力荷爾蒙是哪個器官分泌的？說出一種壓力荷爾蒙。', '腎上腺素會讓心臟和血壓發生什麼變化？', '壓力為什麼會讓人肚子不舒服？', '影片最後說，用什麼想法看待壓力比較好？'], 282, tedCC);
-    addVideo('sec4', '5ls-TTqTqtc', 0, '金牌二連霸 麟洋配奪巴黎奧運羽球男雙冠軍（TVBS 新聞）', ['麟洋配這次出賽，為什麼壓力特別大？', '金牌戰打了幾局？比數是多少？', '比賽結束時，王齊麟和李洋各做了什麼動作？李洋為什麼親吻球場？', '想一想：麟洋配和韓信的背水一戰，有什麼地方很像？']);
+    addVideo('sec3', 'v-t1Z5-oPtU', 241, 'How stress affects your body（TED-Ed）第 2 段', ['壓力只是一種情緒嗎？影片怎麼說？', '壓力荷爾蒙是哪個器官分泌的？說出一種壓力荷爾蒙。', '腎上腺素會讓心臟和血壓發生什麼變化？', '壓力為什麼會讓人肚子不舒服？', '影片最後說，用什麼想法看待壓力比較好？'], 282, tedCC, [
+      '壓力不只是腦中的情緒，而是影響全身的生理反應。',
+      '腎上腺；會分泌皮質醇、腎上腺素、去甲腎上腺素。',
+      '讓心跳加速、血壓上升；若長期處於高壓，可能導致高血壓。',
+      '大腦透過神經把壓力訊號傳到腸道，擾亂腸子正常蠕動，也讓胃更容易對胃酸敏感。',
+      '把壓力當成可以駕馭、控制的挑戰，而不是難以承受的威脅，短期表現更好，長期也更健康。'
+    ]);
+    addVideo('sec4', '5ls-TTqTqtc', 0, '金牌二連霸 麟洋配奪巴黎奧運羽球男雙冠軍（TVBS 新聞）', ['麟洋配這次出賽，為什麼壓力特別大？', '金牌戰打了幾局？比數是多少？', '比賽結束時，王齊麟和李洋各做了什麼動作？李洋為什麼親吻球場？', '想一想：麟洋配和韓信的背水一戰，有什麼地方很像？'], null, null, [
+      '他們是東京奧運金牌得主，帶著「衛冕」的高期待出賽，又被分在強敵環伺的死亡之組。',
+      '打滿三局才分勝負，比數是 21：17、18：21、21：19。',
+      '王齊麟高舉雙手歡呼，李洋跪下來親吻球場，向他最後一次參加奧運的舞台道別。',
+      '參考想法：兩者都在沒有退路、壓力極大的情況下沒有放棄，把壓力化成專注拚到最後一刻的力量。'
+    ]);
     addVideo('sec4', '8sVQ8rec-5M', 0, '薩利機長真實錄音（中時新聞網）第 1 段', null, 75);
-    addVideo('sec4', '8sVQ8rec-5M', 300, '薩利機長真實錄音（中時新聞網）第 2 段（從 5:00 播到結尾）', ['飛機起飛後遇到什麼問題？', '塔台請機長怎麼做？機長最後決定怎麼做？為什麼？', '迫降的結果如何？', '調查員用模擬飛行測試後，發現了什麼？', '想一想：薩利機長在很短的時間裡做出決定，是哪一種「壓力帶來的能力」？']);
-    addVideo('sec4', 'awhOrqGb-TU', 0, 'How to make your stress work for you（TED-Ed）', ['影片開頭打翻托盤時，身體出現了哪些變化？', '「戰或逃」反應原本是為了幫祖先應付什麼情況？', '影片說小小的壓力有哪兩個好處？', '壓力什麼時候會變成問題？可能造成哪些狀況？'], 233, tedCC);
-    addVideo('sec4', 'hyg7lcU4g8E', 0, 'Does stress affect your memory?（TED-Ed）', ['為什麼考試時明明讀過，腦中卻一片空白？', '一點點壓力對記憶有什麼幫助？壓力太大或太久呢？', '影片建議考試前可以怎麼準備？'], 246, tedCC);
-    addVideo('sec5', 'CqgmozFr_GM', 0, 'How to stay calm under pressure（TED-Ed）', ['什麼是「失常」？哪些人會遇到？', '影片說壓力下會失常的兩個原因是什麼？', '影片教了哪三個不失常的方法？', '想一想：下次上台報告或比賽前，你會用哪一招？'], 243, tedCC);
+    addVideo('sec4', '8sVQ8rec-5M', 300, '薩利機長真實錄音（中時新聞網）第 2 段（從 5:00 播到結尾）', ['飛機起飛後遇到什麼問題？', '塔台請機長怎麼做？機長最後決定怎麼做？為什麼？', '迫降的結果如何？', '調查員用模擬飛行測試後，發現了什麼？', '想一想：薩利機長在很短的時間裡做出決定，是哪一種「壓力帶來的能力」？'], null, null, [
+      '起飛後撞上加拿大雁鳥群，左右兩具引擎同時失去動力。',
+      '塔台建議飛回機場跑道；機長判斷高度與距離已來不及抵達任何跑道，果斷決定迫降在哈德遜河面。',
+      '機上 155 人全數生還，救援船隻也很快趕到。',
+      '把真人需要的 35 秒檢查與反應時間算進去後，模擬測試中沒有任何一架能平安飛回機場，證明薩利機長的判斷完全正確。',
+      '急中生智（在危急壓力下迅速冷靜判斷、找出最佳解方）。'
+    ]);
+    addVideo('sec4', 'awhOrqGb-TU', 0, 'How to make your stress work for you（TED-Ed）', ['影片開頭打翻托盤時，身體出現了哪些變化？', '「戰或逃」反應原本是為了幫祖先應付什麼情況？', '影片說小小的壓力有哪兩個好處？', '壓力什麼時候會變成問題？可能造成哪些狀況？'], 233, tedCC, [
+      '瞳孔放大、心跳加速變得警覺、肌肉緊繃充滿能量，連時間都感覺變慢了。',
+      '應付有生命危險的緊急情況，例如避開毒蛇或逃離衝過來的野獸。',
+      '① 成為進步的動力（例如快到演奏會時更認真練琴）；② 適度壓力有助於學習與記憶。',
+      '當壓力反應太頻繁或持續太久（慢性壓力）時；可能導致失眠、腦霧、消化不良，甚至影響心血管健康。'
+    ]);
+    addVideo('sec4', 'hyg7lcU4g8E', 0, 'Does stress affect your memory?（TED-Ed）', ['為什麼考試時明明讀過，腦中卻一片空白？', '一點點壓力對記憶有什麼幫助？壓力太大或太久呢？', '影片建議考試前可以怎麼準備？'], 246, tedCC, [
+      '過多壓力荷爾蒙讓杏仁核壓住負責思考與提取記憶的前額葉皮質，身體忙著進入戰或逃狀態，一時想不起來。',
+      '中度短暫的壓力能幫助把事情記進腦中；但壓力太大或持續太久反而會妨礙記憶提取，長期還會傷害海馬迴。',
+      '在和正式考試相似的環境下練習（例如計時作答、坐在書桌前複習），平時規律運動，考前一晚睡飽。'
+    ]);
+    addVideo('sec5', 'CqgmozFr_GM', 0, 'How to stay calm under pressure（TED-Ed）', ['什麼是「失常」？哪些人會遇到？', '影片說壓力下會失常的兩個原因是什麼？', '影片教了哪三個不失常的方法？', '想一想：下次上台報告或比賽前，你會用哪一招？'], 243, tedCC, [
+      '明明練習得很熟，卻在最關鍵的時刻表現失水準；運動員、演講者、比賽選手、音樂家都可能遇到。',
+      '① 分心（腦袋被擔心、懷疑佔滿）；② 想太多（過度注意平常自然就會做的動作細節，反而卡住）。',
+      '① 平時就在有一點壓力的情境下模擬練習；② 上場前做固定的準備小儀式；③ 把注意力放在外部目標，不要一直盯著自己的手腳細節。',
+      '參考想法：上台報告前先請家人當觀眾計時練習（模擬壓力），上場前做固定的整理講稿小動作幫助穩定節奏。'
+    ]);
     addVideo('sec5', 'FWTNMzK9vG4', 0, 'Why you procrastinate even when it feels bad（TED-Ed）第 1 段', null, 125, tedCC);
-    addVideo('sec5', 'FWTNMzK9vG4', 194, 'Why you procrastinate even when it feels bad（TED-Ed）第 2 段', ['影片說「拖延」和「安排時間先後」有什麼不一樣？', '為什麼面對困難或有壓力的任務時，大腦反而會想去做別的輕鬆事？', '大家常以為拖延的人很懶散，但影片說許多人拖延真正的原因是什麼？'], 228, tedCC);
+    addVideo('sec5', 'FWTNMzK9vG4', 194, 'Why you procrastinate even when it feels bad（TED-Ed）第 2 段', ['影片說「拖延」和「安排時間先後」有什麼不一樣？', '為什麼面對困難或有壓力的任務時，大腦反而會想去做別的輕鬆事？', '大家常以為拖延的人很懶散，但影片說許多人拖延真正的原因是什麼？'], 228, tedCC, [
+      '安排時間先後是有計畫地把不急的事往後排；拖延則是沒有好理由卻逃避說好要做的事，明知之後會更糟。',
+      '大腦把困難、容易讓人受挫的任務當成「威脅」，啟動戰或逃反應，想先躲去做輕鬆的事來逃避不舒服的感覺。',
+      '不是因為懶散，許多人反而是因為太在乎結果、怕自己做不到高標準，才遲遲不敢開始（可搭配拆解小步驟來克服）。'
+    ]);
     addVideo('sec6', 'wuliU91-h-8', 0, '當學生真的很爽？壓力山大該怎麼調適（臺灣吧 × 社家署）第 1 段', null, 89);
-    addVideo('sec6', 'wuliU91-h-8', 96, '當學生真的很爽？壓力山大該怎麼調適（臺灣吧 × 社家署）第 2 段（從 1:36 播到結尾）', ['影片中的學生說自己有哪些壓力？', '家裡的關心什麼時候可能變成重擔？', '很多同學不敢去輔導室，是因為覺得什麼？輔導室其實是什麼樣的地方？', '影片最後介紹了哪些求助管道？']);
+    addVideo('sec6', 'wuliU91-h-8', 96, '當學生真的很爽？壓力山大該怎麼調適（臺灣吧 × 社家署）第 2 段（從 1:36 播到結尾）', ['影片中的學生說自己有哪些壓力？', '家裡的關心什麼時候可能變成重擔？', '很多同學不敢去輔導室，是因為覺得什麼？輔導室其實是什麼樣的地方？', '影片最後介紹了哪些求助管道？'], null, null, [
+      '週末補習睡不飽、在意社群追蹤人數、青春期外貌煩惱（臉上痘痘消不了）等。',
+      '當大人的期待太高（例如一直說「你一定沒問題、一定能考第一志願」），就可能讓孩子覺得不敢失敗、變成重擔。',
+      '誤以為「去輔導室就代表我有問題」；其實輔導室是安全傾聽、陪你整理煩惱的地方，輔導老師也會保護隱私。',
+      '學校輔導室、身邊的信任圈（家人、朋友、信任的師長）、1925 安心專線、心快活心理健康學習平台。'
+    ]);
 
     document.querySelectorAll('section[id^="sec"] h3').forEach(function (t) {
       if (t.textContent === '動手操作') t.textContent = '闖關任務';

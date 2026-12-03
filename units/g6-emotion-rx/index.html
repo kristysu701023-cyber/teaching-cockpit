@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>情緒解方｜教學駕駛艙</title>
+  <link rel="stylesheet" href="../../assets/cockpit.css?v=20261024w">
+  <style>
+    /* 本單元專用：闖關任務、4-2-6 呼吸圓環與情緒調配師手冊（只影響這一頁） */
+    .game { display: grid; gap: 14px; padding: 16px; background: var(--board-2); border-radius: var(--radius); border: 1px solid var(--line); }
+    .game .hint { color: var(--chalk-dim); font-size: .95rem; }
+    .m-item { background: var(--board-3); border-radius: 12px; padding: 12px 14px; display: grid; gap: 10px; border-left: 5px solid transparent; }
+    .m-item.ok { border-left-color: var(--green); }
+    .m-item.bad { border-left-color: var(--pink); }
+    .m-q { font-weight: 700; }
+    .m-q .n { color: var(--title); margin-right: 6px; }
+    .m-q .need { font-weight: 400; color: var(--chalk-dim); font-size: .9rem; margin-left: 4px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .g-btn { min-height: var(--touch); padding: 6px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--board-2); color: var(--chalk); text-align: left; cursor: pointer; font: inherit; }
+    .g-btn:hover { border-color: var(--title); }
+    .g-btn.picked { border-color: var(--blue); background: #e3eefa; font-weight: 700; }
+    .g-btn.right { border-color: var(--green); background: #e2f3e8; }
+    .g-btn.wrong { border-color: var(--pink); background: #fbe5e3; }
+    .g-btn:disabled { cursor: default; }
+    .g-main { background: var(--title); color: #fff; border-color: var(--title); font-weight: 700; text-align: center; }
+    .g-main:hover { background: var(--wood-dark); }
+    .why { display: none; color: var(--chalk); background: #fff8e6; border-radius: 8px; padding: 8px 12px; line-height: 1.6; }
+    .done .why { display: block; }
+    .ref-wrap { margin-top: 6px; }
+    .ref-btn { display: inline-flex; align-items: center; gap: 6px; background: #f5efe2; border: 1.5px dashed #b9995a; color: #5b4620; border-radius: 999px; padding: 5px 14px; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+    .ref-btn.locked { opacity: .62; cursor: not-allowed; background: #f3f1ec; border-color: #c8c2b6; color: #7a7468; }
+    .ref-btn:not(.locked):hover, body.teacher .ref-btn:hover { background: #fff3d1; border-style: solid; }
+    body.teacher .ref-btn.locked { opacity: 1; cursor: pointer; background: #fff3d1; border-color: #c8961e; border-style: solid; color: #4a3508; }
+    .ref-body { display: none; margin-top: 8px; background: #fff8e6; border-left: 4px solid #e0a82e; border-radius: 8px; padding: 10px 14px; color: var(--chalk); font-size: .92rem; line-height: 1.65; }
+    .ref-wrap.open .ref-body { display: block; }
+    .ref-note { font-size: .82rem; color: var(--chalk-dim); margin-top: 6px; }
+    .m-text { width: 100%; min-height: 84px; font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--board-2); color: var(--chalk); resize: vertical; }
+    .m-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .m-status { color: var(--chalk-dim); }
+    .m-score { font-size: 1.25rem; font-weight: 700; color: var(--title); }
+
+    /* 情緒調配師手冊集章 */
+    .stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+    .stamp { display: grid; justify-items: center; gap: 4px; text-align: center; font-size: .85rem; color: var(--chalk-dim); text-decoration: none; }
+    .stamp span.c { width: 60px; height: 60px; border-radius: 50%; border: 3px dashed var(--line); display: grid; place-items: center; font-weight: 700; }
+    .stamp.on { color: var(--chalk); }
+    .stamp.on span.c { border: 3px double #2f6b55; color: #2f6b55; background: #eaf6f0; transform: rotate(-7deg); }
+    .grad { display: none; color: #2f6b55; font-weight: 700; font-size: 1.1rem; margin-top: 8px; }
+    .grad.show { display: block; }
+
+    /* 拖曳答案卡 */
+    .fill-text { line-height: 2.4; }
+    .blank { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 6em; min-height: 44px; vertical-align: middle; margin: 0 4px; padding: 1px; border: 2px dashed var(--blue); background: #f4f8fd; border-radius: 999px; }
+    .blank .chip-d { margin: 0; }
+    .blank:empty::after { content: '　'; }
+    .blank:not(:empty) { min-width: 0; min-height: 0; padding: 0; border-color: transparent; background: none; }
+    .blank:not(:empty) .chip-d { min-height: 36px; padding: 2px 14px; line-height: 1.4; }
+    .blank.right, .blank.right:not(:empty), .blank.wrong, .blank.wrong:not(:empty) { border-color: transparent; background: none; }
+    .blank.right .chip-d { border-color: var(--green); background: #e2f3e8; }
+    .blank.wrong .chip-d { border-color: var(--pink); background: #fbe5e3; }
+    .blank.wrong:empty { border-color: var(--pink); border-style: solid; background: #fbe5e3; }
+    .bank { display: flex; flex-wrap: wrap; gap: 8px; min-height: 56px; padding: 10px; border: 2px dashed var(--line); border-radius: 10px; background: var(--board); }
+    .done .bank:empty { display: none; }
+    .chip-d { min-height: 40px; padding: 4px 14px; border-radius: 999px; border: 1.5px solid var(--blue); background: #e3eefa; color: var(--chalk); font: inherit; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+    body.dragging, body.dragging * { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+    .chip-d.sel { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    .chip-d.lift { opacity: .35; }
+    .chip-d.ghost { position: fixed; z-index: 999; pointer-events: none; transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+    .chip-d.right { border-color: var(--green); background: #e2f3e8; }
+    .chip-d.wrong { border-color: var(--pink); background: #fbe5e3; }
+    .done .chip-d { cursor: default; }
+    .fix { font-weight: 700; color: var(--green); margin-left: 4px; font-size: .9rem; }
+    .fix::before { content: '→ '; }
+    .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+    .bin { background: var(--board-2); border-radius: 10px; padding: 8px; display: grid; grid-template-rows: auto 1fr; gap: 6px; border: 1.5px solid var(--line); }
+    .bin-t { font-weight: 700; color: var(--title); text-align: center; }
+    .bins.flow { display: flex; align-items: stretch; gap: 6px; }
+    .bins.flow .bin { flex: 1 1 0; min-width: 0; }
+    .flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--title); font-size: 1.5rem; font-weight: 700; flex: 0 0 auto; }
+    @media (max-width: 680px) { .bins.flow { flex-direction: column; } .flow-arrow { transform: rotate(90deg); } }
+    .binzone { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 92px; padding: 6px; border-radius: 8px; background: var(--board-3); }
+
+    /* 第三站特色互動：4-2-6 慢吐深呼吸光圈計時器 */
+    .breath-card {
+      background: linear-gradient(135deg, #eef7f9 0%, #f3f9f3 100%);
+      border: 1.5px solid #9fc9c4;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    @media (max-width: 620px) { .breath-card { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+    .breath-stage { width: 184px; height: 184px; display: grid; place-items: center; position: relative; }
+    .breath-ring {
+      width: 112px; height: 112px; border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #bfe4e0 68%, #7dbbb5 100%);
+      border: 3px solid #4d908a;
+      box-shadow: 0 0 0 10px rgba(125, 187, 181, 0.18);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transform: scale(0.88);
+      transition: transform 0.6s ease, background 0.6s ease, border-color 0.6s ease;
+    }
+    .breath-ring.inhale { transform: scale(1.42); transition-duration: 4s; transition-timing-function: ease-in-out; border-color: #3d84a8; background: radial-gradient(circle, #fff 0%, #c6e5f5 70%, #7eb8d6 100%); }
+    .breath-ring.hold { transform: scale(1.42); transition-duration: 0.25s; border-color: #c79a3b; background: radial-gradient(circle, #fff 0%, #faecc8 70%, #e4c478 100%); }
+    .breath-ring.exhale { transform: scale(0.84); transition-duration: 6s; transition-timing-function: ease-in-out; border-color: #3d8a68; background: radial-gradient(circle, #fff 0%, #cbead9 70%, #7ec29d 100%); }
+    .b-sec { font-size: 2rem; font-weight: 700; color: #234743; line-height: 1.05; }
+    .b-lbl { font-size: .88rem; font-weight: 700; color: #365c57; margin-top: 2px; }
+    .breath-info { display: grid; gap: 8px; }
+    .breath-title { font-size: 1.15rem; font-weight: 700; color: #224b45; }
+    .breath-phase { font-size: 1.05rem; font-weight: 700; color: #2b645c; min-height: 1.6em; }
+    .breath-sub { color: #485e5a; font-size: .94rem; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <script src="../../assets/config.js?v=20261024w"></script>
+  <script src="../../assets/vendor/qrcode.js?v=20261024w"></script>
+  <script src="../../assets/cockpit.js?v=20261024w"></script>
+  <script>
+    function dom(build) {
+      return function (canvas, out) {
+        var box = document.createElement('div');
+        box.className = 'game';
+        canvas.replaceWith(box);
+        build(box, out);
+      };
+    }
+    function h(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+    function same(a, b) { return a.length === b.length && a.every(function (x) { return b.indexOf(x) >= 0; }); }
+    function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+    function dragKit(box) {
+      var picked = null, drag = null;
+      function locked() { return box.classList.contains('done'); }
+      function select(c) {
+        if (picked) picked.classList.remove('sel');
+        picked = c && c !== picked ? c : null;
+        if (picked) picked.classList.add('sel');
+      }
+      function bankOf(c) { return c.closest('.m-item').querySelector('.bank'); }
+      function place(c, zone) {
+        if (!zone || zone.closest('.m-item') !== c.closest('.m-item')) return false;
+        if (zone.classList.contains('blank')) {
+          var old = zone.querySelector('.chip-d');
+          if (old === c) return true;
+          if (old) bankOf(c).appendChild(old);
+        }
+        zone.appendChild(c);
+        zone.closest('.m-item').dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+      }
+      function chip(text, data) {
+        var c = h('button', 'chip-d', text);
+        c.type = 'button';
+        Object.keys(data || {}).forEach(function (k) { c.dataset[k] = data[k]; });
+        c.addEventListener('pointerdown', function (e) {
+          if (locked()) return;
+          e.preventDefault();
+          drag = { c: c, x: e.clientX, y: e.clientY, ghost: null, id: e.pointerId };
+          document.body.classList.add('dragging');
+          c.setPointerCapture(e.pointerId);
+        });
+        c.addEventListener('pointermove', function (e) {
+          if (!drag || drag.c !== c) return;
+          if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) {
+            drag.ghost = c.cloneNode(true);
+            drag.ghost.className = 'chip-d ghost';
+            document.body.appendChild(drag.ghost);
+            c.classList.add('lift');
+          }
+          if (drag.ghost) { drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px'; }
+        });
+        function end(e) {
+          if (!drag || drag.c !== c) return;
+          var d = drag; drag = null;
+          document.body.classList.remove('dragging');
+          if (d.ghost) {
+            d.ghost.remove(); c.classList.remove('lift');
+            var under = document.elementFromPoint(e.clientX, e.clientY);
+            var zone = under && (under.closest('.dz') || (under.closest('.bin') && under.closest('.bin').querySelector('.binzone')));
+            if (zone && zone.classList.contains('bank') && zone.closest('.m-item') === c.closest('.m-item')) { zone.appendChild(c); c.closest('.m-item').dispatchEvent(new Event('change', { bubbles: true })); }
+            else place(c, zone);
+            select(null);
+          } else if (picked && picked !== c && !picked.parentNode.classList.contains('bank') && c.parentNode.classList.contains('bank') && c.closest('.m-item') === picked.closest('.m-item')) {
+            var back = picked; c.parentNode.appendChild(back); select(null); back.closest('.m-item').dispatchEvent(new Event('change', { bubbles: true }));
+          } else select(c);
+        }
+        c.addEventListener('pointerup', end);
+        c.addEventListener('pointercancel', function () { if (drag && drag.ghost) { drag.ghost.remove(); c.classList.remove('lift'); } drag = null; document.body.classList.remove('dragging'); });
+        return c;
+      }
+      box.addEventListener('click', function (e) {
+        if (locked() || !picked || e.target.closest('.chip-d')) return;
+        var zone = e.target.closest('.dz') || (e.target.closest('.bin') && e.target.closest('.bin').querySelector('.binzone'));
+        if (!zone || zone.closest('.m-item') !== picked.closest('.m-item')) return;
+        if (zone.classList.contains('bank')) { zone.appendChild(picked); zone.closest('.m-item').dispatchEvent(new Event('change', { bubbles: true })); select(null); }
+        else if (place(picked, zone)) select(null);
+      });
+      return { chip: chip };
+    }
+
+    function buildBreathingWidget(box) {
+      var wrap = h('div', 'breath-card');
+      var stage = h('div', 'breath-stage');
+      var ring = h('div', 'breath-ring');
+      var secEl = h('div', 'b-sec', '4-2-6');
+      var lblEl = h('div', 'b-lbl', '準備開始');
+      ring.appendChild(secEl); ring.appendChild(lblEl);
+      stage.appendChild(ring);
+
+      var info = h('div', 'breath-info');
+      info.appendChild(h('div', 'breath-title', '課堂體驗：跟著光圈做三次「4-2-6 慢吐深呼吸」'));
+      var phaseEl = h('div', 'breath-phase', '按下按鈕，跟著圓環放大吸氣 4 秒 → 停留 2 秒 → 縮小慢吐 6 秒');
+      var subEl = h('div', 'breath-sub', '科學原理：「吐氣比吸氣慢且長」能啟動副交感神經，像急凍槍一樣幫發燙的杏仁核降溫！');
+      var btnRow = h('div', 'row');
+      var startBtn = h('button', 'g-btn g-main', '▸ 開始 3 回慢吐呼吸練習');
+      startBtn.type = 'button';
+      btnRow.appendChild(startBtn);
+      info.appendChild(phaseEl); info.appendChild(subEl); info.appendChild(btnRow);
+      wrap.appendChild(stage); wrap.appendChild(info);
+      box.appendChild(wrap);
+
+      var timer = null, running = false;
+      function stop(doneMsg) {
+        if (timer) { clearInterval(timer); timer = null; }
+        running = false;
+        ring.className = 'breath-ring';
+        secEl.textContent = doneMsg ? '完成' : '4-2-6';
+        lblEl.textContent = doneMsg ? '好平靜' : '準備開始';
+        phaseEl.textContent = doneMsg || '按下按鈕，跟著圓環放大吸氣 4 秒 → 停留 2 秒 → 縮小慢吐 6 秒';
+        startBtn.textContent = doneMsg ? '▸ 再練一次 4-2-6 呼吸' : '▸ 開始 3 回慢吐呼吸練習';
+      }
+      startBtn.onclick = function () {
+        if (running) { stop(); return; }
+        running = true;
+        startBtn.textContent = '▪ 停止並重設';
+        var steps = [];
+        for (var c = 1; c <= 3; c++) {
+          var p;
+          for (p = 4; p >= 1; p--) steps.push({ cls: 'inhale', s: p, l: '吸氣', msg: '第 ' + c + ' / 3 回｜鼻子慢慢吸氣 4 秒…' });
+          for (p = 2; p >= 1; p--) steps.push({ cls: 'hold', s: p, l: '停留', msg: '第 ' + c + ' / 3 回｜溫柔停住 2 秒…' });
+          for (p = 6; p >= 1; p--) steps.push({ cls: 'exhale', s: p, l: '慢吐', msg: '第 ' + c + ' / 3 回｜嘴巴像吹蒲公英慢慢吐氣 6 秒…' });
+        }
+        var idx = 0;
+        function tick() {
+          if (idx >= steps.length) { stop('太棒了！已完成 3 回 4-2-6 慢吐呼吸，感覺肩膀是不是比較放鬆了？'); return; }
+          var st = steps[idx++];
+          ring.className = 'breath-ring ' + st.cls;
+          secEl.textContent = st.s;
+          lblEl.textContent = st.l;
+          phaseEl.textContent = st.msg;
+        }
+        tick();
+        timer = setInterval(tick, 1000);
+      };
+    }
+
+    function mission(id, items, opts) {
+      opts = opts || {};
+      return dom(function (box) {
+        if (opts.beforeBuild) opts.beforeBuild(box);
+        box.appendChild(h('p', 'hint', '把下面的答案卡拖到空格或框框裡（也可以先點卡片、再點空格）。放錯了可以再拖到別的地方，或點卡片再點新位置；拖回答案區就能取消。全部完成後按「交卷看答案」，才會一起揭曉。'));
+        var kit = dragKit(box), states = [];
+        items.forEach(function (it, k) {
+          var card = h('div', 'm-item'), q = h('div', 'm-q');
+          q.appendChild(h('span', 'n', (k + 1) + '.'));
+          q.appendChild(document.createTextNode(it.q));
+          if (it.type === 'multi') q.appendChild(h('span', 'need', '（選 ' + it.a.length + ' 個）'));
+          if (it.type === 'pick') q.appendChild(h('span', 'need', '（可以多選）'));
+          card.appendChild(q);
+          var st = { it: it, card: card, pick: [], btns: [] };
+
+          if (it.type === 'fill' || it.type === 'sort') {
+            var bank = h('div', 'bank dz');
+            if (it.type === 'fill') {
+              var p = h('div', 'fill-text'), words = [];
+              it.text.split(/(\{[^}]+\})/).forEach(function (part) {
+                var m = part.match(/^\{(.+)\}$/);
+                if (m) { var z = h('span', 'dz blank'); z.dataset.ans = m[1]; p.appendChild(z); words.push(m[1]); }
+                else if (part) p.appendChild(document.createTextNode(part));
+              });
+              card.appendChild(p);
+              shuffle(words.concat(it.extra || [])).forEach(function (w) { bank.appendChild(kit.chip(w)); });
+              card.appendChild(bank);
+            } else {
+              shuffle(it.cards).forEach(function (c) { bank.appendChild(kit.chip(c[0], { bin: c[1] })); });
+              card.appendChild(bank);
+              var bins = h('div', it.flow ? 'bins flow' : 'bins');
+              it.labels.forEach(function (lb, li) {
+                if (it.flow && li > 0) bins.appendChild(h('div', 'flow-arrow', '➜'));
+                var b = h('div', 'bin'), z = h('div', 'dz binzone');
+                if (it.flow) lb = (li + 1) + '. ' + lb;
+                b.appendChild(h('div', 'bin-t', lb));
+                z.dataset.bin = li;
+                b.appendChild(z);
+                bins.appendChild(b);
+              });
+              card.appendChild(bins);
+            }
+            st.bank = bank;
+            card.addEventListener('change', update);
+          } else if (it.type === 'choice' || it.type === 'multi' || it.type === 'pick') {
+            var row = h('div', 'row');
+            it.opts.forEach(function (o, i) {
+              var b = h('button', 'g-btn', o);
+              b.type = 'button';
+              b.onclick = function () {
+                if (box.classList.contains('done')) return;
+                if (it.type === 'choice') st.pick = [i];
+                else {
+                  var at = st.pick.indexOf(i);
+                  if (at >= 0) st.pick.splice(at, 1);
+                  else if (it.type === 'pick' || st.pick.length < it.a.length) st.pick.push(i);
+                }
+                st.btns.forEach(function (x, j) { x.classList.toggle('picked', st.pick.indexOf(j) >= 0); });
+                update();
+              };
+              st.btns.push(b);
+              row.appendChild(b);
+            });
+            card.appendChild(row);
+          } else if (it.type === 'open') {
+            st.text = h('textarea', 'm-text');
+            st.text.placeholder = '寫下你的想法（內容只留在這台平板，不會上傳）';
+            card.appendChild(st.text);
+            var refs = it.refs || (it.why ? [it.why] : null);
+            if (refs && refs.length) {
+              var minLen = it.minLen || 8;
+              var rw = h('div', 'ref-wrap'), rb = h('button', 'ref-btn locked'), rbody = h('div', 'ref-body');
+              rb.type = 'button';
+              rbody.innerHTML = '<b>參考想法：</b><br>' + refs.map(function (r) { return '▸ ' + r; }).join('<br>') +
+                '<div class="ref-note">沒有標準答案，你的真實想法和這些不一樣也很好，具體說出自己的感受最重要。</div>';
+              st.syncRef = function () {
+                var isT = document.body.classList.contains('teacher');
+                var unlocked = isT || box.classList.contains('done') || st.text.value.trim().length >= minLen;
+                rb.classList.toggle('locked', !unlocked);
+                if (rw.classList.contains('open')) rb.textContent = '▾ 收起參考想法';
+                else if (isT) rb.textContent = '▸ 公布參考想法';
+                else if (unlocked) rb.textContent = '▸ 看看參考想法';
+                else rb.textContent = '▸ 看看參考想法（先寫滿 ' + minLen + ' 個字，或交卷後解鎖）';
+              };
+              rb.onclick = function () {
+                var isT = document.body.classList.contains('teacher');
+                var unlocked = isT || box.classList.contains('done') || st.text.value.trim().length >= minLen;
+                if (!unlocked) { st.text.focus(); return; }
+                rw.classList.toggle('open');
+                st.syncRef();
+              };
+              rw.appendChild(rb); rw.appendChild(rbody);
+              card.appendChild(rw);
+              st.refWrap = rw;
+              st.syncRef();
+            }
+            st.text.oninput = function () { update(); if (st.syncRef) st.syncRef(); };
+          }
+          if (it.type !== 'open' && it.why) {
+            var why = h('div', 'why');
+            why.innerHTML = it.why;
+            card.appendChild(why);
+          }
+          box.appendChild(card);
+          states.push(st);
+        });
+        new MutationObserver(function () { states.forEach(function (st) { if (st.syncRef) st.syncRef(); }); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+        function answered(st) {
+          var it = st.it;
+          if (it.type === 'fill') return Array.prototype.every.call(st.card.querySelectorAll('.blank'), function (z) { return z.querySelector('.chip-d'); });
+          if (it.type === 'sort') return !st.bank.querySelector('.chip-d');
+          if (it.type === 'open') return st.text.value.trim().length > 0;
+          if (it.type === 'multi') return st.pick.length === it.a.length;
+          return st.pick.length > 0;
+        }
+        var bar = h('div', 'm-bar'), status = h('span', 'm-status'), btn = h('button', 'g-btn g-main', '交卷看答案'), warned = false;
+        btn.type = 'button';
+        bar.appendChild(status); bar.appendChild(btn);
+        box.appendChild(bar);
+        var score = h('div', 'm-score');
+        box.appendChild(score);
+
+        function update() {
+          var n = states.filter(answered).length;
+          status.textContent = '已完成 ' + n + ' / ' + states.length + ' 題';
+          if (warned && n === states.length) { warned = false; btn.textContent = '交卷看答案'; }
+        }
+        function reveal() {
+          var graded = 0, right = 0;
+          states.forEach(function (st) {
+            var it = st.it, ok = null;
+            st.btns.forEach(function (b) { b.disabled = true; });
+            if (it.type === 'choice' || it.type === 'multi') {
+              st.btns.forEach(function (b, j) {
+                if (it.type === 'choice' ? j === it.a : it.a.indexOf(j) >= 0) b.classList.add('right');
+                else if (st.pick.indexOf(j) >= 0) b.classList.add('wrong');
+              });
+              ok = it.type === 'choice' ? st.pick[0] === it.a : same(st.pick, it.a);
+            } else if (it.type === 'fill') {
+              ok = true;
+              st.card.querySelectorAll('.blank').forEach(function (z) {
+                var c = z.querySelector('.chip-d'), good = c && c.textContent === z.dataset.ans;
+                z.classList.add(good ? 'right' : 'wrong');
+                if (!good) { ok = false; z.appendChild(h('span', 'fix', z.dataset.ans)); }
+              });
+            } else if (it.type === 'sort') {
+              ok = true;
+              st.card.querySelectorAll('.binzone .chip-d').forEach(function (c) {
+                var good = c.dataset.bin === c.parentNode.dataset.bin;
+                c.classList.add(good ? 'right' : 'wrong');
+                if (!good) { ok = false; c.appendChild(h('span', 'fix', it.labels[c.dataset.bin])); }
+              });
+            } else if (it.type === 'open') st.text.readOnly = true;
+            if (ok !== null) { graded++; if (ok) right++; st.card.classList.add(ok ? 'ok' : 'bad'); }
+          });
+          box.classList.add('done');
+          states.forEach(function (st) { if (st.syncRef) st.syncRef(); });
+          score.textContent = graded ? '答對 ' + right + ' / ' + graded + ' 題' + (right === graded ? '，全部答對！' : '，紅色的地方看看正確答案和解說，再想一想。') : '已完成作答，可以點開「看看參考想法」對照看看。';
+          btn.textContent = '重新作答';
+          stampDone(id);
+        }
+        function reset() {
+          box.querySelectorAll('.fix').forEach(function (f) { f.remove(); });
+          states.forEach(function (st) {
+            st.card.classList.remove('ok', 'bad');
+            if (st.bank) {
+              st.card.querySelectorAll('.blank').forEach(function (z) { z.classList.remove('right', 'wrong'); });
+              shuffle(Array.prototype.slice.call(st.card.querySelectorAll('.chip-d'))).forEach(function (c) { c.classList.remove('right', 'wrong', 'sel'); st.bank.appendChild(c); });
+            } else if (st.it.type === 'open') { st.text.readOnly = false; if (st.refWrap) st.refWrap.classList.remove('open'); }
+            else { st.pick = []; st.btns.forEach(function (b) { b.disabled = false; b.className = 'g-btn'; }); }
+          });
+          box.classList.remove('done');
+          states.forEach(function (st) { if (st.syncRef) st.syncRef(); });
+          score.textContent = '';
+          btn.textContent = '交卷看答案';
+          update();
+        }
+        btn.onclick = function () {
+          if (box.classList.contains('done')) return reset();
+          var left = states.length - states.filter(answered).length;
+          if (left && !warned) { warned = true; btn.textContent = '還有 ' + left + ' 題沒完成，確定交卷？'; return; }
+          warned = false;
+          reveal();
+        };
+        update();
+      });
+    }
+
+    var MISSIONS = {
+      messenger: mission('messenger', [
+        { type: 'sort', q: '聽懂情緒信差的悄悄話（對應學習單情 4-1 第二大題）：把校園情境卡拉到對應的精準情緒與提醒',
+          labels: ['Ⓐ 委屈（重視被公平對待）', 'Ⓑ 懊惱與挫折（在乎表現想做好）', 'Ⓒ 焦慮與擔心（提醒提早準備）', 'Ⓓ 羨慕（照見內心的渴望）'],
+          cards: [
+            ['明明有認真打掃，卻被誤會偷懶，心裡悶悶的說不出話', 0],
+            ['考卷發下來粗心錯兩題，生氣塞進書包說「我就是笨啦！」', 1],
+            ['下週要上台發表專題，腦中一直想「萬一忘詞怎麼辦」', 2],
+            ['看見隔壁班同學畫的海報得獎，心裡酸酸的覺得他好厲害', 3]
+          ],
+          why: '每種情緒背後都有保護與提醒的任務，先聽懂信差在說什麼，就不必討厭有情緒的自己。' },
+        { type: 'choice', q: '小芸表面上生氣地把考卷塞進書包說「反正我就是笨啦！」，如果幫她細分，她心裡最真實的情緒比較接近哪兩個詞？',
+          opts: ['(A) 開心與得意', '(B) 懊惱與挫折', '(C) 無聊與放空', '(D) 感激與安心'], a: 1,
+          why: '很多時候「生氣」只是最外層的保護殼，底下藏著對自己的懊惱、挫折或委屈。' },
+        { type: 'choice', q: '關於情緒，下列哪一個觀念最符合心理學研究？',
+          opts: ['(A) 成熟的人永遠只會有開心的情緒', '(B) 難過和生氣都是壞情緒，越快壓下去假裝沒事越好', '(C) 情緒本身沒有對錯好壞，真正影響結果的是我們「怎麼回應它」', '(D) 只要不哭出來，情緒就會自己消失'], a: 2,
+          why: '感受沒有對錯，行為才有選擇。允許情緒存在、精準叫出它的名字，才能健康地調節它。' },
+        { type: 'open', q: '回想最近一次讓你印象深刻的情緒（例如委屈、緊張、懊惱、失落或感動）：當時發生了什麼事？如果用精準的情緒詞來形容，那份情緒其實在提醒你「很在乎什麼」？',
+          refs: [
+            '角度一（自我要求）：「科展初審被挑出好多問題時，我覺得很挫折又懊惱。這份情緒提醒我，其實我非常在乎這次研究，很希望能把作品做好。」',
+            '角度二（朋友相處）：「分組時好朋友先找了別人，我覺得心裡酸酸的、很失落。它提醒我很珍惜這段友誼，希望能被朋友放在心上。」',
+            '角度三（公平與界線）：「我明明有幫忙打掃卻被誤會偷懶，當下覺得很委屈又生氣。這提醒我很重視被公平對待，需要好好把事實說清楚。」'
+          ] }
+      ]),
+
+      brain: mission('brain', [
+        { type: 'fill', q: '大腦主控室解密（對應學習單情 4-1 第一大題）：把正確的字卡拖進空格',
+          text: '大腦深處的 {杏仁核} 是掌管情緒的警報中心，遇到威脅或被誤會時不到一秒就會拉響警報；而額頭後方的 {前額葉} 則是理智總指揮，負責冷靜思考後果與踩下衝動煞車，但它大約要到 {18～25 歲} 才會完全成熟。當情緒太激烈、快要「理智斷線」時，先按下 {黃金 6 秒} 暫停鍵，就能幫理智接回方向盤！',
+          extra: ['小腦', '6 歲'],
+          why: '衝動化學物質在體內最強烈的時間大約 6 秒鐘，先停下來數 6 秒，就能幫前額葉爭取上線時間！' },
+        { type: 'sort', q: '誰在握方向盤？判斷下列反應是「杏仁核劫持（理智斷線）」還是「前額葉上線（接回主導權）」',
+          labels: ['杏仁核劫持（理智斷線）', '前額葉上線（接回主導權）'],
+          cards: [
+            ['輸球當下氣得把球拍摔在地上，對隊友大吼', 0],
+            ['群組裡看到別人誤會我，馬上連發十句難聽的話回嗆', 0],
+            ['感覺拳頭握緊、臉發熱時，先去洗把臉再回來講', 1],
+            ['心裡想著「我現在太氣了，先深呼吸三次再決定怎麼回話」', 1]
+          ],
+          why: '察覺身體發熱或心跳加快時先暫停一下，就是把方向盤交回給前額葉的關鍵動作。' },
+        { type: 'choice', q: '知道「前額葉要到 18～25 歲才完全成熟」這件事，對六年級的我們有什麼真正的幫助？',
+          opts: ['(A) 以後亂發脾氣都可以說「是我的大腦還沒長好，不關我的事」', '(B) 知道情緒衝上來是正常的生理現象，不必過度自責，而且每次練習「先停一下」都是在幫前額葉健身升級', '(C) 代表 25 歲以前完全不可能學會調節情緒，不用白費力氣', '(D) 代表杏仁核是壞東西，應該想辦法讓它消失'], a: 1,
+          why: '腦科學不是亂發脾氣的藉口，而是幫我們理解大腦運作——越常練習覺察與暫停，前額葉和杏仁核之間的神經連結就會越強壯！' },
+        { type: 'open', q: '我的身體預警雷達：當你的「杏仁核警報」快要拉響、快要理智斷線之前，你的身體通常會先出現什麼專屬預警訊號？',
+          refs: [
+            '生氣型訊號：「我快發脾氣前，耳朵跟臉會先發燙、肩膀和拳頭繃得很緊、講話語氣開始變衝。」',
+            '緊張焦慮型訊號：「我太緊張時，手心會冒汗、呼吸變急、肚子緊緊的，腦袋會一直重複想同一句話。」',
+            '委屈關閉型訊號：「我覺得很委屈快哭出來前，喉嚨會像卡住一樣酸酸的，頭低下去完全不想開口說話。」'
+          ] }
+      ]),
+
+      body: mission('body', [
+        { type: 'sort', q: '情緒快爆炸時的「STOP 四步急救卡」：把四張動作卡拉進正確順序',
+          flow: true,
+          labels: ['停下來（Stop）', '慢吐深呼吸（Take a breath）', '覺察命名（Observe）', '選擇下一步（Proceed）'],
+          cards: [
+            ['先不回嘴、不動手，按下 6 秒暫停鍵', 0],
+            ['吸 4 秒、停 2 秒、慢吐 6 秒讓身體降溫', 1],
+            ['問自己「我現在是什麼感覺？身體哪裡緊緊的？」', 2],
+            ['等前額葉回來，再決定怎麼說或怎麼做', 3]
+          ],
+          why: '先停 → 慢呼吸降溫 → 叫出情緒名字 → 再行動，短短十幾秒就能避免事後後悔的衝突。' },
+        { type: 'sort', q: '對症下藥！把狀態與適合的身體調節法拉進對應的框框',
+          labels: ['衝太高・紅燈過熱區（需要降溫剎車）', '掉太低・藍燈沒電區（需要溫和充電）'],
+          cards: [
+            ['跟同學爭執到臉紅脖子粗、心跳超快 → 先離開現場去洗手台洗把冷水臉、做慢吐呼吸', 0],
+            ['上台前腦袋一直亂轉停不下來 → 用 5-4-3-2-1 五感著陸法看眼前五樣物品', 0],
+            ['努力很久卻落選，整個人呆住完全提不起勁 → 用外套披著安靜休息、喝杯溫水，找信任的人陪在旁邊', 1],
+            ['心情悶悶卡卡不想說話 → 聽一首柔和喜歡的歌，到走廊曬太陽慢慢走一圈', 1]
+          ],
+          why: '紅燈過熱時幫身體「降溫慢下來」，藍燈沒電時不逼自己硬撐，溫和幫身心「充電」。' },
+        { type: 'choice', q: '做「4-2-6 慢吐深呼吸」讓情緒降溫時，哪一個小祕訣最關鍵？（對應學習單情 4-2 第一大題）',
+          opts: ['(A) 越快越用力喘氣越好', '(B) 吸氣後憋氣憋越久越好', '(C) 「吐氣比吸氣慢且長」（例如吸 4 秒、慢吐 6 秒），能啟動身體的放鬆神經', '(D) 一邊深呼吸一邊繼續在腦中罵對方'], a: 2,
+          why: '緩慢而細長的吐氣會刺激迷走神經（副交感神經），直接告訴杏仁核「現在安全了，可以解除警報」。' },
+        { type: 'pick', q: '我的身體調節工具箱：以下哪些招式最適合你，或這週想試試看？（可複選）',
+          opts: ['4-2-6 慢吐深呼吸', '5-4-3-2-1 五感著陸法', '離開現場喝口水／洗把臉', '打球跑步流汗運動', '聽喜歡的歌／畫畫塗鴉', '披著外套安靜休息充電'],
+          why: '每個人適合的降溫與充電方式不同，平時多試幾種，才知道哪幾招對自己最有效！' }
+      ], { beforeBuild: buildBreathingWidget }),
+
+      reframe: mission('reframe', [
+        { type: 'sort', q: '抓出腦中小劇場！把每句內心獨白拉到對應的「思考陷阱」',
+          labels: ['全有或全無（非黑即白）', '讀心術（自己亂猜）', '災難化（無限放大）'],
+          cards: [
+            ['海報有一個字塗改過，整張作品就毀了、沒救了！', 0],
+            ['只要沒考滿分，就代表我這學期徹底失敗！', 0],
+            ['早上跟阿哲揮手他沒理我，他一定討厭我了！', 1],
+            ['傳訊息過了十分鐘都已讀不回，他一定不想理我了！', 1],
+            ['這次上台忘詞卡住三秒鐘，全班一定會笑我一輩子！', 2]
+          ],
+          why: '認出「原來我又掉進讀心術／全有全無／災難化陷阱了」，想法就不會牽著鼻子走！' },
+        { type: 'choice', q: '小翔參加數學競賽沒得名，很難過。下列哪一句才是真正的「彈性轉念（重新評估）」，而不是硬逼自己假裝開心？',
+          opts: ['(A) 沒得名超棒的啊！我一點都不難過，哈哈！', '(B) 我果然不是讀資優班的料，以後什麼比賽都不參加了。', '(C) 沒得名真的很失落，因為我準備了很久；不過這次我發現自己在時間分配上卡住了，下次調整策略再挑戰看看。', '(D) 一定是題目出得爛，評審不公平！'], a: 2,
+          why: '(A) 是壓抑真實感受，(B) 是全有全無＋災難化，(C) 先接納失落，再客觀看見可調整的地方，這才是健康的轉念！' },
+        { type: 'choice', q: '當我們對自己太嚴苛、一直罵自己「怎麼這麼笨」時，心理學建議可以用哪一個問題幫自己練習「自我疼惜」？',
+          opts: ['(A) 別人是不是比我更慘？', '(B) 如果現在是我最要好的朋友遇到一模一樣的挫折，我會怎麼溫柔地對他說？', '(C) 要怎樣才能永遠不要再犯任何錯？', '(D) 我是不是應該懲罰自己不准休息？'], a: 1,
+          why: '我們常對好朋友很溫柔、對自己卻很嚴苛。練習像對待好朋友一樣鼓勵自己，能更快從挫折中站起來。' },
+        { type: 'open', q: '幫小宇換副「彈性眼鏡」（對應學習單情 4-2）：小宇早上跟好朋友阿哲揮手，阿哲卻皺著眉頭直接走過去沒理他。小宇心想：「完了，阿哲一定討厭我了！」請幫小宇寫出另一種可能性或新想法。',
+          refs: [
+            '角度一（對方當下的狀態）：「阿哲可能早上有作業忘記帶、肚子不舒服，或心裡正在煩別的事，根本沒注意到我揮手。」',
+            '角度二（感官沒接收到）：「走廊剛好很吵、他可能沒戴眼鏡或在發呆，並不是故意不理我。」',
+            '角度三（直接溫和確認）：「與其自己亂猜難過一整天，下課直接走過去溫和問一句『阿哲你早上還好嗎？』就清楚了！」'
+          ] }
+      ]),
+
+      imessage: mission('imessage', [
+        { type: 'sort', q: '丟火球還是搭橋樑？把句子拉到「你訊息（容易引戰）」或「我訊息（溫和堅定）」',
+          labels: ['✕ 你訊息（指責貼標籤，容易吵起來）', '○ 我訊息（說出感受與需求，好溝通）'],
+          cards: [
+            ['你每次分組都在混，超不負責任的！', 0],
+            ['你耳朵是有問題喔？講幾遍都不聽！', 0],
+            ['當今天輪到我們這組交報告卻還缺你的部分時，我覺得很著急，希望你中午前先跟我說進度。', 1],
+            ['當你在大家面前拿我的身高開玩笑時，我覺得很尷尬也不舒服，希望你以後不要這樣開玩笑。', 1]
+          ],
+          why: '「你訊息」讓人覺得被攻擊而反擊；「我訊息」不罵人也不委屈自己，讓對方聽見你的真實感受與具體期待。' },
+        { type: 'fill', q: '「我訊息」四步驟組裝練習：小組做海報時，同學沒問過你就把你畫好的插圖擦掉重畫。請組合成完整的「我訊息」',
+          text: '當 {我畫好的插圖還沒討論就被擦掉} 時，我覺得很 {委屈又錯愕}，因為 {那是我花了很多下課時間認真畫的}，我希望下次 {想修改前我們可以先一起討論}。',
+          extra: ['你這個人超鴨霸', '隨便你愛怎樣就怎樣'],
+          why: '四塊積木依序是：①當（客觀事實）→ ②我覺得（精準情緒詞）→ ③因為（在乎的原因）→ ④我希望（具體做法）。' },
+        { type: 'choice', q: '好朋友小恩因為音樂比賽失誤沒得獎，趴在桌上眼眶紅紅的。哪一句話最能「先接住他的情緒」？',
+          opts: ['(A) 這有什麼好哭的，下次再比就好啦！', '(B) 我早就跟你說那首曲子太難了吧！', '(C) 你練習了那麼久，沒發揮出來一定覺得很可惜、很難過吧？我在旁邊陪你。', '(D) 別想了啦，你看隔壁班阿凱表現得更糟！'], a: 2,
+          why: '心情低落時，急著說教、糾正或比較，都會讓人覺得不被理解；先同理對方的感受與努力，才是最溫暖的陪伴。' },
+        { type: 'open', q: '好好說話改寫挑戰（對應學習單情 4-2）：請把「你很煩耶！每次我講話你都一直插嘴！」改寫成溫和堅定的「我訊息」（包含：當…時，我覺得…，因為…，我希望…）。',
+          refs: [
+            '對同學討論時：「當我話還沒講完就被打斷的時候，我覺得有點著急也有點不被尊重，因為我想把完整的想法好好說清楚，希望你可以先聽我說完，再換你分享。」',
+            '對家人分享事情時：「當我剛開始說學校發生的事就被打斷給建議時，我覺得有點沮喪，因為我現在只是想先有人聽我說說話，希望你可以先聽我把經過講完。」'
+          ] }
+      ]),
+
+      rx: mission('rx', [
+        { type: 'sort', q: '情緒智慧小偵探畢業考（對應學習單情 4-1 第三大題）：把觀念拉到 ○ 正確 或 ✕ 迷思',
+          labels: ['○ 正確的情緒智慧', '✕ 常見的情緒迷思'],
+          cards: [
+            ['精準叫出情緒的名字，能幫助前額葉上線、減緩衝動', 0],
+            ['「吐氣比吸氣慢且長」的深呼吸，能幫發燙的杏仁核降溫', 0],
+            ['用「我訊息」表達感受，既不必委屈吞忍，也不會刺傷人', 0],
+            ['只要出現生氣或難過，就代表我不夠成熟、抗壓性差', 1],
+            ['流眼淚就是愛哭鬼；其實情感眼淚無法幫身體舒緩壓力', 1],
+            ['轉念就是不管遇到多傷心的事，都要逼自己笑著說太棒了', 1]
+          ],
+          why: '接納每一種情緒信差、善用身體降溫、彈性轉念與「我訊息」，才是真正成熟的情緒調配師！' },
+        { type: 'open', q: '★ 我的專屬《情緒解方處方箋》（對應學習單情 4-2 壓軸大題）：挑一個最常讓你卡住的情境，寫下你的「身體預警訊號」＋「三步專屬解方（降溫→轉念→表達）」＋「超過負荷時的求助對象」。',
+          refs: [
+            '範例一（被誤會生氣時）：「情境：被同學或家人誤會時 → 身體訊號：臉和耳朵發燙、語氣變衝 → 三步解方：① 按 6 秒暫停鍵做三次 4-2-6 慢吐呼吸；② 提醒自己對方可能還不知道完整經過；③ 用『我訊息』把事實說清楚 → 求助網：導師或信任的家人。」',
+            '範例二（比賽或考試失常挫敗時）：「情境：準備很久卻失誤覺得很挫敗時 → 身體訊號：胸口悶緊、不想講話 → 三步解方：① 先去操場走兩圈或披外套安靜充電；② 告訴自己『一次失誤不等於全部失敗，像對好朋友一樣鼓勵自己』；③ 找老師討論調整方法 → 求助網：信任的家人、學校輔導室。」',
+            '範例三（上台發表前極度焦慮時）：「情境：上台前腦袋一片空白 → 身體訊號：手心冒汗、心跳超快 → 三步解方：① 用 5-4-3-2-1 五感著陸法看眼前五樣物品；② 慢吐氣三次；③ 告訴自己『緊張代表我在乎，專注分享內容就好』 → 求助網：資優班老師、好朋友。」'
+          ] },
+        { type: 'open', q: '寫一句溫暖的話送給「偶爾心情不好、覺得自己不夠好」時候的自己：你會怎麼溫柔地接住自己？',
+          refs: [
+            '角度一：「現在覺得難過或卡住都沒關係，你不一定要時時刻刻都很完美，休息一下再出發就好。」',
+            '角度二：「謝謝我的情緒信差來提醒我在乎的事，深呼吸一口，我們一步一步慢慢來。」',
+            '角度三：「就算今天沒有做到一百分，我依然值得被好好對待；需要幫忙時，記得身邊有人願意聽你說。」'
+          ] }
+      ])
+    };
+
+    Cockpit.renderUnit({
+      title: '情緒解方',
+      grade: '六年級資優班',
+      subject: '情意發展・情緒覺察與調節',
+
+      objectives: [
+        '理解每種情緒都是保護與提醒我們的「信差」，能用精準的情緒詞彙說出內心感受',
+        '說出大腦「杏仁核」與「前額葉」的分工，理解理智斷線的原因並練習按下黃金 6 秒暫停鍵',
+        '認識「身心容納之窗」，學會 4-2-6 慢吐深呼吸與 5-4-3-2-1 五感著陸等身體調節技巧',
+        '辨識全有或全無、讀心術、災難化三種思考陷阱，練習換副彈性眼鏡與自我疼惜',
+        '運用「我訊息」四步驟溫和堅定地表達感受，完成專屬的《情緒解方處方箋》'
+      ],
+
+      intro: {
+        title: '開場：每種情緒都是信差，不是敵人',
+        slides: ['assets/cover.jpg']
+      },
+
+      sections: [
+        {
+          title: '第一站：情緒信差來敲門——每種情緒都有任務',
+          text: '我們常以為開心才是「好情緒」，生氣、悲傷、焦慮都是「壞情緒」。其實<b>情緒本身沒有好壞對錯</b>，它們都是大腦派來的<b>信差</b>，提醒你心裡真正在乎的事：<br>▸ <b>快樂</b>：提醒我們珍惜美好、與人分享。<br>▸ <b>悲傷</b>：當失去或落空時幫我們慢下來療傷，也讓身邊的人知道你需要支持。<br>▸ <b>憤怒</b>：提醒「界線被踩到了」或「這件事不公平」，給我們保護自己的力量（但表達方式可以選擇）。<br>▸ <b>恐懼與焦慮</b>：偵測未知挑戰，提醒我們提早準備、防範風險。<br>▸ <b>羨慕</b>：像一面鏡子，照出「原來我心裡也很渴望把這件事做好」。<br><br>別只用「不爽」「隨便」帶過，試著分辨那是<b>委屈、懊惱、焦慮擔心</b>還是<b>羨慕</b>——<b>當你能精準叫出情緒的名字，情緒的強度就會開始下降！</b>',
+          slides: ['assets/s1_messengers.jpg', 'assets/s1_words.jpg'],
+          interactive: MISSIONS.messenger,
+          teacherTips: [
+            '可對照學習單《情 4-1》引言與第二大題「聽懂情緒信差的悄悄話」同步進行。',
+            'TED-Ed〈Why do we cry?〉（播 0:00–3:45，自動開人工繁中字幕）：從科學角度說明「情感眼淚」含有壓力荷爾蒙與天然止痛腦內啡，能幫助身體恢復平衡，破除「流淚＝軟弱愛哭鬼」的迷思。',
+            '闖關答案：1. 委屈＝認真打掃被誤會；懊惱與挫折＝粗心錯兩題塞考卷；焦慮與擔心＝下週上台怕忘詞；羨慕＝看隔壁班海報得獎。2. (B)。3. (C)。4. 開放題，能對應具體情境與精準情緒詞即可。'
+          ]
+        },
+        {
+          title: '第二站：大腦主控室的拔河——杏仁核 vs. 前額葉',
+          text: '為什麼有時候明明知道「發脾氣沒用」，話卻已經衝出口？這跟大腦裡兩個部門的速度差有關：<br>▸ <b>杏仁核（情緒警報器）</b>：位在大腦深處，遇到威脅、緊張或被誤會時，<b>不到一秒鐘</b>就會拉響警報，讓心跳加速、拳頭繃緊。<br>▸ <b>前額葉（理智總指揮）</b>：位在額頭後方，負責冷靜思考後果與踩下衝動煞車；但腦科學發現，<b>前額葉大約要到 18～25 歲才會完全成熟</b>！<br>▸ <b>杏仁核劫持（理智斷線）</b>：當情緒太強烈，杏仁核搶走方向盤、蓋過前額葉訊號，就會做出事後後悔的舉動。<br>▸ <b>黃金 6 秒暫停鍵</b>：衝動化學物質最強烈的時間約 <b>6 秒鐘</b>。察覺身體發燙緊繃時，先停下來數 6 秒，就能幫前額葉接回方向盤！',
+          slides: ['assets/s2_brain.jpg', 'assets/s2_hijack.jpg'],
+          interactive: MISSIONS.brain,
+          teacherTips: [
+            '對應學習單《情 4-1》第一大題填空與「我的身體預警雷達」勾選。',
+            '大愛《青春愛讀書》〈當情緒升起，你控制得住嗎？三隻小豬實戰給你看〉已精剪為兩段：第 1 段 0:12–4:44、第 2 段 4:54–7:15（自動跳過 4:45–4:53 不適合字句），生動示範杏仁核警鈴、前額葉調節與深呼吸急凍槍。',
+            '闖關答案：1. 依序為：杏仁核、前額葉、18～25 歲、黃金 6 秒。2. 杏仁核劫持＝摔球拍大吼、群組連發十句回嗆；前額葉上線＝先去洗臉再講、先深呼吸三次再決定。3. (B)。4. 開放題，說出自己的身體預警訊號即可。'
+          ]
+        },
+        {
+          title: '第三站：身體降溫處方——回到「身心容納之窗」',
+          text: '每個人心裡都有一扇「<b>身心容納之窗</b>」：在窗戶內（綠燈穩定區），我們能冷靜思考、好好溝通；但風暴太大時，可能會跑進兩個極端：<br>▸ <b>衝太高（紅燈過熱區）</b>：心跳飆快、焦慮煩躁、易怒暴走、坐立不安。<br>▸ <b>掉太低（藍燈沒電區）</b>：瞬間沒電、麻木放空、提不起勁、只想躲起來。<br><br>當杏仁核正在發燙時，光靠講道理沒用，要先照顧<b>身體</b>：<br>1. <b>4-2-6 慢吐深呼吸</b>：鼻子吸氣 <b>4 秒</b> → 停留 <b>2 秒</b> → 嘴巴像吹蒲公英慢慢吐氣 <b>6 秒</b>。<b>「吐氣比吸氣慢且長」</b>能啟動放鬆神經，幫杏仁核降溫。<br>2. <b>5-4-3-2-1 五感著陸法</b>：腦袋亂轉時，看現場 <b>5</b> 樣物品、摸 <b>4</b> 種觸感、聽 <b>3</b> 個聲音、聞 <b>2</b> 種氣味、說出 <b>1</b> 個當下感謝，把注意力拉回現在。<br>3. <b>空間轉換與溫和充電</b>：過熱時先離開現場喝口水、洗把臉；沒電時允許自己披著外套安靜休息。',
+          slides: ['assets/s3_window.jpg', 'assets/s3_cool.jpg'],
+          interactive: MISSIONS.body,
+          teacherTips: [
+            '進入闖關前，建議老師直接點開「4-2-6 慢吐深呼吸光圈計時器」，帶全班實際跟著做 3 個循環（共 36 秒），學生體感最深刻！',
+            '兒福聯盟 × 臺灣吧〈情緒起伏大，該怎麼辦？〉已分成兩段：第 1 段 0:00–1:44、第 2 段 1:49–4:58（精準跳過 1:45–1:48 自傷字眼畫面）。',
+            '闖關答案：1. STOP 順序：先不回嘴按暫停鍵 → 吸4停2慢吐6 → 問自己現在什麼感覺 → 等前額葉回來再決定。2. 紅燈過熱＝洗冷水臉慢吐呼吸、五感著陸法；藍燈沒電＝披外套休息喝溫水、聽柔和音樂曬太陽。3. (C)。4. 自由複選無標準答案。'
+          ]
+        },
+        {
+          title: '第四站：想法轉彎處方——換副彈性眼鏡看事情',
+          text: '很多時候讓我們難受好幾天的，不只是「發生的事情」，更是腦中自動播放的「<b>小劇場想法</b>」。常見的三個<b>思考陷阱</b>包括：<br>▸ <b>陷阱① 全有或全無（非黑即白）</b>：「錯一點點，整張作品就全毀了！」<br>▸ <b>陷阱② 讀心術（自己亂猜）</b>：「他沒理我，一定討厭我了！」（其實對方可能沒戴眼鏡或在發呆）<br>▸ <b>陷阱③ 災難化（無限放大）</b>：「上台忘詞三秒鐘，全班一定會笑我一輩子！」<br><br><b>「換副彈性眼鏡（重新評估／轉念）」不是強迫自己假裝開心、硬說太棒了</b>，而是先允許自己難過一下，再問自己兩個問題：<b>「有別的可能嗎？」「如果是我最要好的朋友遇到這件事，我會怎麼溫柔地對他說？」</b>',
+          slides: ['assets/s4_traps.jpg', 'assets/s4_reframe.jpg'],
+          interactive: MISSIONS.reframe,
+          teacherTips: [
+            '與五年級《做壓力的主人》明確區隔：五年級聚焦拆解任務與排輕重緩急（處理事情），本站聚焦認知重評（Cognitive Reappraisal）、破除有毒正能量與自我疼惜（安頓心情）。',
+            'TED-Ed〈How to manage your emotions〉已剪成兩段：第 1 段 0:00–1:32、第 2 段 2:35–4:30（自動開人工繁中字幕，精準跳過 1:33–2:34 成人戀愛與藥物舉例）。',
+            '闖關答案：1. 全有或全無＝海報塗改就全毀、沒滿分就徹底失敗；讀心術＝阿哲沒理我就討厭我、十分鐘已讀不回就不想理我；災難化＝忘詞三秒被笑一輩子。2. (C)。3. (B)。4. 開放題，能寫出另一種合理可能或溫和確認的做法即可。'
+          ]
+        },
+        {
+          title: '第五站：好好說話處方——用「我訊息」搭橋，不傷人也不憋著',
+          text: '生氣或委屈時，憋在心裡說「沒事」會變內傷，直接開罵「都是你每次都這樣！」又會把關係炸壞。試試第三條路——<b>溫和堅定的「我訊息（I-message）」四步驟</b>：<br>1. <b>當【客觀事實】時</b>（不加「每次、永遠」等誇大字眼）<br>2. <b>我覺得【精準情緒詞】</b>（如著急、委屈、困擾、不被尊重）<br>3. <b>因為【我在乎的原因】</b><br>4. <b>我希望【具體可行的做法】</b><br><br>反過來，當身邊的同學或家人心情低落時，<b>先接住對方的感受（「聽起來你真的很難過」），不急著說教、不比較</b>，安靜陪伴就是最溫暖的力量。',
+          slides: ['assets/s5_imessage.jpg', 'assets/s5_listen.jpg'],
+          interactive: MISSIONS.imessage,
+          teacherTips: [
+            '對應學習單《情 4-2》第一大題第 3 小題「我訊息四步驟」改寫練習。課堂討論家庭例子時請一律使用「家人」，照顧不同家庭組成的學生。',
+            '新北市衛生局〈情緒的 37.5℃ 完整版〉設定從 0:49 播至 2:55（跳過開頭叫起床橋段），聚焦放學後說出真實感受與家人溫暖同理陪伴（「有家人陪伴真好」）。',
+            '闖關答案：1. 你訊息＝分組都在混、耳朵有問題；我訊息＝報告缺你的部分覺得著急、拿身高開玩笑覺得不舒服。2. 依序為：我畫好的插圖還沒討論就被擦掉、委屈又錯愕、那是我花了很多下課時間認真畫的、想修改前我們可以先一起討論。3. (C)。4. 開放題，符合四步驟且語氣溫和堅定即可。'
+          ]
+        },
+        {
+          title: '終點站：我的專屬《情緒解方處方箋》',
+          text: '每個人適合的情緒解方都不一樣——平時心情穩定的時候，就先替自己配好專屬的「<b>情緒急救包</b>（身體降溫 → 想法轉彎 → 溫和表達）」，風暴來臨時才不會慌張！<br><br>請記住：<b>當情緒沉重到自己一個人接不住、連續好幾週都睡不好或快樂不起來時，主動求助是最勇敢、最聰明的決定</b>。你可以找信任的家人、導師、學校輔導室，也可以撥打 <b>1925 安心專線</b>（24 小時免付費）。',
+          slides: ['assets/end.jpg'],
+          interactive: MISSIONS.rx,
+          teacherTips: [
+            '終點站第 1 題完全對應學習單《情 4-1》第三大題是非題，第 2 題完全對應《情 4-2》第二大題「★ 我的專屬《情緒解方處方箋》」。',
+            '若發現學生在開放題或課堂中透露長期低落、無助等訊號，請依學校輔導轉介機制溫和關懷協助。',
+            '闖關答案：1. ○ 正確＝叫出情緒名字減緩衝動、吐比吸慢且長幫杏仁核降溫、用我訊息不委屈也不傷人；✕ 迷思＝有生氣難過就是抗壓差、流眼淚無法舒緩壓力、轉念就是逼自己笑說太棒了。2～3. 開放題，具體寫出自己的預警訊號、三步解方、求助對象與自我疼惜話語即可。'
+          ]
+        }
+      ],
+
+      summary: [
+        '每種情緒都是大腦派來的「信差」，沒有好壞對錯；精準叫出情緒的名字，強度就會下降。',
+        '杏仁核不到 1 秒就拉警報，前額葉要到 18～25 歲才成熟；快理智斷線時先按「黃金 6 秒暫停鍵」。',
+        '處方一【身體降溫】：用 4-2-6 慢吐深呼吸（吐比吸慢且長）、5-4-3-2-1 五感著陸法回到「身心容納之窗」。',
+        '處方二【想法轉彎】：揪出全有全無、讀心術、災難化陷阱，換副彈性眼鏡並像對好朋友一樣溫柔對待自己。',
+        '處方三【好好說話】：用「我訊息」四步驟（當事實→我覺得→因為→我希望）溫和堅定搭起溝通橋樑。',
+        '平時配好專屬《情緒解方處方箋》；當情緒超過負荷時，找信任的家人、師長、輔導室或 1925 安心專線求助最勇敢！'
+      ],
+
+      teacher: {
+        mistakes: [
+          '把「轉念」教成「不管多傷心都要馬上開心起來」：那會變成壓抑真實感受，健康的認知重評是先接納難過、再看見其他可能。',
+          '學生正在氣頭上（杏仁核劫持）時急著講道理：應先給空間做身體降溫，等前額葉重新上線再討論。',
+          '討論家庭情境時預設所有學生家裡都有爸爸媽媽：請統一使用「家人」稱呼，溫暖照顧班上不同家庭組成的孩子。'
+        ],
+        links: [
+          { label: 'TED-Ed：Why do we cry? The three types of tears（YouTube，含繁中字幕）', url: 'https://www.youtube.com/watch?v=keMF8YzQoRM' },
+          { label: '大愛電視《青春愛讀書》：當情緒升起，你控制得住嗎？三隻小豬實戰給你看（YouTube）', url: 'https://www.youtube.com/watch?v=NxhtZmOkWbY' },
+          { label: '兒福聯盟 × 臺灣吧：情緒起伏大，該怎麼辦？學習情緒調節的三大技巧（YouTube）', url: 'https://www.youtube.com/watch?v=ZQnMlFCHJLA' },
+          { label: 'TED-Ed：How to manage your emotions（YouTube，含繁中字幕）', url: 'https://www.youtube.com/watch?v=Uew5BbvmLks' },
+          { label: '新北市政府衛生局：情緒的 37.5℃ 完整版（YouTube）', url: 'https://www.youtube.com/watch?v=qflj2FZXPCA' },
+          { label: '衛生福利部 1925 安心專線與心快活心理健康學習平台', url: 'https://wellbeing.mohw.gov.tw/' }
+        ]
+      }
+    });
+
+    document.querySelectorAll('.cp-section h2, .pills .pill').forEach(function (n) { n.textContent = n.textContent.replace(/^\d+\.\s*/, ''); });
+    (function () { var v = document.getElementById('video'); if (v) v.remove(); document.querySelectorAll('.pills .pill').forEach(function (p) { if (p.getAttribute('href') === '#video') p.remove(); }); })();
+
+    function mmss(t) { return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+    var videoRefSyncs = [];
+    new MutationObserver(function () { videoRefSyncs.forEach(function (fn) { fn(); }); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+    function attachVideoAnswers(qBox, answers) {
+      if (!qBox || !answers || !answers.length) return;
+      var rw = document.createElement('div'); rw.className = 'ref-wrap';
+      var rb = document.createElement('button'); rb.className = 'ref-btn'; rb.type = 'button';
+      var rbody = document.createElement('div'); rbody.className = 'ref-body';
+      rbody.innerHTML = '<b>參考答案與想法：</b><br>' + answers.map(function (a, i) { return (i + 1) + '. ' + a; }).join('<br>');
+      function sync() {
+        var isT = document.body.classList.contains('teacher');
+        rb.textContent = rw.classList.contains('open') ? '▾ 收起參考答案' : (isT ? '▸ 公布「邊看邊想」參考答案' : '▸ 先自己想一想，點開看參考答案');
+      }
+      rb.onclick = function () { rw.classList.toggle('open'); sync(); };
+      rw.appendChild(rb); rw.appendChild(rbody);
+      qBox.appendChild(rw);
+      videoRefSyncs.push(sync);
+      sync();
+    }
+
+    function addVideo(secId, ytId, start, title, questions, end, extra, answers) {
+      var sec = document.getElementById(secId), task = sec && Array.prototype.filter.call(sec.querySelectorAll('h3'), function (t) { return t.textContent === '動手操作'; })[0];
+      if (!task) return;
+      var rangeTxt = (start || end) ? '（播放 ' + mmss(start || 0) + '–' + (end ? mmss(end) : '結尾') + '）' : '';
+      var wrap = document.createElement('div');
+      wrap.innerHTML = '<h3>影片時間：' + title + rangeTxt + '</h3><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0' + (start ? '&start=' + start : '') + (end ? '&end=' + end : '') + (extra || '') + '" title="' + title + '" loading="lazy" allowfullscreen></iframe></div>' +
+        (questions ? '<div class="m-item" style="margin-top:10px"><div class="m-q">邊看邊想</div><div>' + questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('<br>') + '</div></div>' : '');
+      attachVideoAnswers(wrap.querySelector('.m-item'), answers);
+      while (wrap.firstChild) sec.insertBefore(wrap.firstChild, task);
+    }
+
+    var tedCC = '&cc_load_policy=1&cc_lang_pref=zh-TW&hl=zh-TW';
+
+    addVideo('sec1', 'keMF8YzQoRM', 0, 'Why do we cry? 三種眼淚的祕密（TED-Ed）', [
+      '影片介紹了哪三種眼淚？切洋蔥流的是哪一種？難過或太感動時流的是哪一種？',
+      '科學家發現「情感眼淚」裡含有哪兩種特別的成分？這對身體和人際關係有什麼幫助？',
+      '有人說「流眼淚就是軟弱愛哭鬼」，看完影片的科學解釋後，你會怎麼回應這句話？'
+    ], 225, tedCC, [
+      '三種眼淚分別是：基本眼淚（保濕殺菌保護角膜）、反射眼淚（沖走洋蔥刺激氣體或灰塵）、情感眼淚（傷心或太激動時流下）。',
+      '含有較高濃度的「壓力荷爾蒙」以及「腦內啡（天然止痛劑）」；能幫助身體釋放緊繃、讓呼吸與心跳穩定下來，同時向身邊的人發出需要支持陪伴的訊號。',
+      '參考想法：流淚不是軟弱，而是大腦與身體幫助情緒恢復平衡、自我療癒的自然保護機制！'
+    ]);
+
+    addVideo('sec2', 'NxhtZmOkWbY', 12, '當情緒升起，你控制得住嗎？三隻小豬實戰給你看（青春愛讀書）第 1 段', null, 284);
+    addVideo('sec2', 'NxhtZmOkWbY', 294, '當情緒升起，你控制得住嗎？三隻小豬實戰給你看（青春愛讀書）第 2 段', [
+      '小紅帽和三隻小豬遇到大野狼時，誰沒有出現「恐懼」的情緒？這說明情緒最初的功能是什麼？',
+      '大腦裡負責拉響情緒警鈴的是哪個部位？負責理智邏輯思考、調節情緒反應的又是哪個部位？',
+      '大野狼吹不倒水泥屋又被嘲笑時為什麼中計失敗？豬小弟用了哪些方法把主導權交回前額葉？'
+    ], 435, null, [
+      '小紅帽沒有恐懼而陷入危險，三隻小豬因為恐懼而蓋房子保護自己；說明情緒最初的功能是為了「保護我們生存」。',
+      '「杏仁核」負責發出情緒警鈴；「前額葉」負責理智思考、調節並安撫過度反應的杏仁核。',
+      '大野狼的杏仁核過度運作、憤怒蓋過了前額葉的理智訊號。豬小弟的方法：① 意識並說出自己的情緒（「我知道我在焦慮，但水泥屋很堅固」）→ ② 先不做後悔的決定 → ③ 用「深呼吸急凍槍」讓杏仁核冷靜 → ④ 專心做具體的事轉移焦慮。'
+    ]);
+
+    addVideo('sec3', 'ZQnMlFCHJLA', 0, '情緒起伏大，該怎麼辦？（兒福聯盟 × 臺灣吧）第 1 段', null, 104);
+    addVideo('sec3', 'ZQnMlFCHJLA', 109, '情緒起伏大，該怎麼辦？（兒福聯盟 × 臺灣吧）第 2 段', [
+      '影片裡的「身心容納之窗」脫窗時，除了「煩躁、易怒暴走」之外，還有哪一種外在不容易看出來的狀態？',
+      '萌學姐說大腦裡住了哪兩個小精靈？為什麼成長階段特別容易情緒起伏大？',
+      '影片教的「平衡容納之窗三大法」是哪三步？如果當下真的沒電、什麼都不想做，可以怎麼照顧自己？'
+    ], 298, null, [
+      '掉到窗戶下方的「過低激發」狀態：感到無力低落、麻木放空、什麼事都不想做，外在較不容易看出來。',
+      '情緒小精靈與理智思考小精靈；因為負責理智的小精靈還在努力長大成熟中，遇到事情時情緒小精靈會優先跳出來反應。',
+      '① 理解自己（深呼吸問自己現在感覺如何）→ ② 調節紓壓轉換心情（離開現場、運動聽歌；若真的什麼都不想做，用外套或被子把自己包起來安靜休息也可以）→ ③ 尋求協助（找信任的人陪伴支持）。'
+    ]);
+
+    addVideo('sec4', 'Uew5BbvmLks', 0, 'How to manage your emotions 如何管理情緒（TED-Ed）第 1 段', null, 92, tedCC);
+    addVideo('sec4', 'Uew5BbvmLks', 155, 'How to manage your emotions 如何管理情緒（TED-Ed）第 2 段', [
+      '影片介紹情緒形成的「歷程模式」有哪四個階段？',
+      '如果每次心情不好都只靠「硬把情緒藏起來壓抑」，長期下來會有什麼影響？哪些做法才是健康持久的策略？',
+      '影片問：「我們應該努力讓自己隨時保持開心嗎？」答案是什麼？為什麼？'
+    ], 270, tedCC, [
+      '四個階段：進入情境 → 引起注意 → 評估情況 → 產生情緒反應。',
+      '長期隱藏壓抑情緒反而會累積更多負面感受與身心負擔；健康持久的策略包含散步、緩慢深呼吸、找支持系統的人聊聊，以及「重新評估（換個角度看事情）」。',
+      '不應該逼自己隨時保持開心！過度強求時時刻刻都要快樂的人，反而常因為自己偶爾難過而感到內疚或沮喪；接納悲傷與挫折，同時看見希望，才是健康的平衡。'
+    ]);
+
+    addVideo('sec5', 'qflj2FZXPCA', 49, '情緒的 37.5℃（新北市政府衛生局）', [
+      '阿明在學校覺得情緒溫度升高時，先試了哪些健康方法幫自己排解心情？',
+      '放學回家面對家人一連串追問，阿明從一開始說「沒事啊」，後來怎麼把真實感受說出來？',
+      '家人聽完阿明的感受後，沒有責罵他，而是怎麼溫暖回應他？這給你什麼啟發？'
+    ], 175, null, [
+      '聽喜歡的音樂放鬆，以及和同學去球場打球運動流汗。',
+      '他不再悶在心裡假裝沒事，而是誠實說出「一直被追問讓我不想講，我現在已經很不開心了」。',
+      '家人先同理並接住他的情緒（「聽起來你現在心情真的很不好，謝謝你願意說出你的感覺」），再尊重地詢問他需要一個人靜一靜還是想聊聊，讓他感受到「有家人陪伴真好」。'
+    ]);
+
+    document.querySelectorAll('section[id^="sec"] h3').forEach(function (t) {
+      if (t.textContent === '動手操作') t.textContent = '闖關任務';
+      if (t.textContent === '資訊圖表' && t.nextElementSibling && t.nextElementSibling.classList.contains('placeholder')) { t.nextElementSibling.remove(); t.remove(); }
+    });
+
+    /* ── 情緒調配師手冊：每一站交卷後點亮一枚處方章（僅存於本機 localStorage，不收個資） ── */
+    var KEY = 'g6-emotion-rx', passport = { done: {} };
+    try { passport = Object.assign(passport, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+    var STOPS = [
+      ['messenger', '情緒信差'],
+      ['brain', '大腦主控室'],
+      ['body', '身體降溫'],
+      ['reframe', '想法轉彎'],
+      ['imessage', '好好說話'],
+      ['rx', '專屬處方箋']
+    ];
+    var panel = document.createElement('section');
+    panel.className = 'cp-section'; panel.id = 'passport';
+    panel.innerHTML = '<h2>我的情緒調配師手冊</h2><p class="hint" style="color:var(--chalk-dim)">完成每一站的闖關任務交卷後，就會蓋上一枚處方印章（紀錄只保存在這台平板上）。</p><div class="stamps" id="stampList"></div><p class="grad" id="grad">六枚處方印章全部集滿！恭喜成為溫柔又有智慧的情緒調配師！</p>';
+    var anchor = document.getElementById('intro') || document.getElementById('top');
+    anchor.parentNode.insertBefore(panel, anchor.nextSibling);
+    var stampEls = STOPS.map(function (s, i) {
+      var a = document.createElement('a');
+      a.className = 'stamp'; a.href = '#sec' + (i + 1);
+      a.innerHTML = '<span class="c">處方' + (i + 1) + '</span><span>' + s[1] + '</span>';
+      panel.querySelector('#stampList').appendChild(a);
+      return a;
+    });
+    function refreshStamps() {
+      var all = true;
+      STOPS.forEach(function (s, i) { var on = !!passport.done[s[0]]; stampEls[i].classList.toggle('on', on); if (!on) all = false; });
+      panel.querySelector('#grad').classList.toggle('show', all);
+    }
+    function stampDone(id) {
+      passport.done[id] = 1;
+      try { localStorage.setItem(KEY, JSON.stringify(passport)); } catch (e) {}
+      refreshStamps();
+    }
+    refreshStamps();
+  </script>
+</body>
+</html>
