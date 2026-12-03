@@ -169,7 +169,6 @@
       var sec = el('section', { class: 'cp-section', id: 'sec' + (i + 1) });
       sec.appendChild(el('h2', { html: (s.standard ? '<span class="tag">' + s.standard + '</span>' : '') + secTitle(s.title, i) }));
       if (s.text) sec.appendChild(el('p', { html: s.text }));
-      sec.appendChild(el('h3', { text: '簡報' }));
       sec.appendChild(carousel(s.slides, '把這個重點的簡報圖片填到 slides'));
       if (s.interactive) { sec.appendChild(el('h3', { text: '動手操作' })); sec.appendChild(interactive(s.interactive)); }
       if (s.quizzes && s.quizzes.length) { sec.appendChild(el('h3', { text: '想一想' })); s.quizzes.forEach(function (q) { sec.appendChild(quiz(q)); }); }
