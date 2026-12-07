@@ -186,6 +186,9 @@
   .u5-pics img, .u5-fig img { width: 100%; height: auto; display: block; margin: 0 auto; }
   .u5-pics figcaption { font-weight: 900; color: var(--cink); margin-top: 4px; }
   .u5-fig img { max-width: 440px; }
+  .u5-fig.u5-main-sm img { max-width: 300px; }
+  .u5-pics.u5-opts { grid-template-columns: repeat(4, 1fr); align-items: end; max-width: 760px; margin-left: auto; margin-right: auto; }
+  @media (max-width: 640px) { .u5-pics.u5-opts { grid-template-columns: repeat(2, 1fr); } }
   .u5-tablewrap { overflow-x: auto; }
   .u5-table { width: 100%; border-collapse: collapse; font-size: 1.05rem; background: #fff; }
   .u5-table th, .u5-table td { border: 2px solid #E4DCCB; padding: 6px 10px; text-align: center; }
@@ -692,13 +695,73 @@
     </div>
     <div class="talk"><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：角柱有上下兩個底面，頂點是「底面邊數 × 2」；角錐只有一個底面和最上面 1 個頂點，所以是「底面邊數 ＋ 1」！</span></div>
   </section>
-  <section class="card c-red" id="q5-1">
-    <div class="card-head"><span class="qno">第 1 題</span><h3 class="ct">展開圖：哪兩條邊會重合？</h3><span class="code">數5-5 填充題 第 3 題</span></div>
+  <section class="card c-blue" id="q5-1">
+    <div class="card-head"><span class="qno">第 1 題</span><h3 class="ct">哪一個表面積和長方體一樣？</h3><span class="code">數5-3 選擇題 第 6 題</span></div>
+    <div class="qbody"><div class="qa">
+    <p class="ask">右圖的長方體與下列選項中的立體圖形均是由邊長為 1 公分的小正方體緊密堆砌而成。若下列有一立體圖形的表面積與右圖的表面積相同，則此圖形為何？</p>
+    <div class="prob-wrap u5-fig u5-main-sm"><img class="fig" src="img/u5/u5_53_q6_main.webp" alt="哪一個表面積和長方體一樣？ 題目圖" loading="lazy"></div>
+    <div class="u5-pics u5-opts"><figure><img class="fig" src="img/u5/u5_53_q6_A.webp" alt="選項 (A)" loading="lazy"><figcaption>(A)</figcaption></figure><figure><img class="fig" src="img/u5/u5_53_q6_B.webp" alt="選項 (B)" loading="lazy"><figcaption>(B)</figcaption></figure><figure><img class="fig" src="img/u5/u5_53_q6_C.webp" alt="選項 (C)" loading="lazy"><figcaption>(C)</figcaption></figure><figure><img class="fig" src="img/u5/u5_53_q6_D.webp" alt="選項 (D)" loading="lazy"><figcaption>(D)</figcaption></figure></div>
+    <div class="row"><button type="button" class="btn" data-toggle="ans5-1" aria-pressed="false">顯示答案</button></div>
+    <p class="u5-reveal" id="ans5-1">答案：(A)</p>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>每塊小正方體有 6 個面。兩塊黏在一起的地方，兩邊各藏起 1 個面。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>表面積 ＝ 塊數 × 6 － 黏住處 × 2。從上面往下看，數數每個圖形有幾處黏在一起。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt" data-yt="IdiRdU4GIAE" data-title="數5-3 哪一個表面積和長方體一樣？ 解題影片"><button type="button" class="yt-cover" aria-label="播放：數5-3 哪一個表面積和長方體一樣？ 解題影片"><img src="https://i.ytimg.com/vi/IdiRdU4GIAE/maxresdefault.jpg" alt="" loading="lazy"><span class="yt-btn"></span></button></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>右圖是長 3、寬 2、高 1 的長方體，表面積 =(3×2+2×1+3×1)×2=22（平方公分）。</li><li>數露在外面的小正方形：(A) 22 個、(B) 20 個、(C) 24 個、(D) 24 個。</li><li>表面積相同的是 (A)。</li></ol>
+      <div class="ending"><p class="final">答案：(A)</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+      </div></div>
+  </section>
+  <section class="card c-green" id="q5-2">
+    <div class="card-head"><span class="qno">第 2 題</span><h3 class="ct">相對面的數字和是 7</h3><span class="code">數5-4 填充題 第 3 題</span></div>
+    <div class="qbody"><div class="qa">
+    <p class="ask">阿哲將一正方體的每一面分別標上 1、2、3、4、5、6 的數字，且使每兩個相對的面所標的數字和為 7，下圖為其展開圖，則圖中：(1) 甲面的數字是（　　）。(2) 乙面的數字是（　　）。(3) 丙面的數字是（　　）。</p>
+    <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_54_q3.webp" alt="相對面的數字和是 7 題目圖" loading="lazy"></div>
+    <div class="row"><button type="button" class="btn" data-toggle="ans5-2" aria-pressed="false">顯示答案</button></div>
+    <p class="u5-reveal" id="ans5-2">答案：(1) 1　(2) 2　(3) 4</p>
+    <div class="row"><button type="button" class="btn u5-try" data-net="q543">🧩 用摺摺看試試</button></div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>一直線上連著的面，隔一格的兩面是相對面。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>排成 Z 字形的四個面，兩端的兩面也是相對面。找到相對面，再用 7 去減。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt" data-yt="mRsJmLw-nyg" data-title="數5-4 相對面的數字和是 7 解題影片"><button type="button" class="yt-cover" aria-label="播放：數5-4 相對面的數字和是 7 解題影片"><img src="https://i.ytimg.com/vi/mRsJmLw-nyg/maxresdefault.jpg" alt="" loading="lazy"><span class="yt-btn"></span></button></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>找相對面：甲和 6 隔一格相對 → 甲 =7−6=1。</li><li>乙和 5 相對 → 乙 =7−5=2。</li><li>3 和丙相對 → 丙 =7−3=4。</li></ol>
+      <div class="ending"><p class="final">答案：(1) 1　(2) 2　(3) 4</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+      </div></div>
+  </section>
+  <section class="card c-purple" id="q5-3">
+    <div class="card-head"><span class="qno">第 3 題</span><h3 class="ct">C 面是什麼顏色？</h3><span class="code">數5-4 填充題 第 4 題</span></div>
+    <div class="qbody"><div class="qa">
+    <p class="ask">一正方體的六個面分別塗上白、黑、紅、藍、綠、黃六種顏色，圖(一)是正方體從 3 個不同角度看起來的結果。若將這個正方體展開如圖(二)，則 C 面應為（　　）色。</p>
+    <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_54_q4_views.webp" alt="C 面是什麼顏色？ 題目圖" loading="lazy"></div>
+    <div class="prob-wrap u5-fig u5-main-sm"><img class="fig" src="img/u5/u5_54_q4_net.webp" alt="C 面是什麼顏色？ 題目圖" loading="lazy"></div>
+    <div class="row"><button type="button" class="btn" data-toggle="ans5-3" aria-pressed="false">顯示答案</button></div>
+    <p class="u5-reveal" id="ans5-3">答案：綠</p>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>先找白色的鄰居：圖(一)中，哪些顏色曾經和白色擺在一起？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>正方體每一面只有 4 個鄰居，剩下碰不到的那個顏色就是對面。展開圖中一排連著的面，隔一格相對。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt" data-yt="c2RWRX4cX-g" data-title="數5-4 C 面是什麼顏色？ 解題影片"><button type="button" class="yt-cover" aria-label="播放：數5-4 C 面是什麼顏色？ 解題影片"><img src="https://i.ytimg.com/vi/c2RWRX4cX-g/maxresdefault.jpg" alt="" loading="lazy"><span class="yt-btn"></span></button></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>圖(一)中和白色相鄰的有藍、黃、黑、紅，所以白色的對面是綠色。</li><li>同理，藍的對面是黑，黃的對面是紅。</li><li>圖(二)中「A 白 B C」一排，隔一格相對，C 和白相對，所以 C 是綠色（A、B 是藍和黑）。</li></ol>
+      <div class="ending"><p class="final">答案：綠</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+      </div></div>
+  </section>
+  <section class="card c-red" id="q5-4">
+    <div class="card-head"><span class="qno">第 4 題</span><h3 class="ct">展開圖：哪兩條邊會重合？</h3><span class="code">數5-5 填充題 第 3 題</span></div>
     <div class="qbody"><div class="qa">
     <p class="ask">下圖為正方體展開圖，摺成正方體時，邊 A 會和邊（　　）重合。</p>
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_55_fill3.webp" alt="展開圖：哪兩條邊會重合？ 題目圖" loading="lazy"></div>
-    <div class="row"><button type="button" class="btn" data-toggle="ans5-1" aria-pressed="false">顯示答案</button></div>
-    <p class="u5-reveal" id="ans5-1">答案：B</p>
+    <div class="row"><button type="button" class="btn" data-toggle="ans5-4" aria-pressed="false">顯示答案</button></div>
+    <p class="u5-reveal" id="ans5-4">答案：B</p>
     <div class="row"><button type="button" class="btn u5-try" data-net="q553">🧩 用摺摺看試試</button></div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
@@ -712,13 +775,13 @@
       <div class="ending"><p class="final">答案：B</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
       </div></div>
   </section>
-  <section class="card c-blue" id="q5-2">
-    <div class="card-head"><span class="qno">第 2 題</span><h3 class="ct">展開圖：A 點會碰到誰？</h3><span class="code">數5-5 填充題 第 4 題</span></div>
+  <section class="card c-blue" id="q5-5">
+    <div class="card-head"><span class="qno">第 5 題</span><h3 class="ct">展開圖：A 點會碰到誰？</h3><span class="code">數5-5 填充題 第 4 題</span></div>
     <div class="qbody"><div class="qa">
     <p class="ask">下圖為正方體展開圖，摺成正方體時，A 點會和哪個點相碰？（　　）點</p>
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_55_fill4.webp" alt="展開圖：A 點會碰到誰？ 題目圖" loading="lazy"></div>
-    <div class="row"><button type="button" class="btn" data-toggle="ans5-2" aria-pressed="false">顯示答案</button></div>
-    <p class="u5-reveal" id="ans5-2">答案：C</p>
+    <div class="row"><button type="button" class="btn" data-toggle="ans5-5" aria-pressed="false">顯示答案</button></div>
+    <p class="u5-reveal" id="ans5-5">答案：C</p>
     <div class="row"><button type="button" class="btn u5-try" data-net="q554">🧩 用摺摺看試試</button></div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
@@ -732,13 +795,13 @@
       <div class="ending"><p class="final">答案：C</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
       </div></div>
   </section>
-  <section class="card c-purple" id="q5-3">
-    <div class="card-head"><span class="qno">第 3 題</span><h3 class="ct">階梯積木的表面積</h3><span class="code">數5-6 應用題 第 8 題</span></div>
+  <section class="card c-purple" id="q5-6">
+    <div class="card-head"><span class="qno">第 6 題</span><h3 class="ct">階梯積木的表面積</h3><span class="code">數5-6 應用題 第 8 題</span></div>
     <div class="qbody"><div class="qa">
     <p class="ask">下圖的形體是由邊長 2 公分的小正方體疊成的，表面積是多少平方公分？</p>
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_56_a8.webp" alt="階梯積木的表面積 題目圖" loading="lazy"></div>
-    <div class="row"><button type="button" class="btn" data-toggle="ans5-3" aria-pressed="false">顯示答案</button></div>
-    <p class="u5-reveal" id="ans5-3">答案：288 平方公分</p>
+    <div class="row"><button type="button" class="btn" data-toggle="ans5-6" aria-pressed="false">顯示答案</button></div>
+    <p class="u5-reveal" id="ans5-6">答案：288 平方公分</p>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
     <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>不要一塊一塊算！從上、下、前、後、左、右 6 個方向看，各看到幾個小正方形？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>從上面看是 4 × 4；從前面看，從左到右每一排的高度是 4、3、2、1。</p></details>
@@ -751,13 +814,13 @@
       <div class="ending"><p class="final">答案：288 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
       </div></div>
   </section>
-  <section class="card c-green" id="q5-4">
-    <div class="card-head"><span class="qno">第 4 題</span><h3 class="ct">挖了三個洞的正方體</h3><span class="code">數5-7 應用題 第 2 題</span></div>
+  <section class="card c-green" id="q5-7">
+    <div class="card-head"><span class="qno">第 7 題</span><h3 class="ct">挖了三個洞的正方體</h3><span class="code">數5-7 應用題 第 2 題</span></div>
     <div class="qbody"><div class="qa">
     <p class="ask">一邊長 30 公分的正方體，由上到下、由左到右、由前到後共有三個底面為邊長 10 公分的正方形、高為 30 公分的長方體的洞，求此立體圖形的表面積是多少平方公分？</p>
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_57_a2.webp" alt="挖了三個洞的正方體 題目圖" loading="lazy"></div>
-    <div class="row"><button type="button" class="btn" data-toggle="ans5-4" aria-pressed="false">顯示答案</button></div>
-    <p class="u5-reveal" id="ans5-4">答案：7200 平方公分</p>
+    <div class="row"><button type="button" class="btn" data-toggle="ans5-7" aria-pressed="false">顯示答案</button></div>
+    <p class="u5-reveal" id="ans5-7">答案：7200 平方公分</p>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
     <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>外表面：6 個大面各被挖掉一個 10 × 10 的洞。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>洞裡面的牆：中間 10 × 10 × 10 的地方三個洞交會，沒有牆；每個洞只剩兩段通道。</p></details>
@@ -770,13 +833,13 @@
       <div class="ending"><p class="final">答案：7200 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
       </div></div>
   </section>
-  <section class="card c-red" id="q5-5">
-    <div class="card-head"><span class="qno">第 5 題</span><h3 class="ct">一個頂點三個面的數字和</h3><span class="code">數5-7 應用題 第 5 題</span></div>
+  <section class="card c-red" id="q5-8">
+    <div class="card-head"><span class="qno">第 8 題</span><h3 class="ct">一個頂點三個面的數字和</h3><span class="code">數5-7 應用題 第 5 題</span></div>
     <div class="qbody"><div class="qa">
     <p class="ask">將下圖摺成一個正方體，相交同一頂點的三個面上的數字和最大是多少？</p>
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_57_a5.webp" alt="一個頂點三個面的數字和 題目圖" loading="lazy"></div>
-    <div class="row"><button type="button" class="btn" data-toggle="ans5-5" aria-pressed="false">顯示答案</button></div>
-    <p class="u5-reveal" id="ans5-5">答案：180</p>
+    <div class="row"><button type="button" class="btn" data-toggle="ans5-8" aria-pressed="false">顯示答案</button></div>
+    <p class="u5-reveal" id="ans5-8">答案：180</p>
     <div class="row"><button type="button" class="btn u5-try" data-net="q575">🧩 用摺摺看試試</button></div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
@@ -790,13 +853,13 @@
       <div class="ending"><p class="final">答案：180</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
       </div></div>
   </section>
-  <section class="card c-blue" id="q5-6">
-    <div class="card-head"><span class="qno">第 6 題</span><h3 class="ct">由展開圖求體積</h3><span class="code">數5-8 應用題 第 7 題</span></div>
+  <section class="card c-blue" id="q5-9">
+    <div class="card-head"><span class="qno">第 9 題</span><h3 class="ct">由展開圖求體積</h3><span class="code">數5-8 應用題 第 7 題</span></div>
     <div class="qbody"><div class="qa">
     <p class="ask">下圖是一個長方體的展開圖，當摺成長方體時，它的體積是多少 cm³？</p>
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_58_a7.webp" alt="由展開圖求體積 題目圖" loading="lazy"></div>
-    <div class="row"><button type="button" class="btn" data-toggle="ans5-6" aria-pressed="false">顯示答案</button></div>
-    <p class="u5-reveal" id="ans5-6">答案：105 cm³</p>
+    <div class="row"><button type="button" class="btn" data-toggle="ans5-9" aria-pressed="false">顯示答案</button></div>
+    <p class="u5-reveal" id="ans5-9">答案：105 cm³</p>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
     <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>把長方體的三個邊叫做甲、乙、丙。8 cm、12 cm、10 cm 各是哪兩個邊加起來？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>三個式子全部加起來，等於（甲＋乙＋丙）的 2 倍。</p></details>
@@ -809,13 +872,13 @@
       <div class="ending"><p class="final">答案：105 cm³</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
       </div></div>
   </section>
-  <section class="card c-purple" id="q5-7">
-    <div class="card-head"><span class="qno">第 7 題</span><h3 class="ct">拿掉 8 塊小正方體</h3><span class="code">數5-8 應用題 第 9 題</span></div>
+  <section class="card c-purple" id="q5-10">
+    <div class="card-head"><span class="qno">第 10 題</span><h3 class="ct">拿掉 8 塊小正方體</h3><span class="code">數5-8 應用題 第 9 題</span></div>
     <div class="qbody"><div class="qa">
     <p class="ask">如圖，將 64 塊邊長為 1 公分的小正方體堆砌成邊長為 4 公分的實心正方體。若拿掉圖中 8 塊綠色小正方體，則新立體圖形的表面積為多少平方公分？</p>
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_58_a9.webp" alt="拿掉 8 塊小正方體 題目圖" loading="lazy"></div>
-    <div class="row"><button type="button" class="btn" data-toggle="ans5-7" aria-pressed="false">顯示答案</button></div>
-    <p class="u5-reveal" id="ans5-7">答案：100 平方公分</p>
+    <div class="row"><button type="button" class="btn" data-toggle="ans5-10" aria-pressed="false">顯示答案</button></div>
+    <p class="u5-reveal" id="ans5-10">答案：100 平方公分</p>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
     <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>拿掉以後，哪些面不見了？又有哪些新的面露出來？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>凹槽有一面後牆和左右兩面側牆，上、下是打通的。</p></details>
@@ -828,13 +891,13 @@
       <div class="ending"><p class="final">答案：100 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
       </div></div>
   </section>
-  <section class="card c-green" id="q5-8">
-    <div class="card-head"><span class="qno">第 8 題</span><h3 class="ct">塗色長方體切成小正方體</h3><span class="code">數5-8 專題討論 第 1 題</span></div>
+  <section class="card c-green" id="q5-11">
+    <div class="card-head"><span class="qno">第 11 題</span><h3 class="ct">塗色長方體切成小正方體</h3><span class="code">數5-8 專題討論 第 1 題</span></div>
     <div class="qbody"><div class="qa">
     <p class="ask">將 4 個長、寬、高皆為 6cm、5cm、4cm 的長方體分別塗色，如下圖，第 1 個塗 1 面、第 2 個塗 2 面、第 3 個塗 3 面、第 4 個塗 4 面，塗色後再把所有長方體分割成邊長 1cm 的小正方體，分割完最多有幾個小正方體只有一面塗色？</p>
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_58_topic.webp" alt="塗色長方體切成小正方體 題目圖" loading="lazy"></div>
-    <div class="row"><button type="button" class="btn" data-toggle="ans5-8" aria-pressed="false">顯示答案</button></div>
-    <p class="u5-reveal" id="ans5-8">答案：210 個</p>
+    <div class="row"><button type="button" class="btn" data-toggle="ans5-11" aria-pressed="false">顯示答案</button></div>
+    <p class="u5-reveal" id="ans5-11">答案：210 個</p>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
     <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>只有一面塗色的小正方體，在塗色面上，但不能碰到另一個塗色面。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>塗上下兩面時，高是 4，上下兩層不會互相碰到；塗到側面時，要扣掉和上下面重疊的那一排。</p></details>
