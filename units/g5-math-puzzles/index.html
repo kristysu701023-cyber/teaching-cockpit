@@ -210,7 +210,8 @@
               border-radius: 14px; background: radial-gradient(circle at 50% 40%, #fff 0, var(--cbg) 75%); }
   .u5-stage:active { cursor: grabbing; }
   .u5-scene { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
-  .u5-face { position: absolute; width: 92px; height: 92px; transform-style: preserve-3d; }
+  .u5-face { position: absolute; width: var(--fs, 92px); height: var(--fs, 92px); transform-style: preserve-3d; }
+  .u5-stage.sm .u5-face > b { font-size: 1rem; }
   .u5-face > b { position: absolute; inset: 0; display: grid; place-items: center; font: 900 1.5rem var(--hand);
                  color: var(--ink); border: 2.5px solid var(--pen); border-radius: 3px; backface-visibility: visible; opacity: .9; }
   .u5-msg { text-align: center; font-weight: 900; font-size: 1.2rem; min-height: 1.8em; margin: 6px 0 0; }
@@ -223,7 +224,8 @@
           border: 2.5px solid var(--pen); border-radius: 12px; }
   .u5-count { list-style: none; padding: 0; margin: 6px 0 0; font-size: 1.15rem; line-height: 1.9; }
   .u5-count b { color: var(--ans); font-size: 1.3rem; }
-  @media (max-width: 640px) { .u5-stage { height: 320px; } .u5-face { width: 58px; height: 58px; } .u5-face > b { font-size: 1rem; } }
+  @media (max-width: 640px) { .u5-stage { height: 320px; }
+    .u5-fig.u5-wide { overflow-x: auto; } .u5-fig.u5-wide img { min-width: 600px; } }
 /* U5_CSS_END */
   /* YT_CSS_START */
   .yt-cover { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; margin: 0; border: 0;
@@ -1218,6 +1220,8 @@
   function build(k) {
     cur = k; scene.innerHTML = ""; faces = [];
     var cells = NETS[k][1], labels = NETS[k][2], S = size();
+    // 面的大小只由這裡決定（CSS 讀 --fs），避免 CSS 斷點和 JS 算的格距不一致而重疊或裂開
+    stage.style.setProperty("--fs", S + "px"); stage.classList.toggle("sm", S < 70);
     var cen = foldCenters(cells), seen = {}, ok = true, pairIdx = [];
     cen.forEach(function (c, i) { var s = c.join(); if (seen[s]) ok = false; seen[s] = 1; });
     var pc = 0;
@@ -1274,14 +1278,14 @@
   }
   slider.addEventListener("input", update);
   pair.addEventListener("change", paint);
-  var timer = null;
-  box.querySelector(".fold-play").addEventListener("click", function (e) {
-    var btn = e.currentTarget;
-    if (timer) { clearInterval(timer); timer = null; btn.textContent = "▶ 自動摺"; return; }
-    var dir = slider.value >= 100 ? -1 : 1; btn.textContent = "⏸ 暫停";
+  var timer = null, playBtn = box.querySelector(".fold-play");
+  function stop() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = "▶ 自動摺"; }
+  playBtn.addEventListener("click", function () {
+    if (timer) { stop(); return; }
+    var dir = slider.value >= 100 ? -1 : 1; playBtn.textContent = "⏸ 暫停";
     timer = setInterval(function () {
       var v = +slider.value + dir * 2; slider.value = Math.max(0, Math.min(100, v)); update();
-      if (v <= 0 || v >= 100) { clearInterval(timer); timer = null; btn.textContent = "▶ 自動摺"; }
+      if (v <= 0 || v >= 100) stop();
     }, 30);
   });
   var drag = null;
@@ -1292,11 +1296,11 @@
     drag = [e.clientX, e.clientY]; update();
   });
   ["pointerup", "pointercancel"].forEach(function (n) { stage.addEventListener(n, function () { drag = null; }); });
-  return { build: build, rebuild: function () { if (cur && !box.hidden) build(cur); } };
+  return { build: build, stop: stop, rebuild: function () { if (cur && !box.hidden && stage.clientWidth > 0 && size() !== faces[0].S) build(cur); } };
   }
   var folders = [];
   var lab = Folder(document.getElementById("lab-fold")); folders.push(lab);
-  pick.addEventListener("change", function () { lab.build(pick.value); });
+  pick.addEventListener("change", function () { lab.stop(); lab.build(pick.value); });
   lab.build("n1");
   // 題目卡片裡的「用摺摺看試試」：就在題目下方打開自己的摺摺看
   document.querySelectorAll(".u5-try").forEach(function (b) {
@@ -1305,6 +1309,7 @@
       var open = box.hidden;
       box.hidden = !open; b.setAttribute("aria-expanded", String(open));
       b.textContent = open ? "🧩 收起摺摺看" : "🧩 用摺摺看試試";
+      if (f) f.stop();
       if (open) {
         if (!f) { f = Folder(box); folders.push(f); }
         box.querySelector(".fold-t").value = 0; f.build(b.dataset.net);
