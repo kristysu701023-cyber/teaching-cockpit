@@ -337,7 +337,7 @@
                 '<div class="ref-note">沒有標準答案，你的真實想法和這些不一樣也很好，具體說出理由最重要。</div>';
               st.syncRef = function () {
                 var isT = document.body.classList.contains('teacher');
-                var unlocked = isT || box.classList.contains('done') || st.text.value.trim().length >= minLen;
+                var unlocked = true; // Kristy 2026-12-04：參考想法不上鎖
                 rb.classList.toggle('locked', !unlocked);
                 if (rw.classList.contains('open')) rb.textContent = '▾ 收起參考想法';
                 else if (isT) rb.textContent = '▸ 公布參考想法';
@@ -346,7 +346,7 @@
               };
               rb.onclick = function () {
                 var isT = document.body.classList.contains('teacher');
-                var unlocked = isT || box.classList.contains('done') || st.text.value.trim().length >= minLen;
+                var unlocked = true; // Kristy 2026-12-04：參考想法不上鎖
                 if (!unlocked) { st.text.focus(); return; }
                 rw.classList.toggle('open');
                 st.syncRef();

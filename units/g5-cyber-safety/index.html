@@ -914,7 +914,7 @@
       var pledgeWrap = panel.querySelector('#pledgeRef'), pledgeBtn = panel.querySelector('#pledgeRefBtn');
       function syncPledgeRef() {
         var isT = document.body.classList.contains('teacher');
-        var unlocked = isT || pledgeIn.value.trim().length >= 5;
+        var unlocked = true; // Kristy 2026-12-04：參考想法不上鎖，誰都能直接點開
         pledgeBtn.classList.toggle('locked', !unlocked);
         if (pledgeWrap.classList.contains('open')) pledgeBtn.textContent = '▾ 收起參考想法';
         else if (isT) pledgeBtn.textContent = '▸ 公布參考想法';
@@ -923,7 +923,6 @@
       }
       pledgeBtn.onclick = function () {
         var isT = document.body.classList.contains('teacher');
-        if (!isT && pledgeIn.value.trim().length < 5) { pledgeIn.focus(); return; }
         pledgeWrap.classList.toggle('open');
         syncPledgeRef();
       };
