@@ -187,6 +187,7 @@
   .u5-pics figcaption { font-weight: 900; color: var(--cink); margin-top: 4px; }
   .u5-fig img { max-width: 440px; }
   .u5-fig.u5-main-sm img { max-width: 300px; }
+  .u5-fig.u5-wide img { max-width: 1100px; }
   .u5-pics.u5-opts { grid-template-columns: repeat(4, 1fr); align-items: end; max-width: 760px; margin-left: auto; margin-right: auto; }
   @media (max-width: 640px) { .u5-pics.u5-opts { grid-template-columns: repeat(2, 1fr); } }
   .u5-tablewrap { overflow-x: auto; }
@@ -198,6 +199,7 @@
   .fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 .2em; }
   .u5-reveal { visibility: hidden; text-align: center; margin: 10px 0 0; font-weight: 900; font-size: 1.35rem; color: var(--ans); }
   .u5-reveal.show { visibility: visible; }
+  .u5-lab[hidden] { display: none; }
   .u5-lab { background: #fff; border: 2.5px solid var(--pen); border-radius: 18px; padding: 14px; margin-top: 10px; }
   .u5-ctrl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; font-weight: 700; font-size: 1.1rem; margin: 6px 0; }
   .u5-ctrl select { font: inherit; font-weight: 700; padding: 4px 8px; border: 2px solid var(--pen); border-radius: 10px; background: var(--hl-soft); max-width: 100%; }
@@ -669,17 +671,17 @@
   <section class="card c-blue" id="lab5-1">
     <div class="card-head"><span class="qno">動手玩 1</span><h3 class="ct">正方體展開圖摺摺看</h3><span class="code">互動實驗</span></div>
     <p class="ask">選一個展開圖，拖動滑桿把它摺起來。用手指（或滑鼠）拖曳圖形可以轉動看看！</p>
-    <div class="u5-lab">
+    <div class="u5-lab" id="lab-fold">
       <div class="u5-ctrl">
         <label>展開圖：<select id="fold-pick"></select></label>
-        <label class="u5-check"><input type="checkbox" id="fold-pair"> 相對面塗同色</label>
+        <label class="u5-check"><input type="checkbox" class="fold-pair"> 相對面塗同色</label>
       </div>
-      <div class="u5-stage" id="fold-stage"><div class="u5-scene" id="fold-scene"></div></div>
+      <div class="u5-stage"><div class="u5-scene"></div></div>
       <div class="u5-ctrl">
-        <span>攤平</span><input type="range" id="fold-t" min="0" max="100" value="0" aria-label="摺疊程度"><span>摺好</span>
-        <button type="button" class="btn" id="fold-play">▶ 自動摺</button>
+        <span>攤平</span><input type="range" class="fold-t" min="0" max="100" value="0" aria-label="摺疊程度"><span>摺好</span>
+        <button type="button" class="btn fold-play">▶ 自動摺</button>
       </div>
-      <p class="u5-msg" id="fold-msg"></p>
+      <p class="u5-msg"></p>
     </div>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：一排連著的面，隔一格的兩面就是相對面！</span></div>
   </section>
@@ -722,7 +724,19 @@
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_54_q3.webp" alt="相對面的數字和是 7 題目圖" loading="lazy"></div>
     <div class="row"><button type="button" class="btn" data-toggle="ans5-2" aria-pressed="false">顯示答案</button></div>
     <p class="u5-reveal" id="ans5-2">答案：(1) 1　(2) 2　(3) 4</p>
-    <div class="row"><button type="button" class="btn u5-try" data-net="q543">🧩 用摺摺看試試</button></div>
+    <div class="row"><button type="button" class="btn u5-try" data-net="q543" aria-expanded="false" aria-controls="fold5-2">🧩 用摺摺看試試</button></div>
+    <div class="u5-lab" id="fold5-2" hidden>
+      <div class="u5-ctrl">
+        
+        <label class="u5-check"><input type="checkbox" class="fold-pair"> 相對面塗同色</label>
+      </div>
+      <div class="u5-stage"><div class="u5-scene"></div></div>
+      <div class="u5-ctrl">
+        <span>攤平</span><input type="range" class="fold-t" min="0" max="100" value="0" aria-label="摺疊程度"><span>摺好</span>
+        <button type="button" class="btn fold-play">▶ 自動摺</button>
+      </div>
+      <p class="u5-msg"></p>
+    </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
     <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>一直線上連著的面，隔一格的兩面是相對面。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>排成 Z 字形的四個面，兩端的兩面也是相對面。找到相對面，再用 7 去減。</p></details>
@@ -762,7 +776,19 @@
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_55_fill3.webp" alt="展開圖：哪兩條邊會重合？ 題目圖" loading="lazy"></div>
     <div class="row"><button type="button" class="btn" data-toggle="ans5-4" aria-pressed="false">顯示答案</button></div>
     <p class="u5-reveal" id="ans5-4">答案：B</p>
-    <div class="row"><button type="button" class="btn u5-try" data-net="q553">🧩 用摺摺看試試</button></div>
+    <div class="row"><button type="button" class="btn u5-try" data-net="q553" aria-expanded="false" aria-controls="fold5-4">🧩 用摺摺看試試</button></div>
+    <div class="u5-lab" id="fold5-4" hidden>
+      <div class="u5-ctrl">
+        
+        <label class="u5-check"><input type="checkbox" class="fold-pair"> 相對面塗同色</label>
+      </div>
+      <div class="u5-stage"><div class="u5-scene"></div></div>
+      <div class="u5-ctrl">
+        <span>攤平</span><input type="range" class="fold-t" min="0" max="100" value="0" aria-label="摺疊程度"><span>摺好</span>
+        <button type="button" class="btn fold-play">▶ 自動摺</button>
+      </div>
+      <p class="u5-msg"></p>
+    </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
     <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>先找「轉角」：兩個正方形在同一個轉角相鄰時，摺起來它們的邊會碰在一起。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>一步一步把轉角的邊配對，配到最上面那一格的左邊時，看它會碰到哪一條。</p></details>
@@ -782,7 +808,19 @@
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_55_fill4.webp" alt="展開圖：A 點會碰到誰？ 題目圖" loading="lazy"></div>
     <div class="row"><button type="button" class="btn" data-toggle="ans5-5" aria-pressed="false">顯示答案</button></div>
     <p class="u5-reveal" id="ans5-5">答案：C</p>
-    <div class="row"><button type="button" class="btn u5-try" data-net="q554">🧩 用摺摺看試試</button></div>
+    <div class="row"><button type="button" class="btn u5-try" data-net="q554" aria-expanded="false" aria-controls="fold5-5">🧩 用摺摺看試試</button></div>
+    <div class="u5-lab" id="fold5-5" hidden>
+      <div class="u5-ctrl">
+        
+        <label class="u5-check"><input type="checkbox" class="fold-pair"> 相對面塗同色</label>
+      </div>
+      <div class="u5-stage"><div class="u5-scene"></div></div>
+      <div class="u5-ctrl">
+        <span>攤平</span><input type="range" class="fold-t" min="0" max="100" value="0" aria-label="摺疊程度"><span>摺好</span>
+        <button type="button" class="btn fold-play">▶ 自動摺</button>
+      </div>
+      <p class="u5-msg"></p>
+    </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
     <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>中間 4 格會圍成一圈側面，最左格和最右格是相鄰的。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>上面那一格摺成頂面時，它的左邊會貼到哪一格的上邊？</p></details>
@@ -973,7 +1011,19 @@
     <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_57_a5.webp" alt="一個頂點三個面的數字和 題目圖" loading="lazy"></div>
     <div class="row"><button type="button" class="btn" data-toggle="ans5-15" aria-pressed="false">顯示答案</button></div>
     <p class="u5-reveal" id="ans5-15">答案：180</p>
-    <div class="row"><button type="button" class="btn u5-try" data-net="q575">🧩 用摺摺看試試</button></div>
+    <div class="row"><button type="button" class="btn u5-try" data-net="q575" aria-expanded="false" aria-controls="fold5-15">🧩 用摺摺看試試</button></div>
+    <div class="u5-lab" id="fold5-15" hidden>
+      <div class="u5-ctrl">
+        
+        <label class="u5-check"><input type="checkbox" class="fold-pair"> 相對面塗同色</label>
+      </div>
+      <div class="u5-stage"><div class="u5-scene"></div></div>
+      <div class="u5-ctrl">
+        <span>攤平</span><input type="range" class="fold-t" min="0" max="100" value="0" aria-label="摺疊程度"><span>摺好</span>
+        <button type="button" class="btn fold-play">▶ 自動摺</button>
+      </div>
+      <p class="u5-msg"></p>
+    </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
     <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
     <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>先找出三組相對面。相對面不可能交在同一個頂點。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>交在同一頂點的三個面，剛好是每一組相對面各挑一個。</p></details>
@@ -1028,7 +1078,7 @@
     <div class="card-head"><span class="qno">第 18 題</span><h3 class="ct">塗色長方體切成小正方體</h3><span class="code">數5-8 專題討論 第 1 題</span></div>
     <div class="qbody"><div class="qa">
     <p class="ask">將 4 個長、寬、高皆為 6cm、5cm、4cm 的長方體分別塗色，如下圖，第 1 個塗 1 面、第 2 個塗 2 面、第 3 個塗 3 面、第 4 個塗 4 面，塗色後再把所有長方體分割成邊長 1cm 的小正方體，分割完最多有幾個小正方體只有一面塗色？</p>
-    <div class="prob-wrap u5-fig"><img class="fig" src="img/u5/u5_58_topic.webp" alt="塗色長方體切成小正方體 題目圖" loading="lazy"></div>
+    <div class="prob-wrap u5-fig u5-wide"><img class="fig" src="img/u5/u5_58_topic.webp" alt="塗色長方體切成小正方體 題目圖" loading="lazy"></div>
     <div class="row"><button type="button" class="btn" data-toggle="ans5-18" aria-pressed="false">顯示答案</button></div>
     <p class="u5-reveal" id="ans5-18">答案：210 個</p>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
@@ -1134,8 +1184,6 @@
   var NETS = {"n1": ["1-4-1 型（1）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [0, -1]], null], "n2": ["1-4-1 型（2）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, -1]], null], "n3": ["1-4-1 型（3）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [2, -1]], null], "n4": ["1-4-1 型（4）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [3, -1]], null], "n5": ["1-4-1 型（5）", [[0, 0], [1, 0], [2, 0], [3, 0], [1, 1], [1, -1]], null], "n6": ["1-4-1 型（6）", [[0, 0], [1, 0], [2, 0], [3, 0], [1, 1], [2, -1]], null], "n7": ["2-3-1 型（1）", [[0, 0], [1, 0], [2, 0], [-1, 1], [0, 1], [0, -1]], null], "n8": ["2-3-1 型（2）", [[0, 0], [1, 0], [2, 0], [-1, 1], [0, 1], [1, -1]], null], "n9": ["2-3-1 型（3）", [[0, 0], [1, 0], [2, 0], [-1, 1], [0, 1], [2, -1]], null], "n10": ["2-2-2 階梯型", [[1, 1], [0, 2], [1, 2], [2, 1], [2, 0], [3, 0]], null], "n11": ["3-3 型", [[2, 1], [0, 1], [1, 1], [2, 0], [3, 0], [4, 0]], null], "q533": ["數5-3 二2：甲乙丙丁戊己", [[1, 0], [0, 1], [0, 0], [2, 0], [3, 0], [1, -1]], ["丙", "甲", "乙", "戊", "己", "丁"]], "q543": ["數5-4 二3：阿哲的正方體", [[1, 0], [1, 1], [0, 0], [2, 0], [2, -1], [3, -1]], ["乙", "3", "甲", "6", "丙", "5"]], "q553": ["數5-5 二3：邊 A 和誰重合", [[1, 1], [0, 2], [1, 2], [2, 1], [2, 0], [3, 0]], ["", "含A邊", "", "", "含B邊", ""]], "q554": ["數5-5 二4：A 點碰到誰", [[1, 0], [0, 1], [0, 0], [2, 0], [3, 0], [3, -1]], ["", "含A點", "含B點", "", "含C點", ""]], "q575": ["數5-7 第5題：數字展開圖", [[1, 0], [1, 1], [0, 0], [2, 0], [3, 0], [3, -1]], ["65", "38", "57", "21", "73", "50"]], "x1": ["✗ 數5-3 一7 (A)", [[2, 0], [0, 0], [1, 0], [2, 1], [3, 1], [3, 2]], null], "x2": ["✗ 數5-3 一7 (C)", [[0, 2], [1, 2], [2, 2], [3, 2], [0, 1], [0, 0]], null], "x3": ["✗ 數5-3 一7 (D)", [[2, 2], [0, 2], [1, 2], [3, 2], [2, 1], [2, 0]], null]};
   var pick = document.getElementById("fold-pick");
   if (!pick) return;
-  var scene = document.getElementById("fold-scene"), stage = document.getElementById("fold-stage");
-  var slider = document.getElementById("fold-t"), msg = document.getElementById("fold-msg"), pair = document.getElementById("fold-pair");
   var PALETTE = ["#FFD6DC", "#CFE5FF", "#E4D6FF", "#D3F2DC", "#FFF1A8", "#FFDDBF"];
   var PAIRC = ["#FFB3C1", "#9CC9FF", "#B8F0C8"];
   var groups = [["1-4-1 型", ["n1","n2","n3","n4","n5","n6"]], ["2-3-1 型", ["n7","n8","n9"]], ["其他型", ["n10","n11"]],
@@ -1145,8 +1193,6 @@
     g[1].forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = NETS[k][0]; og.appendChild(o); });
     pick.appendChild(og);
   });
-  var faces = [], rx = -24, ry = 28, cur;
-  function size() { return stage.clientWidth < 500 ? 58 : 92; }
   // 摺疊模擬（與 Python cube_net.fold 相同）：回傳每格的面中心
   function add(a, b) { return [a[0]+b[0], a[1]+b[1], a[2]+b[2]]; }
   function neg(a) { return [-a[0], -a[1], -a[2]]; }
@@ -1163,6 +1209,12 @@
     }
     return cells.map(function (c) { var p = place[key(c)]; return add(p[0], [(p[1][0]+p[2][0])/2, (p[1][1]+p[2][1])/2, (p[1][2]+p[2][2])/2]); });
   }
+  // 一個摺摺看元件（動手玩 1 和各題卡片各一個）
+  function Folder(box) {
+  var scene = box.querySelector(".u5-scene"), stage = box.querySelector(".u5-stage");
+  var slider = box.querySelector(".fold-t"), msg = box.querySelector(".u5-msg"), pair = box.querySelector(".fold-pair");
+  var faces = [], rx = -24, ry = 28, cur;
+  function size() { return stage.clientWidth < 500 ? 58 : 92; }
   function build(k) {
     cur = k; scene.innerHTML = ""; faces = [];
     var cells = NETS[k][1], labels = NETS[k][2], S = size();
@@ -1220,11 +1272,10 @@
     if (t >= 1) { msg.textContent = faces.ok ? "✅ 可以摺成正方體！" : "❌ 有兩個面疊在一起，還缺一個面，摺不成正方體。"; msg.className = "u5-msg " + (faces.ok ? "ok" : "no"); }
     else { msg.textContent = t > 0 ? "摺疊中……" : "先猜猜看：這個展開圖可以摺成正方體嗎？"; msg.className = "u5-msg"; }
   }
-  pick.addEventListener("change", function () { build(pick.value); });
   slider.addEventListener("input", update);
   pair.addEventListener("change", paint);
   var timer = null;
-  document.getElementById("fold-play").addEventListener("click", function (e) {
+  box.querySelector(".fold-play").addEventListener("click", function (e) {
     var btn = e.currentTarget;
     if (timer) { clearInterval(timer); timer = null; btn.textContent = "▶ 自動摺"; return; }
     var dir = slider.value >= 100 ? -1 : 1; btn.textContent = "⏸ 暫停";
@@ -1241,14 +1292,26 @@
     drag = [e.clientX, e.clientY]; update();
   });
   ["pointerup", "pointercancel"].forEach(function (n) { stage.addEventListener(n, function () { drag = null; }); });
+  return { build: build, rebuild: function () { if (cur && !box.hidden) build(cur); } };
+  }
+  var folders = [];
+  var lab = Folder(document.getElementById("lab-fold")); folders.push(lab);
+  pick.addEventListener("change", function () { lab.build(pick.value); });
+  lab.build("n1");
+  // 題目卡片裡的「用摺摺看試試」：就在題目下方打開自己的摺摺看
   document.querySelectorAll(".u5-try").forEach(function (b) {
+    var box = document.getElementById(b.getAttribute("aria-controls")), f = null;
     b.addEventListener("click", function () {
-      pick.value = b.dataset.net; slider.value = 0; build(pick.value);
-      document.getElementById("lab5-1").scrollIntoView({ behavior: "smooth", block: "start" });
+      var open = box.hidden;
+      box.hidden = !open; b.setAttribute("aria-expanded", String(open));
+      b.textContent = open ? "🧩 收起摺摺看" : "🧩 用摺摺看試試";
+      if (open) {
+        if (!f) { f = Folder(box); folders.push(f); }
+        box.querySelector(".fold-t").value = 0; f.build(b.dataset.net);
+      }
     });
   });
-  var resizeT; window.addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(function () { build(cur); }, 200); });
-  build("n1");
+  var resizeT; window.addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(function () { folders.forEach(function (f) { f.rebuild(); }); }, 200); });
 
   // ---------------- 角柱、角錐計數器 ----------------
   var NUM = ["", "", "", "三", "四", "五", "六", "七", "八", "九", "十"];
