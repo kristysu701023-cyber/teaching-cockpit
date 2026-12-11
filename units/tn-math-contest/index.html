@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>臺南市國小數學競賽・精選難題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FFFDF6; --ink: #2B2B33; --muted: #5E6270; --pen: #3A3A3A;
+    --hl: #FFE45C; --hl-soft: #FFF4B8; --ans: #E23B4E;
+    --red: #EF6B7B;    --red-bg: #FFF1F2;    --red-ink: #C8323F;
+    --blue: #5B9BE8;   --blue-bg: #EEF6FF;   --blue-ink: #1E5FB3;
+    --purple: #A77BE0; --purple-bg: #F6F0FF; --purple-ink: #6A3DB0;
+    --green: #5DBE7E;  --green-bg: #EEFAF1;  --green-ink: #23804A;
+    --hand: "Huninn", "jf-openhuninn-2.0", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); line-height: 1.7;
+         font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+         background-color: var(--paper);
+         background-image: radial-gradient(#E9E2CF 1.2px, transparent 1.2px);
+         background-size: 22px 22px; }
+  header, main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 22px; }
+  .home { display: inline-block; color: var(--muted); text-decoration: none; font-weight: 700;
+          background: #fff; border: 2px solid var(--pen); border-radius: 999px; padding: 2px 14px; }
+  .home:hover { background: var(--hl-soft); }
+
+  .hero { position: relative; text-align: center; padding: 26px 8px 8px; }
+  .title { margin: 0; font-family: var(--hand); font-weight: 900; line-height: 1.15;
+           font-size: clamp(2.6rem, 11vw, 6.6rem); letter-spacing: .04em; }
+  .title span { display: inline-block; -webkit-text-stroke: 2px var(--pen); paint-order: stroke fill;
+                text-shadow: 3px 4px 0 rgba(0,0,0,.12); }
+  .t1 { color: #3D8BE0; transform: rotate(-4deg); } .t2 { color: #E8506A; transform: translateY(-4px); }
+  .t3 { color: #FFC21A; transform: rotate(3deg); } .t4 { color: #4CAF6E; transform: translateY(-2px) rotate(-2deg); }
+  .t5 { color: #8E5BD6; transform: rotate(4deg); }
+  .ribbon { display: inline-block; margin: 12px 0 0; padding: 8px 26px; font-weight: 900; font-size: 1.35rem;
+            background: var(--hl); border: 2.5px solid var(--pen); border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--pen); }
+  .badge { position: absolute; right: -24px; top: -26px; z-index: 2; margin: 0; padding: 12px 20px; font-family: var(--hand); font-size: 1.45rem;
+           font-weight: 900; line-height: 1.3; color: var(--red-ink); background: #FFE3E8;
+           border: 2.5px solid var(--pen); border-radius: 50% 46% 52% 44% / 52% 50% 48% 46%; transform: rotate(-8deg); }
+  .doodle { position: absolute; width: 58px; height: 58px; }
+  .d1 { left: 18.5%; top: -4px; transform: rotate(-12deg); } .d2 { right: -6px; bottom: 6px; width: 46px; height: 46px; }
+  @media (max-width: 640px) { .badge { display: none; } .doodle { width: 34px; height: 34px; } .d1 { left: 4px; top: 4px; } .d2 { right: 2px; width: 26px; height: 26px; }
+    .title { font-size: 3.1rem; } .ribbon { font-size: .88rem; padding: 5px 12px; } }
+
+  h2.unit { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 34px 0 4px; font-size: 1.6rem;
+            font-family: var(--hand); font-weight: 900; }
+  .utab { background: var(--red); color: #fff; padding: 2px 16px 2px 14px; border: 2.5px solid var(--pen);
+          border-radius: 14px 26px 26px 14px; font-size: 1.15rem; }
+  .utab.u9 { background: var(--blue); }
+  .utab.u10 { background: var(--purple); }
+  .utab b { font-size: 1.6rem; color: #FFE45C; margin: 0 2px; -webkit-text-stroke: 1px var(--pen); paint-order: stroke fill; }
+  .usem { font-size: .9rem; font-weight: 700; color: var(--muted); background: #fff; border: 2px dashed #C9C2AE;
+          border-radius: 999px; padding: 0 10px; }
+  .usub { font-size: .95rem; font-weight: 700; color: var(--muted); font-family: "Noto Sans TC", sans-serif; }
+
+  .card { --c: var(--red); --cbg: var(--red-bg); --cink: var(--red-ink);
+          background: var(--cbg); border: 3px solid var(--c); border-radius: 26px; padding: 22px 24px 20px;
+          margin: 22px 0; box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 30%, transparent); }
+  .c-red { --c: var(--red); --cbg: var(--red-bg); --cink: var(--red-ink); }
+  .c-blue { --c: var(--blue); --cbg: var(--blue-bg); --cink: var(--blue-ink); }
+  .c-purple { --c: var(--purple); --cbg: var(--purple-bg); --cink: var(--purple-ink); }
+  .c-green { --c: var(--green); --cbg: var(--green-bg); --cink: var(--green-ink); }
+  .card-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .qno { background: var(--c); color: #fff; font-weight: 900; font-family: var(--hand); padding: 2px 14px;
+         border-radius: 14px; border: 2.5px solid var(--pen); font-size: 1.05rem; }
+  h3.ct { margin: 0; font-family: var(--hand); font-weight: 900; font-size: 1.7rem; color: var(--ink); }
+  .code { margin-left: auto; font-size: .85rem; font-weight: 700; color: var(--cink); background: #fff;
+          border: 1.5px solid var(--c); border-radius: 999px; padding: 0 10px; }
+  .ask { margin: 8px 0 14px; font-weight: 700; font-size: 1.35rem; line-height: 1.65; }
+  @media (max-width: 640px) { .ask { font-size: 1.1rem; } }
+
+  /* 觀念教導單欄滿版卡片（對齊五年級 g5 配置） */
+  .cgrid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 12px; }
+  .cbox { background: #fff; border: 2.5px solid var(--pen); border-radius: 18px; padding: 16px 22px; }
+  .cbox h4 { margin: 0 0 8px; font-family: var(--hand); font-size: 1.35rem; color: var(--cink); }
+  .cbox p { margin: 0 0 10px; font-size: 1.05rem; }
+  .cbox .ex { color: var(--muted); font-size: .95rem; }
+  .csvg-wrap { background: #FFFDF8; border: 1.5px solid #E4DCCB; border-radius: 14px; padding: 12px; display: flex; justify-content: center; }
+  .csvg { width: 100%; max-width: 720px; height: auto; }
+  .clist { margin: 0; padding-left: 1.3em; font-size: 1.08rem; line-height: 1.85; }
+  .clist li { margin: 6px 0; }
+  .formula { display: inline-block; background: var(--cbg); border: 2px solid var(--c); border-radius: 10px;
+             padding: 2px 12px; font-weight: 900; color: var(--ink); margin: 3px 4px 3px 0; }
+  .ex-line { margin: 4px 0 4px 1.2em; color: var(--ink); font-size: 1.04rem; }
+  .ans-val { color: var(--ans); font-weight: 900; }
+  .warn-box { margin-top: 10px; padding: 10px 14px; background: #FFF1F2; border: 2px dashed var(--red);
+              border-radius: 12px; color: var(--red-ink); font-weight: 700; font-size: 1rem; }
+  .ctbl { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 1rem; text-align: center; background: #fff; }
+  .ctbl th, .ctbl td { border: 2px solid var(--pen); padding: 7px 6px; }
+  .ctbl thead th { background: var(--hl-soft); color: var(--ink); }
+  .ctbl tbody th { background: var(--cbg); color: var(--cink); }
+
+  .prob-wrap { display: flex; justify-content: center; background: #fff; border: 2.5px solid var(--pen);
+               border-radius: 18px; padding: 12px; background-image:
+               linear-gradient(#EEF3FA 1px, transparent 1px), linear-gradient(90deg, #EEF3FA 1px, transparent 1px);
+               background-size: 20px 20px; }
+  .prob { width: 100%; max-width: 640px; height: auto; }
+  .prob .ans { fill: var(--ans); opacity: 0; transition: opacity .3s; }
+  .prob.show .ans { opacity: 1; }
+  .row { display: flex; justify-content: center; margin-top: 14px; }
+  .btn { font: inherit; font-weight: 900; font-size: 1.08rem; background: var(--hl); color: var(--ink);
+         border: 2.5px solid var(--pen); border-radius: 999px; padding: 8px 28px; cursor: pointer;
+         box-shadow: 3px 3px 0 var(--pen); transition: transform .1s, box-shadow .1s; }
+  .btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--pen); }
+  .btn:active, .btn[aria-pressed="true"] { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--pen); }
+  .btn[aria-pressed="true"] { background: #fff; }
+
+  h3.sec { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 28px 0 10px;
+           font-family: var(--hand); font-weight: 900; font-size: 1.75rem; color: var(--cink); }
+  .snum { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%;
+          background: var(--c); color: #fff; font-size: 1.2rem; line-height: 1; padding-bottom: .14em; border: 2.5px solid var(--pen); }
+  .bubble { position: relative; font-size: 1.25rem; color: var(--ink); background: #fff; border: 2.5px solid var(--pen);
+            border-radius: 22px; padding: 8px 20px; margin-left: 12px; font-weight: 700; }
+  .bubble::before { content: ""; position: absolute; left: -11px; top: 50%; margin-top: -7px; border: 7px solid transparent;
+                    border-right: 10px solid var(--pen); border-left: 0; }
+
+  details { background: #fff; border: 2.5px solid color-mix(in srgb, var(--c) 55%, #fff); border-radius: 18px;
+            padding: 12px 22px; margin: 12px 0; }
+  details[open] { border-color: var(--c); }
+  details.hint[open] { background: var(--hl-soft); }
+  summary { cursor: pointer; font-weight: 900; font-size: 1.3rem; }
+  .bulb { margin-right: 8px; }
+  details p { margin: 10px 0 6px; font-size: 1.2rem; line-height: 1.85; }
+  .yt { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000;
+        border: 3px solid var(--pen); box-shadow: 4px 4px 0 color-mix(in srgb, var(--c) 45%, transparent); }
+  .yt iframe, .yt video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .yt-lite { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer;
+             background: #000 center / cover no-repeat; }
+  .yt-btn { position: absolute; left: 50%; top: 50%; width: 76px; height: 54px; margin: -27px 0 0 -38px;
+            background: #FF0033; border-radius: 14px; transition: transform .15s; }
+  .yt-btn::after { content: ""; position: absolute; left: 30px; top: 15px; border-style: solid;
+                   border-width: 12px 0 12px 21px; border-color: transparent transparent transparent #fff; }
+  .yt-lite:hover .yt-btn, .yt-lite:focus-visible .yt-btn { transform: scale(1.1); }
+  .yt-lite:focus-visible { outline: 4px solid var(--hl); outline-offset: -6px; }
+  .steps ol { list-style: none; counter-reset: st; margin: 12px 0; padding: 0; }
+  .steps li { counter-increment: st; position: relative; padding: 4px 0 4px 2.4em; margin: 6px 0; font-size: 1.2rem; line-height: 1.8; }
+  .steps li::before { content: counter(st); position: absolute; left: 0; top: 6px; width: 1.65em; height: 1.65em;
+                      display: grid; place-items: center; border-radius: 50%; font-size: 1rem; font-weight: 900;
+                      color: var(--cink); background: var(--cbg); border: 2px solid var(--c); line-height: 1; padding-bottom: .1em; }
+  .final { display: inline-block; color: var(--ans); font-weight: 900; font-size: 1.45rem; margin: 8px 0 6px;
+           padding: 4px 18px; background: linear-gradient(transparent 45%, var(--hl) 45%); }
+  .sq { display: inline-block; width: .7em; height: .8em; border: 2px solid currentColor; border-radius: 2px;
+        vertical-align: -.1em; margin: 0 .08em; opacity: .75; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+          font-size: 0.85em; line-height: 1.05; margin: 0 3px; }
+  .frac .num { border-bottom: 2px solid currentColor; padding: 0 4px 1px; }
+  .frac .den { padding: 1px 4px 0; }
+
+  .toc { margin: 18px auto 0; background: #fff; border: 2.5px solid var(--pen); border-radius: 20px;
+         padding: 12px 18px 16px; box-shadow: 4px 4px 0 var(--pen); text-align: left; }
+  .toc-h { margin: 0 0 10px; font-family: var(--hand); font-weight: 900; font-size: 1.2rem; }
+  .toc-h::before { content: "📖 "; }
+  .toc-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+  .toc-tab { appearance: none; font: inherit; color: var(--ink); background: var(--paper);
+             border: 2px solid var(--pen); border-radius: 14px; padding: 7px 16px;
+             font-weight: 900; font-size: 1rem; cursor: pointer;
+             transition: background .15s, transform .1s, box-shadow .1s; }
+  .toc-tab:hover { background: var(--hl-soft); transform: translateY(-1px); }
+  .toc-tab.active { background: var(--hl); border-width: 2.5px; box-shadow: 3px 3px 0 var(--pen); transform: translate(-1px, -1px); }
+  .toc-tab .tnum { color: var(--muted); font-size: .88em; margin-right: 6px; }
+  .toc-tab.active .tnum { color: var(--ink); }
+  .unit-panel { display: none; }
+  .unit-panel.active { display: block; animation: tabFade .2s ease; }
+  @keyframes tabFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .to-top { position: fixed; right: 14px; bottom: 16px; z-index: 10; font-weight: 900; text-decoration: none; color: var(--ink);
+            background: var(--hl); border: 2.5px solid var(--pen); border-radius: 999px; padding: 6px 14px;
+            box-shadow: 3px 3px 0 var(--pen); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .to-top.on { opacity: 1; pointer-events: auto; }
+  html { scroll-behavior: smooth; }
+  .ch { display: inline-block; width: 64px; height: 96px; flex: none; object-fit: contain; }
+  .hero .ch-l, .hero .ch-r { position: absolute; bottom: 0; width: 150px; height: 235px; }
+  .hero .ch-l { left: calc(50% - 440px); animation: bob 3s ease-in-out infinite; }
+  .hero .ch-r { right: calc(50% - 440px); animation: bob 3s ease-in-out 1.5s infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .names { margin: 10px 0 0; font-size: 1.55rem; color: var(--muted); font-weight: 700; }
+  @media (max-width: 640px) { .names { font-size: 1.15rem; } }
+  .names b { color: var(--red-ink); } .names b + b { color: var(--blue-ink); }
+  .talk { display: flex; align-items: flex-end; gap: 10px; margin: 6px 0 12px; }
+  .talk .ch, .ending .ch { width: 96px; height: 152px; }
+  .talk .bubble { margin: 0 0 36px 12px; font-family: var(--hand); font-size: 1.35rem; font-weight: 900; color: var(--ink); }
+  .ending { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .ending .bubble { margin: 0 0 36px 12px; font-family: var(--hand); font-size: 1.3rem; font-weight: 900; }
+  footer { text-align: center; color: var(--muted); font-size: 1rem; padding: 18px 16px 42px;
+           display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; }
+  footer .tips { display: inline-block; color: var(--ink); font-size: 1.65rem; background: #fff; border: 3px solid var(--pen);
+                 border-radius: 18px; padding: 12px 28px; box-shadow: 4px 4px 0 var(--pen); }
+  footer .tips b { color: var(--red-ink); font-family: var(--hand); font-size: 1.9rem; }
+  footer p { margin: 14px 0 0; flex-basis: 100%; }
+  footer .duo { display: flex; } footer .duo .ch { width: 165px; height: 190px; }
+  @media (max-width: 960px) { .hero .ch-l, .hero .ch-r { width: 115px; height: 180px; } .hero .ch-l { left: calc(50% - 400px); } .hero .ch-r { right: calc(50% - 400px); } .badge { display: none; } .d1 { left: calc(50% - 345px); top: 8px; } }
+  @media (max-width: 640px) {
+    .hero .ch-l, .hero .ch-r { width: 44px; height: 72px; bottom: auto; top: -54px; }
+    .hero .ch-l { left: auto; right: 52px; } .hero .ch-r { right: 0; }
+    h3.sec { font-size: 1.3rem; } .snum { font-size: .95rem; } summary { font-size: 1.05rem; } details p, .steps li { font-size: 1rem; }
+    .talk .ch, .ending .ch { width: 52px; height: 84px; }
+    .talk .bubble, .ending .bubble { flex: 1 1 0; max-width: max-content; min-width: 0; font-size: 1rem; padding: 4px 12px; margin-bottom: 14px; }
+    footer .duo .ch { width: 88px; height: 100px; } footer .tips { flex: 1 1 0; min-width: 0; font-size: 1.1rem; padding: 8px 14px; }
+    footer .tips b { font-size: 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero .ch-l, .hero .ch-r { animation: none; } }
+
+  /* ===== 臺南市國小數學競賽 單元專用 ===== */
+  .title { font-size: clamp(2rem, 5.6vw, 3.7rem); }
+  @media (min-width: 961px) { .hero .ch-l { left: calc(50% - 470px); } .hero .ch-r { right: calc(50% - 470px); } }
+  .utab.ut2 { background: var(--blue); } .utab.ut3 { background: var(--purple); }
+  .utab.ut4 { background: var(--green); } .utab.ut5 { background: #F59E0B; }
+  .prob-wrap.img { flex-direction: column; align-items: center; padding: 16px; }
+  .qimg { display: block; width: 100%; max-width: 980px; height: auto; background: #fff; }
+  .ans-line { text-align: center; }
+  .swipe-tip { display: none; margin: 6px 0 0; text-align: center; color: var(--muted); font-size: .9rem; font-weight: 700; }
+  .ans-reveal { margin: 12px 0 0; padding: 4px 18px; font-weight: 900; font-size: 1.45rem; color: var(--ans);
+                background: linear-gradient(transparent 45%, var(--hl) 45%); display: none; }
+  .ans-reveal.show { display: inline-block; }
+  .sol-fig { margin: 14px 0 6px; text-align: center; }
+  .sol-fig img { width: 100%; max-width: 760px; height: auto; background: #fff; border: 2.5px solid var(--pen); border-radius: 16px; }
+  .sol-fig figcaption { color: var(--muted); font-size: 1rem; font-weight: 700; margin-top: 4px; }
+  .yt-wait { display: grid; place-items: center; text-align: center; min-height: 150px; padding: 18px;
+             background: #fff; border: 3px dashed color-mix(in srgb, var(--c) 60%, #fff); border-radius: 18px;
+             font-family: var(--hand); font-weight: 900; font-size: 1.3rem; color: var(--cink); }
+  .yt-wait small { display: block; font-family: "Noto Sans TC", sans-serif; font-size: 1rem; color: var(--muted); font-weight: 700; }
+  .note { margin: 6px 0 10px; padding: 8px 14px; background: #FFF9E6; border: 2px dashed #E2B93B; border-radius: 12px;
+          font-size: 1.02rem; color: var(--ink); }
+  .src { color: var(--muted); font-size: .95rem; }
+  @media (max-width: 640px) { .title { font-size: 2.05rem; }
+    .prob-wrap.img { overflow-x: auto; align-items: flex-start; padding: 10px; } .qimg { min-width: 760px; }
+    .swipe-tip { display: block; } .ans-reveal { font-size: 1.1rem; } .yt-wait { font-size: 1.05rem; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="../../index.html">← 教學駕駛艙</a>
+  <div class="hero">
+    <svg class="doodle d1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.6 10.4L36 15l-8.6 7.6L30 34l-10-5.8L10 34l2.6-11.4L4 15l11.4-1.6z" fill="#FFD84D" stroke="#3A3A3A" stroke-width="2" stroke-linejoin="round"/></svg>
+    <svg class="doodle d2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.6 10.4L36 15l-8.6 7.6L30 34l-10-5.8L10 34l2.6-11.4L4 15l11.4-1.6z" fill="#FFB3C1" stroke="#3A3A3A" stroke-width="2" stroke-linejoin="round"/></svg>
+    <p class="badge">個人賽<br>精選難題</p>
+    <h1 class="title"><span class="t1">臺</span><span class="t2">南</span><span class="t3">市</span><span class="t4">國</span><span class="t5">小</span><span class="t1">數</span><span class="t2">學</span><span class="t3">競</span><span class="t4">賽</span></h1>
+    <p class="ribbon">109～114 年個人賽精選 20 題｜先自己想・再看提示・最後看詳解</p>
+    <p class="names">解謎搭檔：<b>名偵探 X</b>和<b>助手 Y</b></p>
+    <img class="ch ch-l" src="../../assets/mascot/x_hello.webp" alt="名偵探 X 揮手打招呼">
+    <img class="ch ch-r" src="../../assets/mascot/y_hello.webp" alt="助手 Y 抱著大鉛筆">
+  </div>
+  <nav class="toc" id="toc" aria-label="目錄"></nav>
+</header>
+
+<main>
+  <h2 class="unit" id="u1"><span class="utab ut1">第<b>1</b>關</span><span class="utitle">數論與倍數</span><span class="usem">5 題</span><span class="usub">韓信點兵・質因數・位值原理・倍數判別</span></h2>
+  <section class="card c-red" id="q1">
+    <div class="card-head"><span class="qno">第 1 題</span><h3 class="ct">兩百多顆糖果怎麼分</h3><span class="code">111 年 非選第 1 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/111-n01.jpg" alt="111 年 非選第 1 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-1">答：262 顆</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-1" aria-controls="ans-1" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>每 2 顆一袋剛好分完，代表糖果數是偶數；每 5 顆一袋剩 2 顆，代表個位數字只能是 2 或 7。兩個線索合起來，個位數字是多少？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>個位是 2 的數減掉 3，個位就變成 9。在兩百多的範圍裡，找一個個位是 9 的 7 的倍數。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>每 2 顆一袋剛好分完 → 糖果數是偶數</li><li>每 5 顆一袋剩 2 顆 → 個位數字是 2 或 7</li><li>又是偶數 → 個位數字一定是 2</li><li>每 7 顆一袋剩 3 顆 → 糖果數 − 3 是 7 的倍數，而且個位是 9</li><li>兩百多的 7 的倍數中，個位是 9 的只有 7 × 37 ＝ 259</li><li>糖果數 ＝ 259 ＋ 3 ＝ 262（顆）</li><li>驗算：262 ÷ 5 ＝ 52 餘 2，262 ÷ 7 ＝ 37 餘 3，262 是偶數 ✓</li></ol>
+      <div class="ending"><p class="final">答案：262 顆</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-blue" id="q2">
+    <div class="card-head"><span class="qno">第 2 題</span><h3 class="ct">三個圓的乘積都是 1785</h3><span class="code">111 年 選擇第 5 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/111-c05.jpg" alt="111 年 選擇第 5 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-2">答：(D) 32</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-2" aria-controls="ans-2" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>先把 1785 做質因數分解，看看它是哪 4 個質數相乘。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>三個圓都要用到的質數，填在三個圓共同的正中央。每個圓外側已經有一個數，剩下兩個交集各缺哪個質數？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>1785 ＝ 3 × 5 × 7 × 17</li><li>外側已經填了 3、5、7，三個圓都還缺 17</li><li>所以三圓共同的中央格填 17</li><li>左圓（3）還缺 5 和 7；右圓（5）還缺 3 和 7；下圓（7）還缺 3 和 5</li><li>左右兩圓的交集要兩邊都缺 → 填 7；左下交集填 5；右下交集填 3</li><li>驗算：左 3×7×5×17、右 5×7×3×17、下 7×5×3×17 都是 1785 ✓</li><li>4 格數字和 ＝ 17 ＋ 7 ＋ 5 ＋ 3 ＝ 32</li></ol><figure class="sol-fig"><img src="img/sol/111-c05.jpg" alt="111 年 選擇第 5 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：(D) 32</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-purple" id="q3">
+    <div class="card-head"><span class="qno">第 3 題</span><h3 class="ct">1＋(1＋2)＋…換個方式數</h3><span class="code">112 年 選擇第 10 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/112-c10.jpg" alt="112 年 選擇第 10 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-3">答：(A) 1×100＋2×99＋…＋100×1</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-3" aria-controls="ans-3" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>不要一個括號一個括號加。改成數一數：數字 1 一共出現在幾個括號裡？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>數字 2 從第 2 個括號才開始出現，數字 100 只出現在最後一個括號。每個數字各出現幾次？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>一共有 100 個括號，第 n 個括號是 1 ＋ 2 ＋ … ＋ n</li><li>數字 1：每個括號都有 → 出現 100 次 → 1 × 100</li><li>數字 2：第 2～100 個括號才有 → 出現 99 次 → 2 × 99</li><li>數字 3：出現 98 次 → 3 × 98</li><li>依此類推，數字 99 出現 2 次、數字 100 出現 1 次</li><li>總和 ＝ 1×100 ＋ 2×99 ＋ … ＋ 99×2 ＋ 100×1，選 (A)</li></ol>
+      <div class="ending"><p class="final">答案：(A) 1×100＋2×99＋…＋100×1</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-green" id="q4">
+    <div class="card-head"><span class="qno">第 4 題</span><h3 class="ct">8abcde 是 abcde8 的 4 倍</h3><span class="code">114 年 非選第 7 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n07.jpg" alt="114 年 非選第 7 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-4">答：20512</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-4" aria-controls="ans-4" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>把五位數 abcde 當成一整塊，用 □ 代表它。在它後面補一個 8，每一位都往前移一位，等於 □ 乘以多少再加 8？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>在它前面補一個 8，等於 □ 再加上 800000。用「8abcde ＝ 4 × abcde8」列式。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>用 □ 代表五位數 abcde</li><li>前面補 8：8abcde ＝ 800000 ＋ □</li><li>後面補 8：每一位往前移一位，abcde8 ＝ □ × 10 ＋ 8</li><li>800000 ＋ □ ＝ 4 × (□ × 10 ＋ 8) ＝ □ × 40 ＋ 32</li><li>兩邊都有 □：40 個 □ 比 1 個 □ 多 39 個 □，這 39 個 □ 就是 800000 − 32 ＝ 799968</li><li>□ ＝ 799968 ÷ 39 ＝ 20512</li><li>驗算：205128 × 4 ＝ 820512 ✓</li></ol>
+      <div class="ending"><p class="final">答案：20512</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-red" id="q5">
+    <div class="card-head"><span class="qno">第 5 題</span><h3 class="ct">只用 1 和 0 的六位數</h3><span class="code">114 年 非選第 10 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n10.jpg" alt="114 年 非選第 10 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-5">答：211110</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-5" aria-controls="ans-5" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>是 5 的倍數，個位只能是 0 或 5；這裡只有 1 和 0，所以個位是多少？六位數的最高位（十萬位）又一定是多少？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>是 3 的倍數，各位數字和要是 3 的倍數。每一位不是 1 就是 0，所以要放幾個 1？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>5 的倍數 → 個位是 0</li><li>六位數 → 十萬位是 1</li><li>3 的倍數 → 1 的個數是 3 的倍數；個位是 0，最多 5 個 1 → 剛好 3 個 1</li><li>十萬位用掉 1 個，還有 2 個 1 放在萬、千、百、十位</li><li>最小：2 個 1 放在最低的位 → 甲 ＝ 100110</li><li>最大：2 個 1 放在最高的位 → 乙 ＝ 111000</li><li>甲 ＋ 乙 ＝ 100110 ＋ 111000 ＝ 211110</li></ol>
+      <div class="ending"><p class="final">答案：211110</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <h2 class="unit" id="u2"><span class="utab ut2">第<b>2</b>關</span><span class="utitle">幾何面積</span><span class="usem">5 題</span><span class="usub">蝴蝶模型・輔助線・放大圖・內角和</span></h2>
+  <section class="card c-red" id="q6">
+    <div class="card-head"><span class="qno">第 6 題</span><h3 class="ct">平行四邊形的蝴蝶模型</h3><span class="code">109 年 非選第 4 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/109-n04.jpg" alt="109 年 非選第 4 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-6">答：12 又 <span class="frac"><span class="num">2</span><span class="den">3</span></span> 平方公分</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-6" aria-controls="ans-6" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>先標記：左下 B、右下 C、右上 D，上邊的分割點叫 E，兩條線的交點叫 O。連一條 EB，△EBC 和 △DBC 底都是 BC、高也一樣，面積有什麼關係？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>共用頂點、高相同的兩個三角形，面積比 ＝ 底邊比。丁 : △EBO 和 丙 : 乙，都等於哪兩段的比？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>標記：左上 A、左下 B、右下 C、右上 D，上邊分割點 E，兩線交點 O</li><li>連 EB：△EBC 和 △DBC 同底 BC、等高，面積相等</li><li>兩個都扣掉乙（△OBC）→ △EBO ＝ 丙 ＝ 8 平方公分</li><li>丁（△EDO）和 △EBO 共用頂點 E，底 DO、OB 在同一條線 BD 上，所以高一樣 → 面積比 ＝ 底的比 → DO : OB ＝ 6 : 8 ＝ 3 : 4</li><li>丙（△DOC）和乙（△BOC）也共用頂點 C，底 DO、OB 一樣在 BD 上 → 丙 : 乙 ＝ DO : OB ＝ 3 : 4 → 乙 ＝ 8 × <span class="frac"><span class="num">4</span><span class="den">3</span></span> ＝ <span class="frac"><span class="num">32</span><span class="den">3</span></span></li><li>對角線 BD 把平行四邊形分成一樣大的兩半 → 甲 ＋ 丁 ＝ 乙 ＋ 丙</li><li>甲 ＝ <span class="frac"><span class="num">32</span><span class="den">3</span></span> ＋ 8 − 6 ＝ <span class="frac"><span class="num">38</span><span class="den">3</span></span> ＝ 12 又 <span class="frac"><span class="num">2</span><span class="den">3</span></span>（平方公分）</li></ol><figure class="sol-fig"><img src="img/sol/109-n04.jpg" alt="109 年 非選第 4 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：12 又 <span class="frac"><span class="num">2</span><span class="den">3</span></span> 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-blue" id="q7">
+    <div class="card-head"><span class="qno">第 7 題</span><h3 class="ct">正方形裡的斜線面積</h3><span class="code">112 年 非選第 10 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/112-n10.jpg" alt="112 年 非選第 10 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-7">答：42 平方公分</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-7" aria-controls="ans-7" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>左邊的斜線是四邊形，不好算。把下底那個點叫 S，連 AS，把它切成兩個三角形。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>△AQS 的底 AQ ＝ 3、高是 DS；右邊斜線三角形的底 RT ＝ 3、高是 SC。DS ＋ SC 是多少？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>下底的點叫 S，連 AS，左邊斜線分成 △APS 和 △AQS</li><li>△APS：底 AP ＝ 4，高 ＝ AD ＝ 12 → 4 × 12 ÷ 2 ＝ 24</li><li>△AQS：底 AQ ＝ 3，高 ＝ DS → 3 × DS ÷ 2</li><li>右邊斜線 △SRT：底 RT ＝ 3，高 ＝ SC → 3 × SC ÷ 2</li><li>合起來：3 × (DS ＋ SC) ÷ 2 ＝ 3 × 12 ÷ 2 ＝ 18</li><li>斜線面積和 ＝ 24 ＋ 18 ＝ 42（平方公分）</li></ol><figure class="sol-fig"><img src="img/sol/112-n10.jpg" alt="112 年 非選第 10 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：42 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-purple" id="q8">
+    <div class="card-head"><span class="qno">第 8 題</span><h3 class="ct">正方形內部的一點 P</h3><span class="code">113 年 非選第 3 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/113-n03.jpg" alt="113 年 非選第 3 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-8">答：15 平方公分</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-8" aria-controls="ans-8" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>先用「△PAB 是正方形的 <span class="frac"><span class="num">1</span><span class="den">7</span></span>，面積 15 平方公分」求出正方形面積。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>△PAD 的高是 P 到左邊的距離，△PBC 的高是 P 到右邊的距離，兩個高加起來剛好是邊長。所以 △PAD ＋ △PBC 是正方形面積的幾分之幾？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>正方形面積 ＝ 15 ÷ <span class="frac"><span class="num">1</span><span class="den">7</span></span> ＝ 105</li><li>△PAD 的底 AD、△PBC 的底 BC，都等於邊長</li><li>兩個三角形的高（P 到左邊、P 到右邊的距離）加起來 ＝ 邊長</li><li>△PAD ＋ △PBC ＝ 邊長 × 邊長 ÷ 2 ＝ 105 ÷ 2 ＝ 52.5</li><li>△PAD : △PBC ＝ 2 : 5 → △PAD ＝ 52.5 × <span class="frac"><span class="num">2</span><span class="den">7</span></span> ＝ 15</li></ol><figure class="sol-fig"><img src="img/sol/113-n03.jpg" alt="113 年 非選第 3 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：15 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-green" id="q9">
+    <div class="card-head"><span class="qno">第 9 題</span><h3 class="ct">越放越大的直角三角形</h3><span class="code">113 年 非選第 9 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/113-n09.jpg" alt="113 年 非選第 9 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-9">答：① <span class="frac"><span class="num">125</span><span class="den">16</span></span> 公分　② <span class="frac"><span class="num">1875</span><span class="den">128</span></span> 平方公分</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-9" aria-controls="ans-9" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>三角形乙的較長股，剛好貼在甲的斜邊 5 公分上。甲的較長股是 4 公分，所以乙是甲的幾倍放大圖？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>丙又用同樣的方法把乙放大。邊長放大幾倍，面積就放大「幾倍 × 幾倍」。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>甲：3、4、5 公分，面積 3 × 4 ÷ 2 ＝ 6</li><li>乙的較長股貼在甲的斜邊 5 上 → 乙是甲的 <span class="frac"><span class="num">5</span><span class="den">4</span></span> 倍</li><li>丙的較長股貼在乙的斜邊上 → 丙是乙的 <span class="frac"><span class="num">5</span><span class="den">4</span></span> 倍</li><li>丙是甲的 <span class="frac"><span class="num">5</span><span class="den">4</span></span> × <span class="frac"><span class="num">5</span><span class="den">4</span></span> ＝ <span class="frac"><span class="num">25</span><span class="den">16</span></span> 倍</li><li>① 丙的最長邊 ＝ 5 × <span class="frac"><span class="num">25</span><span class="den">16</span></span> ＝ <span class="frac"><span class="num">125</span><span class="den">16</span></span>（公分）</li><li>② 丙的面積 ＝ 6 × <span class="frac"><span class="num">25</span><span class="den">16</span></span> × <span class="frac"><span class="num">25</span><span class="den">16</span></span> ＝ <span class="frac"><span class="num">1875</span><span class="den">128</span></span>（平方公分）</li></ol><figure class="sol-fig"><img src="img/sol/113-n09.jpg" alt="113 年 非選第 9 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：① <span class="frac"><span class="num">125</span><span class="den">16</span></span> 公分　② <span class="frac"><span class="num">1875</span><span class="den">128</span></span> 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-red" id="q10">
+    <div class="card-head"><span class="qno">第 10 題</span><h3 class="ct">五邊形內角和的三種切法</h3><span class="code">111 年 非選第 8 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/111-n08.jpg" alt="111 年 非選第 8 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-10">答：540</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-10" aria-controls="ans-10" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>五邊形的內角和是多少度？（從一個頂點連對角線，可以切成幾個三角形？）</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>圖一中間那一點，周圍多算了一整圈；圖二底邊上那一點，多算了一個平角。各是幾度？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>五邊形內角和 ＝ 180 × 3 ＝ 540 度</li><li>圖一：5 個三角形，中間點的一圈 360 度不是內角 → a ＝ 360</li><li>圖二：4 個三角形，底邊上那一點的平角 180 度不是內角 → b ＝ 180</li><li>圖三：3 個三角形的角剛好都是內角 → c ＝ 0</li><li>a ＋ b ＋ c ＝ 360 ＋ 180 ＋ 0 ＝ 540</li></ol><figure class="sol-fig"><img src="img/sol/111-n08.jpg" alt="111 年 非選第 8 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：540</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <h2 class="unit" id="u3"><span class="utab ut3">第<b>3</b>關</span><span class="utitle">速率與時鐘</span><span class="usem">3 題</span><span class="usub">環形追趕・歪時鐘・前進後退</span></h2>
+  <section class="card c-red" id="q11">
+    <div class="card-head"><span class="qno">第 11 題</span><h3 class="ct">圓形跑道追追追</h3><span class="code">110 年 非選第 10 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/110-n10.jpg" alt="110 年 非選第 10 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-11">答：10 分鐘</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-11" aria-controls="ans-11" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>直徑 250 公尺用不到！把一圈當成 1，甲每分鐘跑幾分之幾圈？乙呢？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>甲先跑 5 分鐘，領先幾圈？乙每分鐘比甲多跑幾圈？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>把一圈當作 1：甲每分鐘跑 <span class="frac"><span class="num">1</span><span class="den">30</span></span> 圈，乙每分鐘跑 <span class="frac"><span class="num">1</span><span class="den">20</span></span> 圈</li><li>甲先跑 5 分鐘：領先 <span class="frac"><span class="num">1</span><span class="den">30</span></span> × 5 ＝ <span class="frac"><span class="num">1</span><span class="den">6</span></span> 圈</li><li>乙每分鐘比甲多跑 <span class="frac"><span class="num">1</span><span class="den">20</span></span> − <span class="frac"><span class="num">1</span><span class="den">30</span></span> ＝ <span class="frac"><span class="num">1</span><span class="den">60</span></span> 圈</li><li>追上時間 ＝ <span class="frac"><span class="num">1</span><span class="den">6</span></span> ÷ <span class="frac"><span class="num">1</span><span class="den">60</span></span> ＝ 10（分鐘）</li><li>直徑 250 公尺是多出來的資料，不用算圓周長</li></ol><figure class="sol-fig"><img src="img/sol/110-n10.jpg" alt="110 年 非選第 10 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：10 分鐘</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-blue" id="q12">
+    <div class="card-head"><span class="qno">第 12 題</span><h3 class="ct">沒有數字的歪時鐘</h3><span class="code">114 年 非選第 4 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n04.jpg" alt="114 年 非選第 4 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-12">答：3 點 40 分</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-12" aria-controls="ans-12" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>長的是分針、短的是時針。分針剛好對準刻度，代表分鐘數是 5 的倍數。130 度 ＝ 幾大格又多幾度？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>時針每分鐘走 0.5 度。時針還差 10 度才走到下一個刻度，代表這一大格它已經走了幾度？等於走了幾分鐘？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>長針是分針，對準刻度 → 分鐘數是 5 的倍數；短針是時針</li><li>每大格 30 度：130 ＝ 30 × 4 ＋ 10</li><li>從時針順時針轉 130 度到分針：時針還差 10 度才到下一個刻度，這一大格已走了 20 度</li><li>時針每分鐘走 0.5 度 → 20 ÷ 0.5 ＝ 40 分鐘，分針指在 8</li><li>分針在 240 度，時針在 240 − 130 ＝ 110 度，介於 3（90 度）和 4（120 度）之間</li><li>所以是 3 點 40 分</li></ol><figure class="sol-fig"><img src="img/sol/114-n04.jpg" alt="114 年 非選第 4 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：3 點 40 分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-purple" id="q13">
+    <div class="card-head"><span class="qno">第 13 題</span><h3 class="ct">機器貓前進 4 步後退 2 步</h3><span class="code">114 年 選擇第 7 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/114-c07.jpg" alt="114 年 選擇第 7 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-13">答：(C) 88</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-13" aria-controls="ans-13" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>前進 4 步、後退 2 步算一輪：一輪花幾秒？淨前進幾步？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>小心！最後一次只要前進就碰到 32，不會再後退。先算：走到哪個數字時，下一次前進 4 步剛好到 32？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>一輪：前進 4 步＋後退 2 步，花 6 秒，淨前進 2 步</li><li>最後一次前進 4 步就到 32，不用再退 → 先走到 32 − 4 ＝ 28</li><li>走到 28 要 28 ÷ 2 ＝ 14 輪，花 14 × 6 ＝ 84 秒</li><li>前 14 輪最遠只走到 30，沒有提早碰到 32</li><li>再前進 4 步：84 ＋ 4 ＝ 88 秒</li></ol><figure class="sol-fig"><img src="img/sol/114-c07.jpg" alt="114 年 選擇第 7 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：(C) 88</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <h2 class="unit" id="u4"><span class="utab ut4">第<b>4</b>關</span><span class="utitle">容器與水位</span><span class="usem">2 題</span><span class="usub">倒水逆推・破洞水槽</span></h2>
+  <section class="card c-red" id="q14">
+    <div class="card-head"><span class="qno">第 14 題</span><h3 class="ct">三個量杯倒來倒去</h3><span class="code">111 年 非選第 9 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/111-n09.jpg" alt="111 年 非選第 9 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-14">答：370 毫升</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-14" aria-controls="ans-14" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>三個量杯的水加起來一直不變，總共是多少毫升？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>從最後一次往回推：C 倒水後，A、B 都變成原來的 4 倍、等於 240 毫升，那倒水前 A、B 各是多少？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>總水量 ＝ 240 × 3 ＝ 720 毫升，倒來倒去都不變</li><li>第 3 次倒水前：A ＝ 240 ÷ 4 ＝ 60，B ＝ 60，C ＝ 720 − 120 ＝ 600</li><li>第 2 次倒水前：A ＝ 60 ÷ 3 ＝ 20，C ＝ 600 ÷ 3 ＝ 200，B ＝ 720 − 220 ＝ 500</li><li>第 1 次倒水前：B ＝ 500 ÷ 2 ＝ 250，C ＝ 200 ÷ 2 ＝ 100，A ＝ 720 − 350 ＝ 370</li><li>驗算：370、250、100 → 20、500、200 → 60、60、600 → 240、240、240 ✓</li></ol><figure class="sol-fig"><img src="img/sol/111-n09.jpg" alt="111 年 非選第 9 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：370 毫升</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-blue" id="q15">
+    <div class="card-head"><span class="qno">第 15 題</span><h3 class="ct">有破洞的水槽</h3><span class="code">112 年 非選第 6 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/112-n06.jpg" alt="112 年 非選第 6 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-15">答：540 分鐘（9 小時）</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-15" aria-controls="ans-15" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>破洞在 50 公分高。水位還沒到破洞前不會漏，注滿下面 50 公分要幾分鐘？（1 公升 ＝ 1000 立方公分）</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>剩下的時間在注滿上面 30 公分，這段時間邊注邊漏。每分鐘實際增加多少公升？破洞每分鐘漏多少？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>下層 50 公分：90 × 60 × 50 ＝ 270000 立方公分 ＝ 270 公升</li><li>還沒到破洞不漏水：270 ÷ 3 ＝ 90 分鐘</li><li>上層 30 公分：90 × 60 × 30 ＝ 162000 立方公分 ＝ 162 公升，花了 150 − 90 ＝ 60 分鐘</li><li>每分鐘實際增加 162 ÷ 60 ＝ 2.7 公升 → 破洞每分鐘漏 3 − 2.7 ＝ 0.3 公升</li><li>關掉水龍頭後，上層 162 公升要漏 162 ÷ 0.3 ＝ 540 分鐘</li><li>540 分鐘 ＝ 9 小時</li></ol><figure class="sol-fig"><img src="img/sol/112-n06.jpg" alt="112 年 非選第 6 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：540 分鐘（9 小時）</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <h2 class="unit" id="u5"><span class="utab ut5">第<b>5</b>關</span><span class="utitle">邏輯與推理</span><span class="usem">5 題</span><span class="usub">牛頓問題・奇偶分析・配對・最不利原則</span></h2>
+  <section class="card c-red" id="q16">
+    <div class="card-head"><span class="qno">第 16 題</span><h3 class="ct">農夫賣桃子倒著推</h3><span class="code">112 年 非選第 4 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/112-n04.jpg" alt="112 年 非選第 4 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-16">答：428 顆</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-16" aria-controls="ans-16" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>從最後往前想：第六天吃掉的 10 顆，就是第五天賣完後剩下的。第五天賣「一半多 4 顆」，剩下的是「一半少 4 顆」。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>「剩下的 ＋ 4」就是第四天剩下的一半，再乘 2 就回到前一天。遇到「一半少 3 顆」時，剩下的是「一半多 3 顆」，要先減 3 再乘 2。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>倒著推：賣了「一半多 □ 顆」→ 剩下「一半少 □ 顆」→ 往回推要「先加 □，再乘 2」</li><li>第五天賣完剩 10 顆 → 第四天剩下：(10 ＋ 4) × 2 ＝ 28 顆</li><li>第四天賣「一半少 3 顆」，剩下是「一半多 3 顆」→ 第三天剩下：(28 − 3) × 2 ＝ 50 顆</li><li>第三天賣「一半多 1 顆」→ 第二天剩下：(50 ＋ 1) × 2 ＝ 102 顆</li><li>第二天賣「一半多 5 顆」→ 第一天剩下：(102 ＋ 5) × 2 ＝ 214 顆</li><li>第一天賣了一半 → 原來採收：214 × 2 ＝ 428 顆</li><li>驗算（順著走）：428 → 剩 214 → 剩 102 → 剩 50 → 剩 28 → 剩 10 ✓</li></ol>
+      <div class="ending"><p class="final">答案：428 顆</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-blue" id="q17">
+    <div class="card-head"><span class="qno">第 17 題</span><h3 class="ct">兩奇一偶的等腰三角形</h3><span class="code">110 年 非選第 9 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/110-n09.jpg" alt="110 年 非選第 9 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-17">答：45 種</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-17" aria-controls="ans-17" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>等腰三角形有兩個角一樣大。要「兩個奇數、一個偶數」，哪兩個角是奇數？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>三個角加起來 180 度。底角是奇數時，頂角 ＝ 180 − 2 × 底角，一定是偶數嗎？底角最大可以到幾度？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>一樣大的兩個角，一定同是奇數或同是偶數</li><li>兩奇一偶 → 兩個底角是奇數，頂角是偶數</li><li>頂角 ＝ 180 − 2 × 底角，一定是偶數 ✓</li><li>頂角要大於 0 → 底角小於 90 度</li><li>底角可以是 1、3、5、…、89 度</li><li>1 到 89 的奇數有 (89 − 1) ÷ 2 ＋ 1 ＝ 45 個</li></ol>
+      <div class="ending"><p class="final">答案：45 種</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-purple" id="q18">
+    <div class="card-head"><span class="qno">第 18 題</span><h3 class="ct">兩兩相加的 6 個和</h3><span class="code">113 年 非選第 1 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/113-n01.jpg" alt="113 年 非選第 1 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-18">答：1、3、8、9</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-18" aria-controls="ans-18" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>4 個數由小到大叫 a、b、c、d。最小的和是哪兩個相加？最大的和呢？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>4 ＝ a ＋ b，17 ＝ c ＋ d。一位整數裡，哪兩個不同的數加起來是 17？a、b 又有哪幾種可能？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>最小的和 a ＋ b ＝ 4，最大的和 c ＋ d ＝ 17</li><li>一位整數最大是 9 → c ＋ d ＝ 17 只能是 8 ＋ 9</li><li>a ＋ b ＝ 4 可能是 0 ＋ 4 或 1 ＋ 3</li><li>試 0、4、8、9：兩兩的和是 4、8、9、12、13、17，沒有 10 ✗</li><li>試 1、3、8、9：兩兩的和是 4、9、10、11、12、17 ✓（沒列出的是 11）</li></ol>
+      <div class="ending"><p class="final">答案：1、3、8、9</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-green" id="q19">
+    <div class="card-head"><span class="qno">第 19 題</span><h3 class="ct">三個人都答對的題目</h3><span class="code">113 年 非選第 8 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/113-n08.jpg" alt="113 年 非選第 8 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-19">答：1 題</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-19" aria-controls="ans-19" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>先算每個人各答錯幾題。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>要讓「三個人都答對」的題目越少越好，就讓三個人答錯的題目完全不重複。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>80 分對 8 題、錯 2 題；70 分錯 3 題；60 分錯 4 題</li><li>讓三人答錯的題目完全不重複：最多 2 ＋ 3 ＋ 4 ＝ 9 題有人答錯</li><li>10 題中至少有 10 − 9 ＝ 1 題是三個人都答對的</li></ol><figure class="sol-fig"><img src="img/sol/113-n08.jpg" alt="113 年 非選第 8 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：1 題</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-red" id="q20">
+    <div class="card-head"><span class="qno">第 20 題</span><h3 class="ct">大正方體塗紅漆</h3><span class="code">114 年 非選第 1 題</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n01.jpg" alt="114 年 非選第 1 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-20">答：52</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-20" aria-controls="ans-20" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
+    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>343 ＝ 7 × 7 × 7，大正方體每邊有幾個小正方體？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>三面塗色的在角上，兩面塗色的在稜上（不含兩端的角）。正方體有幾個角？幾條稜？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>7 × 7 × 7 ＝ 343 → 每邊 7 個小正方體</li><li>三面塗色的在 8 個頂點 → a ＝ 8</li><li>兩面塗色的在 12 條稜上，每條扣掉兩端：7 − 2 ＝ 5 個</li><li>b ＝ 5 × 12 ＝ 60</li><li>b − a ＝ 60 − 8 ＝ 52</li></ol><figure class="sol-fig"><img src="img/sol/114-n01.jpg" alt="114 年 非選第 1 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：52</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    </div></div>
+  </section>
+</main>
+<footer><div class="duo"><img class="ch" src="../../assets/mascot/duo_cheer.webp" alt="名偵探 X 和助手 Y" loading="lazy"></div><div class="tips"><b>解題提醒</b>｜先畫圖找關係・一步一步列式・算完要驗算</div><p>臺南市國小數學競賽・精選難題<br><span class="src">題目來源：臺南市公私立國民小學數學競賽（個人賽）109～114 年歷屆試題</span></p></footer>
+
+<script>
+  (function () {
+    var toc = document.getElementById("toc");
+    var main = document.querySelector("main");
+    if (!toc || !main) return;
+    var units = Array.prototype.slice.call(main.querySelectorAll("h2.unit"));
+    if (!units.length) return;
+    var panels = [], tabs = [];
+    var navHtml = '<p class="toc-h">目錄</p><div class="toc-tabs" role="tablist" aria-label="單元分頁">';
+    units.forEach(function (h) {
+      var panel = document.createElement("div");
+      panel.className = "unit-panel";
+      panel.setAttribute("role", "tabpanel");
+      panel.dataset.unit = h.id;
+      main.insertBefore(panel, h);
+      var el = h;
+      while (el) {
+        var next = el.nextElementSibling;
+        panel.appendChild(el);
+        if (next && next.matches && next.matches("h2.unit")) break;
+        el = next;
+      }
+      panels.push(panel);
+      var tab = h.querySelector(".utab"), t = h.querySelector(".utitle");
+      var num = tab ? tab.textContent.trim() : "";
+      var title = t ? t.textContent.trim() : h.textContent.trim();
+      navHtml += '<button type="button" class="toc-tab" role="tab" aria-selected="false" data-unit="' + h.id + '">' +
+        (num ? '<span class="tnum">' + num + '</span>' : '') + title + '</button>';
+    });
+    navHtml += '</div>';
+    toc.innerHTML = navHtml;
+    tabs = Array.prototype.slice.call(toc.querySelectorAll(".toc-tab"));
+    function activate(uid, updateHash) {
+      var found = panels.some(function (p) { return p.dataset.unit === uid; });
+      if (!found) uid = panels[0].dataset.unit;
+      panels.forEach(function (p) {
+        var on = p.dataset.unit === uid;
+        if (!on && p.classList.contains("active")) {
+          p.querySelectorAll("iframe").forEach(function (f) { var s = f.src; f.src = s; });
+        }
+        p.classList.toggle("active", on);
+      });
+      tabs.forEach(function (b) {
+        var on = b.dataset.unit === uid;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      if (updateHash && history.replaceState) history.replaceState(null, "", "#" + uid);
+    }
+    tabs.forEach(function (b) { b.addEventListener("click", function () { activate(b.dataset.unit, true); }); });
+    function syncFromHash() {
+      var id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+      if (!id) { activate(panels[0].dataset.unit, false); return; }
+      var target = document.getElementById(id);
+      var owner = target ? target.closest(".unit-panel") : null;
+      activate(owner ? owner.dataset.unit : id, false);
+      if (target && target !== owner) setTimeout(function () { target.scrollIntoView({ behavior: "smooth" }); }, 60);
+    }
+    window.addEventListener("hashchange", syncFromHash);
+    syncFromHash();
+    var top = document.createElement("a");
+    top.className = "to-top"; top.href = "#toc"; top.textContent = "↑ 回目錄";
+    document.body.appendChild(top);
+    window.addEventListener("scroll", function () { top.classList.toggle("on", window.scrollY > toc.offsetTop + toc.offsetHeight); }, { passive: true });
+  })();
+  document.querySelectorAll("[data-toggle]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = document.getElementById(b.dataset.toggle);
+      var on = el.classList.toggle("show");
+      b.textContent = on ? "隱藏答案" : "顯示答案";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+  document.querySelectorAll(".yt-lite").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var box = b.parentNode, f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.yt + "?rel=0&autoplay=1&playsinline=1";
+      f.title = box.dataset.title;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.setAttribute("allowfullscreen", "");
+      box.replaceChild(f, b);
+    });
+  });
+</script>
+
+</body>
+</html>
