@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夢的N次方｜教學駕駛艙</title>
+  <link rel="stylesheet" href="../../assets/cockpit.css?v=20261024w">
+  <style>
+    /* 本單元專用：闖關任務、追夢者比較卡、追夢護照（只影響這一頁） */
+    .game { display: grid; gap: 14px; padding: 16px; background: var(--board-2); border-radius: var(--radius); border: 1px solid var(--line); }
+    .game .hint { color: var(--chalk-dim); font-size: .95rem; }
+    .m-item { background: var(--board-3); border-radius: 12px; padding: 12px 14px; display: grid; gap: 10px; border-left: 5px solid transparent; }
+    .m-item.ok { border-left-color: var(--green); }
+    .m-item.bad { border-left-color: var(--pink); }
+    .m-q { font-weight: 700; }
+    .m-q .n { color: var(--title); margin-right: 6px; }
+    .m-q .need { font-weight: 400; color: var(--chalk-dim); font-size: .9rem; margin-left: 4px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .g-btn { min-height: var(--touch); padding: 6px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--board-2); color: var(--chalk); text-align: left; cursor: pointer; font: inherit; }
+    .g-btn:hover { border-color: var(--title); }
+    .g-btn.picked { border-color: var(--blue); background: #e3eefa; font-weight: 700; }
+    .g-btn.right { border-color: var(--green); background: #e2f3e8; }
+    .g-btn.wrong { border-color: var(--pink); background: #fbe5e3; }
+    .g-btn:disabled { cursor: default; }
+    .g-main { background: var(--title); color: #fff; border-color: var(--title); font-weight: 700; text-align: center; }
+    .g-main:hover { background: var(--wood-dark); }
+    .why { display: none; color: var(--chalk); background: #fff8e6; border-radius: 8px; padding: 8px 12px; line-height: 1.6; }
+    .done .why { display: block; }
+    .ref-wrap { margin-top: 6px; }
+    .ref-btn { display: inline-flex; align-items: center; gap: 6px; background: #f5efe2; border: 1.5px dashed #b9995a; color: #5b4620; border-radius: 999px; padding: 5px 14px; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+    .ref-btn:hover, body.teacher .ref-btn:hover { background: #fff3d1; border-style: solid; }
+    body.teacher .ref-btn { background: #fff3d1; border-color: #c8961e; border-style: solid; color: #4a3508; }
+    .ref-body { display: none; margin-top: 8px; background: #fff8e6; border-left: 4px solid #e0a82e; border-radius: 8px; padding: 10px 14px; color: var(--chalk); font-size: .92rem; line-height: 1.65; }
+    .ref-wrap.open .ref-body { display: block; }
+    .ref-note { font-size: .82rem; color: var(--chalk-dim); margin-top: 6px; }
+    .m-text { width: 100%; min-height: 84px; font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--board-2); color: var(--chalk); resize: vertical; }
+    .m-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .m-status { color: var(--chalk-dim); }
+    .m-score { font-size: 1.25rem; font-weight: 700; color: var(--title); }
+
+    /* 追夢護照集章 */
+    .stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+    .stamp { display: grid; justify-items: center; gap: 4px; text-align: center; font-size: .85rem; color: var(--chalk-dim); text-decoration: none; }
+    .stamp span.c { width: 60px; height: 60px; border-radius: 50%; border: 3px dashed var(--line); display: grid; place-items: center; font-weight: 700; }
+    .stamp.on { color: var(--chalk); }
+    .stamp.on span.c { border: 3px double #b8740a; color: #8a5506; background: #fff4dc; transform: rotate(-7deg); }
+    .grad { display: none; color: #8a5506; font-weight: 700; font-size: 1.1rem; margin-top: 8px; }
+    .grad.show { display: block; }
+
+    /* 拖曳答案卡 */
+    .bank { display: flex; flex-wrap: wrap; gap: 8px; min-height: 56px; padding: 10px; border: 2px dashed var(--line); border-radius: 10px; background: var(--board); }
+    .done .bank:empty { display: none; }
+    .chip-d { min-height: 40px; padding: 4px 14px; border-radius: 999px; border: 1.5px solid var(--blue); background: #e3eefa; color: var(--chalk); font: inherit; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; text-align: left; }
+    body.dragging, body.dragging * { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+    .chip-d.sel { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    .chip-d.lift { opacity: .35; }
+    .chip-d.ghost { position: fixed; z-index: 999; pointer-events: none; transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+    .chip-d.right { border-color: var(--green); background: #e2f3e8; }
+    .chip-d.wrong { border-color: var(--pink); background: #fbe5e3; }
+    .done .chip-d { cursor: default; }
+    .fix { font-weight: 700; color: var(--green); margin-left: 4px; font-size: .9rem; }
+    .fix::before { content: '→ '; }
+    .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+    .bin { background: var(--board-2); border-radius: 10px; padding: 8px; display: grid; grid-template-rows: auto 1fr; gap: 6px; border: 1.5px solid var(--line); }
+    .bin-t { font-weight: 700; color: var(--title); text-align: center; }
+    .bins.flow { display: flex; align-items: stretch; gap: 6px; }
+    .bins.flow .bin { flex: 1 1 0; min-width: 0; }
+    .flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--title); font-size: 1.5rem; font-weight: 700; flex: 0 0 auto; }
+    @media (max-width: 760px) { .bins.flow { flex-direction: column; } .flow-arrow { transform: rotate(90deg); } }
+    /* 填空題：比較表、句子裡的空格（一格放一張卡）；句型框（短短填幾個字） */
+    .fill-t { width: 100%; border-collapse: collapse; margin-top: 8px; background: var(--board); }
+    .fill-t th, .fill-t td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; line-height: 1.5; }
+    .fill-t th { background: var(--board-2); color: var(--title); }
+    .fill-t tr > th:first-child { white-space: nowrap; width: 1%; }
+    .fill-line { line-height: 2.6; margin: 10px 0 0; }
+    .slot { display: inline-flex; align-items: center; min-width: 7em; height: 36px; padding: 0 4px; margin: 0 4px; border: 0; border-bottom: 2px dashed var(--title); border-radius: 6px 6px 0 0; background: #fff; vertical-align: baseline; line-height: 1.4; cursor: pointer; }
+    .slot::before { content: '\200b'; }
+    .fill-line { line-height: 2.4; }
+    .slot:has(.chip-d) { border-bottom-style: solid; background: #e3eefa; }
+    .slot .chip-d { min-height: 0; height: 32px; padding: 0 6px; border: 0; border-radius: 4px; background: transparent; white-space: nowrap; line-height: 1.4; }
+    .slot .chip-d.sel { outline-offset: 0; }
+    .slot .chip-d.right { background: #e2f3e8; }
+    .slot .chip-d.wrong { background: #fbe5e3; text-decoration: line-through; }
+    .slot .fix { white-space: nowrap; }
+    .fill-line .slot { min-width: 4.5em; }
+    .frame { display: grid; grid-template-columns: max-content 1fr; align-items: end; gap: 12px 10px; margin: 6px 0 0; }
+    .frame-row { display: contents; }
+    .frame-row .lb { white-space: nowrap; font-weight: 700; color: var(--chalk); padding-bottom: 6px; }
+    @media (max-width: 520px) { .frame { grid-template-columns: 1fr; gap: 4px; } .frame-row .lb { padding: 6px 0 0; } }
+    .m-blank { width: 100%; min-width: 0; font: inherit; line-height: 1.5; padding: 4px 8px; border: 0; border-bottom: 2px solid var(--title); border-radius: 4px 4px 0 0; background: var(--board-3); color: var(--chalk); }
+    .m-blank:focus { outline: none; background: #fff; border-bottom-color: var(--blue); }
+    .binzone { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 92px; padding: 6px; border-radius: 8px; background: var(--board-3); }
+
+    /* YouTube 封面：高畫質縮圖＋播放鈕，點了才載入 */
+    .video-wrap { position: relative; border-radius: 8px; overflow: hidden; background: #000; }
+    .yt-lite { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: #000 center / cover no-repeat; }
+    .yt-btn { position: absolute; left: 50%; top: 50%; width: 76px; height: 54px; margin: -27px 0 0 -38px; background: #FF0033; border-radius: 14px; transition: transform .15s; }
+    .yt-btn::after { content: ""; position: absolute; left: 30px; top: 15px; border-style: solid; border-width: 12px 0 12px 21px; border-color: transparent transparent transparent #fff; }
+    .yt-lite:hover .yt-btn, .yt-lite:focus-visible .yt-btn { transform: scale(1.1); }
+    .yt-lite:focus-visible { outline: 4px solid var(--yellow); outline-offset: -6px; }
+
+
+    /* 第五站：追夢者比較卡 */
+    .vs { margin-top: 12px; padding: 18px; border-radius: 18px; background: #faf6ef; box-shadow: 0 4px 16px rgba(60, 50, 30, .10); }
+    .vs-top { display: grid; grid-template-columns: 6.2em 1fr 1fr; align-items: stretch; gap: 10px; margin-bottom: 12px; }
+    .vs-p { position: relative; display: grid; justify-items: center; gap: 2px; padding: 12px 8px; border-radius: 14px; color: #fff; text-align: center; }
+    .vs-corner { display: grid; place-content: center; justify-items: center; gap: 4px; border-radius: 14px; background: linear-gradient(160deg, #f6c75a, #e09b25); color: #fff; font-weight: 900; font-size: 1.05rem; line-height: 1.35; text-align: center; letter-spacing: .06em; }
+    .vs-corner span { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.92); font-size: 1.3rem; }
+    .vs-p .vs-badge { position: absolute; right: -31px; top: 50%; margin-top: -26px; z-index: 1; }
+    .vs-p.ma { background: linear-gradient(135deg, #d4728d, #b2506b); }
+    .vs-p.hu { background: linear-gradient(135deg, #5b93c9, #2f679e); }
+    .vs-p .ic { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .92); font-size: 1.5rem; margin-bottom: 4px; }
+    .vs-p b { font-size: 1.35rem; letter-spacing: .08em; }
+    .vs-p small { font-size: .85rem; opacity: .92; }
+    .vs-badge { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: #f2b33d; color: #fff; font-weight: 900; font-size: 1.1rem; border: 4px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+    .vs-row { display: grid; grid-template-columns: 6.2em 1fr 1fr; align-items: stretch; gap: 10px; margin-top: 8px; }
+    .vs-c { padding: 10px 14px; border-radius: 12px; background: #fff; line-height: 1.6; display: flex; align-items: center; }
+    .vs-c.ma { border-left: 5px solid #c0607a; background: #fff9fa; }
+    .vs-c.hu { border-left: 5px solid #3d78b0; background: #f8fbff; }
+    .vs-k { display: flex; align-items: center; justify-content: center; padding: 6px 8px; border-radius: 12px; background: #efe5d3; color: #5b4a2e; font-size: .88rem; font-weight: 700; text-align: center; line-height: 1.4; }
+    .vs-both { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: #fff7e2; border: 2px dashed #e0a82e; text-align: center; font-weight: 700; color: #7a4b0c; line-height: 1.6; }
+    .vs-both span { display: inline-block; margin-right: 8px; padding: 2px 10px; border-radius: 999px; background: #f2b33d; color: #fff; }
+    @media (max-width: 620px) {
+      .vs { padding: 12px; }
+      .vs-top { grid-template-columns: 1fr 1fr; }
+      .vs-top > .vs-corner { display: none; }
+      .vs-row { grid-template-columns: 1fr 1fr; }
+      .vs-k { grid-column: 1 / -1; justify-self: start; padding: 3px 14px; }
+    }
+    .vs-fold { margin-top: 14px; }
+    .vs-fold > summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; padding: 8px 18px; border-radius: 999px; border: 2px solid #3d78b0; background: #eef4fb; color: #2b5a86; font-weight: 700; }
+    .vs-fold > summary::-webkit-details-marker { display: none; }
+    .vs-fold > summary::before { content: '▸'; }
+    .vs-fold[open] > summary::before { content: '▾'; }
+    .vs-fold > summary:hover { background: #dcebf8; }
+  </style>
+</head>
+<body>
+  <script src="../../assets/config.js?v=20261024w"></script>
+  <script src="../../assets/vendor/qrcode.js?v=20261024w"></script>
+  <script src="../../assets/cockpit.js?v=20261024w"></script>
+  <script>
+    function dom(build) {
+      return function (canvas, out) {
+        var box = document.createElement('div');
+        box.className = 'game';
+        canvas.replaceWith(box);
+        build(box, out);
+      };
+    }
+    function h(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+    function same(a, b) { return a.length === b.length && a.every(function (x) { return b.indexOf(x) >= 0; }); }
+    function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+    function dragKit(box) {
+      var picked = null, drag = null;
+      function locked() { return box.classList.contains('done'); }
+      function select(c) {
+        if (picked) picked.classList.remove('sel');
+        picked = c && c !== picked ? c : null;
+        if (picked) picked.classList.add('sel');
+      }
+      function place(c, zone) {
+        if (!zone || zone.closest('.m-item') !== c.closest('.m-item')) return false;
+        if (zone.classList.contains('slot')) {
+          var old = zone.querySelector('.chip-d');
+          if (old && old !== c) zone.closest('.m-item').querySelector('.bank').appendChild(old);
+        }
+        zone.appendChild(c);
+        zone.closest('.m-item').dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+      }
+      function chip(text, data) {
+        var c = h('button', 'chip-d', text);
+        c.type = 'button';
+        Object.keys(data || {}).forEach(function (k) { c.dataset[k] = data[k]; });
+        c.addEventListener('pointerdown', function (e) {
+          if (locked()) return;
+          e.preventDefault();
+          drag = { c: c, x: e.clientX, y: e.clientY, ghost: null, id: e.pointerId };
+          document.body.classList.add('dragging');
+          c.setPointerCapture(e.pointerId);
+        });
+        c.addEventListener('pointermove', function (e) {
+          if (!drag || drag.c !== c) return;
+          if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) {
+            drag.ghost = c.cloneNode(true);
+            drag.ghost.className = 'chip-d ghost';
+            document.body.appendChild(drag.ghost);
+            c.classList.add('lift');
+          }
+          if (drag.ghost) { drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px'; }
+        });
+        function end(e) {
+          if (!drag || drag.c !== c) return;
+          var d = drag; drag = null;
+          document.body.classList.remove('dragging');
+          if (d.ghost) {
+            d.ghost.remove(); c.classList.remove('lift');
+            var under = document.elementFromPoint(e.clientX, e.clientY);
+            var zone = under && (under.closest('.dz') || (under.closest('.bin') && under.closest('.bin').querySelector('.binzone')));
+            place(c, zone);
+            select(null);
+          } else if (picked && picked !== c && !picked.parentNode.classList.contains('bank') && c.parentNode.classList.contains('bank') && c.closest('.m-item') === picked.closest('.m-item')) {
+            var back = picked; c.parentNode.appendChild(back); select(null); back.closest('.m-item').dispatchEvent(new Event('change', { bubbles: true }));
+          } else select(c);
+        }
+        c.addEventListener('pointerup', end);
+        c.addEventListener('pointercancel', function () { if (drag && drag.ghost) { drag.ghost.remove(); c.classList.remove('lift'); } drag = null; document.body.classList.remove('dragging'); });
+        return c;
+      }
+      box.addEventListener('click', function (e) {
+        if (locked() || !picked || e.target.closest('.chip-d')) return;
+        var zone = e.target.closest('.dz') || (e.target.closest('.bin') && e.target.closest('.bin').querySelector('.binzone'));
+        if (!zone || zone.closest('.m-item') !== picked.closest('.m-item')) return;
+        if (place(picked, zone)) select(null);
+      });
+      return { chip: chip };
+    }
+
+    /* 闖關任務：sort（拖拉分類／排序）、fill（詞語卡填進比較表或句子空格）、choice（單選）、multi（計分複選）、pick（自由複選）、
+       open（想法題：可加 opts 先選一個、frame 句型短填，沒有 frame 才用大框） */
+    function mission(id, items) {
+      return dom(function (box) {
+        box.appendChild(h('p', 'hint', '拖拉題：把卡片拖到框框裡（也可以先點卡片、再點框框）。放錯了可以再拖到別的地方，拖回答案區就能取消。全部完成後按「交卷看答案」，才會一起揭曉。'));
+        var kit = dragKit(box), states = [];
+        items.forEach(function (it, k) {
+          var card = h('div', 'm-item'), q = h('div', 'm-q');
+          q.appendChild(h('span', 'n', (k + 1) + '.'));
+          q.appendChild(document.createTextNode(it.q));
+          if (it.type === 'pick') q.appendChild(h('span', 'need', '（可以多選）'));
+          if (it.type === 'multi') q.appendChild(h('span', 'need', '（選 ' + it.a.length + ' 個）'));
+          card.appendChild(q);
+          var st = { it: it, card: card, pick: [], btns: [] };
+
+          if (it.type === 'fill') {
+            var fb = h('div', 'bank dz');
+            var words = it.words.map(function (w, i) { return [w, i]; }).concat((it.extra || []).map(function (w) { return [w, -1]; }));
+            shuffle(words).forEach(function (w) { fb.appendChild(kit.chip(w[0], { bin: w[1] })); });
+            card.appendChild(fb);
+            st.bank = fb; st.slots = [];
+            var tpl = function (str, into) {
+              str.split(/\{(\d+)\}/).forEach(function (part, pi) {
+                if (pi % 2) { var s = h('span', 'dz slot'); s.dataset.bin = part; st.slots.push(s); into.appendChild(s); }
+                else if (part) into.appendChild(document.createTextNode(part));
+              });
+            };
+            if (it.rows) {
+              var tb = h('table', 'fill-t'), hr = h('tr');
+              it.cols.forEach(function (c) { hr.appendChild(h('th', '', c)); });
+              tb.appendChild(hr);
+              it.rows.forEach(function (r) {
+                var tr = h('tr');
+                r.forEach(function (cell, ci) { var td = h(ci ? 'td' : 'th'); tpl(cell, td); tr.appendChild(td); });
+                tb.appendChild(tr);
+              });
+              card.appendChild(tb);
+            }
+            (it.lines || []).forEach(function (ln) { var p = h('p', 'fill-line'); tpl(ln, p); card.appendChild(p); });
+            card.addEventListener('change', update);
+          } else if (it.type === 'sort') {
+            var bank = h('div', 'bank dz');
+            shuffle(it.cards).forEach(function (c) { bank.appendChild(kit.chip(c[0], { bin: c[1] })); });
+            card.appendChild(bank);
+            var bins = h('div', it.flow ? 'bins flow' : 'bins');
+            it.labels.forEach(function (lb, li) {
+              if (it.flow && li > 0) bins.appendChild(h('div', 'flow-arrow', '➜'));
+              var b = h('div', 'bin'), z = h('div', 'dz binzone');
+              b.appendChild(h('div', 'bin-t', it.flow ? (li + 1) + '' : lb));
+              z.dataset.bin = li;
+              b.appendChild(z);
+              bins.appendChild(b);
+            });
+            card.appendChild(bins);
+            st.bank = bank;
+            card.addEventListener('change', update);
+          }
+          if (it.opts) {
+            var row = h('div', 'row');
+            it.opts.forEach(function (o, i) {
+              var b = h('button', 'g-btn', o);
+              b.type = 'button';
+              b.onclick = function () {
+                if (box.classList.contains('done')) return;
+                if (it.type === 'choice' || it.type === 'open') st.pick = [i];
+                else { var at = st.pick.indexOf(i); if (at >= 0) st.pick.splice(at, 1); else st.pick.push(i); }
+                st.btns.forEach(function (x, j) { x.classList.toggle('picked', st.pick.indexOf(j) >= 0); });
+                update();
+              };
+              st.btns.push(b);
+              row.appendChild(b);
+            });
+            card.appendChild(row);
+          }
+          if (it.type === 'open') {
+            if (it.frame) {
+              /* 句型框：每個空格一行，「提示字＋填寫線」，句尾標點省略 */
+              var fp = h('div', 'frame'), parts = it.frame.split('＿＿');
+              st.inputs = [];
+              parts.slice(0, -1).forEach(function (part) {
+                var r = h('div', 'frame-row'), inp = h('input', 'm-blank');
+                r.appendChild(h('span', 'lb', part.replace(/^[，；、。\s]+/, '')));
+                inp.type = 'text'; inp.oninput = update;
+                st.inputs.push(inp); r.appendChild(inp); fp.appendChild(r);
+              });
+              card.appendChild(fp);
+            } else {
+              st.text = h('textarea', 'm-text');
+              st.text.placeholder = '寫下你的想法（內容只留在這台平板，不會上傳）';
+              st.text.oninput = update;
+              card.appendChild(st.text);
+            }
+            if (it.refs && it.refs.length) {
+              var rw = h('div', 'ref-wrap'), rb = h('button', 'ref-btn'), rbody = h('div', 'ref-body');
+              rb.type = 'button';
+              rbody.innerHTML = '<b>參考想法：</b><br>' + it.refs.map(function (r) { return '▸ ' + r; }).join('<br>') +
+                '<div class="ref-note">' + (it.note || '沒有標準答案，你的真實想法和這些不一樣也很好，具體說出自己的感受最重要。') + '</div>';
+              st.syncRef = function () {
+                var isT = document.body.classList.contains('teacher');
+                if (rw.classList.contains('open')) rb.textContent = '▾ 收起參考想法';
+                else rb.textContent = isT ? '▸ 公布參考想法' : '▸ 看看參考想法';
+              };
+              rb.onclick = function () { rw.classList.toggle('open'); st.syncRef(); };
+              rw.appendChild(rb); rw.appendChild(rbody);
+              card.appendChild(rw);
+              st.refWrap = rw;
+              st.syncRef();
+            }
+          }
+          if (it.type !== 'open' && it.why) {
+            var why = h('div', 'why');
+            why.innerHTML = it.why;
+            card.appendChild(why);
+          }
+          box.appendChild(card);
+          states.push(st);
+        });
+        new MutationObserver(function () { states.forEach(function (st) { if (st.syncRef) st.syncRef(); }); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+        function answered(st) {
+          var it = st.it;
+          if (it.type === 'sort') return !st.bank.querySelector('.chip-d');
+          if (it.type === 'fill') return st.slots.every(function (s) { return s.querySelector('.chip-d'); });
+          if (it.type === 'open') {
+            if (it.opts && !st.pick.length) return false;
+            if (st.inputs) return st.inputs.every(function (x) { return x.value.trim(); });
+            return st.text.value.trim().length > 0;
+          }
+          return st.pick.length > 0;
+        }
+        var bar = h('div', 'm-bar'), status = h('span', 'm-status'), btn = h('button', 'g-btn g-main', '交卷看答案'), warned = false;
+        btn.type = 'button';
+        bar.appendChild(status); bar.appendChild(btn);
+        box.appendChild(bar);
+        var score = h('div', 'm-score');
+        box.appendChild(score);
+
+        function update() {
+          var n = states.filter(answered).length;
+          status.textContent = '已完成 ' + n + ' / ' + states.length + ' 題';
+          if (warned && n === states.length) { warned = false; btn.textContent = '交卷看答案'; }
+        }
+        function reveal() {
+          var graded = 0, right = 0;
+          states.forEach(function (st) {
+            var it = st.it, ok = null;
+            st.btns.forEach(function (b) { b.disabled = true; });
+            if (it.type === 'choice') {
+              st.btns.forEach(function (b, j) {
+                if (j === it.a) b.classList.add('right');
+                else if (st.pick.indexOf(j) >= 0) b.classList.add('wrong');
+              });
+              ok = st.pick[0] === it.a;
+            } else if (it.type === 'multi') {
+              st.btns.forEach(function (b, j) {
+                if (it.a.indexOf(j) >= 0) b.classList.add('right');
+                else if (st.pick.indexOf(j) >= 0) b.classList.add('wrong');
+              });
+              ok = same(st.pick, it.a);
+            } else if (it.type === 'fill') {
+              ok = true;
+              st.slots.forEach(function (s) {
+                var c = s.querySelector('.chip-d'), good = c && c.dataset.bin === s.dataset.bin;
+                if (c) c.classList.add(good ? 'right' : 'wrong');
+                if (!good) { ok = false; s.appendChild(h('span', 'fix', it.words[s.dataset.bin])); }
+              });
+            } else if (it.type === 'sort') {
+              ok = true;
+              st.card.querySelectorAll('.binzone .chip-d').forEach(function (c) {
+                var good = c.dataset.bin === c.parentNode.dataset.bin;
+                c.classList.add(good ? 'right' : 'wrong');
+                if (!good) { ok = false; c.appendChild(h('span', 'fix', it.flow ? '第 ' + (+c.dataset.bin + 1) + ' 格' : it.labels[c.dataset.bin])); }
+              });
+            } else if (it.type === 'open') (st.inputs || [st.text]).forEach(function (x) { x.readOnly = true; });
+            if (ok !== null) { graded++; if (ok) right++; st.card.classList.add(ok ? 'ok' : 'bad'); }
+          });
+          box.classList.add('done');
+          score.textContent = graded ? '答對 ' + right + ' / ' + graded + ' 題' + (right === graded ? '，全部答對！' : '，紅色的地方看看正確答案和解說，再想一想。') : '已完成作答，可以點開「看看參考想法」對照看看。';
+          btn.textContent = '重新作答';
+          stampDone(id);
+        }
+        function reset() {
+          box.querySelectorAll('.fix').forEach(function (f) { f.remove(); });
+          states.forEach(function (st) {
+            st.card.classList.remove('ok', 'bad');
+            if (st.bank) {
+              shuffle(Array.prototype.slice.call(st.card.querySelectorAll('.chip-d'))).forEach(function (c) { c.classList.remove('right', 'wrong', 'sel'); st.bank.appendChild(c); });
+            } else if (st.it.type === 'open') {
+              (st.inputs || [st.text]).forEach(function (x) { x.readOnly = false; });
+              st.btns.forEach(function (b) { b.disabled = false; });
+              if (st.refWrap) st.refWrap.classList.remove('open'); if (st.syncRef) st.syncRef();
+            }
+            else { st.pick = []; st.btns.forEach(function (b) { b.disabled = false; b.className = 'g-btn'; }); }
+          });
+          box.classList.remove('done');
+          score.textContent = '';
+          btn.textContent = '交卷看答案';
+          update();
+        }
+        btn.onclick = function () {
+          if (box.classList.contains('done')) return reset();
+          var left = states.length - states.filter(answered).length;
+          if (left && !warned) { warned = true; btn.textContent = '還有 ' + left + ' 題沒完成，確定交卷？'; return; }
+          warned = false;
+          reveal();
+        };
+        update();
+      });
+    }
+
+    var MISSIONS = {
+      chen: mission('chen', [
+        { type: 'multi', q: '陳樹菊阿嬤為什麼會想幫助需要幫忙的孩子？從她小時候的經歷選出原因。',
+          opts: ['(A) 小時候家裡很窮，吃過很多苦', '(B) 弟弟生病時，母校的師生募款幫助她們', '(C) 她想上電視，讓大家都認識她', '(D) 她家裡很有錢，錢多到花不完'], a: [0, 1],
+          why: '她小時候家裡很窮，十三歲起就賣菜養家；弟弟生病時，母校仁愛國小的師生發起募款幫忙。她吃過貧窮的苦，也受過別人的幫助，所以發願不要讓別的孩子再嚐到這種苦。' },
+        { type: 'sort', q: '陳樹菊阿嬤發願做了哪些事？把善行卡拉到對應的年份。',
+          labels: ['1997', '2005', '2016'],
+          cards: [
+            ['捐 100 萬元給仁愛國小，成立急難救助金', 0],
+            ['捐 450 萬元蓋的「陳樹菊圖書館」落成', 1],
+            ['颱風吹壞圖書館，再捐 30 萬元重建', 2]
+          ],
+          why: '阿嬤先幫助母校急需的孩子，再蓋圖書館讓孩子有地方讀書；圖書館被颱風吹壞後，她和很多人一起讓它重新站起來。' },
+        { type: 'choice', q: '哪一個做法最像陳樹菊阿嬤？',
+          opts: ['(A) 等自己存到很多錢、生活很寬裕了，再開始幫助別人', '(B) 自己省吃儉用，把錢留給需要的人', '(C) 捐款以後，一定要讓大家都知道是自己捐的', '(D) 只幫助自己認識的人'], a: 1,
+          why: '阿嬤客廳只有幾張板凳、日光燈壞了也還在用，卻把一輩子賣菜存下的錢捐給需要的孩子。' },
+        { type: 'open', q: '阿嬤的故事裡，哪一件事最讓你感動？先選一件，再寫一句理由。',
+          opts: ['客廳只有幾張板凳，卻把賣菜的錢都捐出去', '長大後捐錢回報曾經幫過她的母校', '圖書館被颱風吹壞，很多人一起幫忙重建', '說到做到：「想要做，馬上去做」'],
+          frame: '因為＿＿。',
+          refs: [
+            '角度一：她客廳只有幾張板凳、日光燈壞了也還在用，卻把賣菜存下的錢都捐出去。原來幫助別人不一定要很有錢，只要有心就做得到。',
+            '角度二：她記得小時候母校師生幫過她，長大後就捐錢成立急難救助金回報。她把別人給的溫暖記了一輩子，再傳給下一個孩子。',
+            '角度三：圖書館被颱風吹壞後，很多人跟著她一起捐書、出力重建。一個人的善心帶動了更多人，善就一直循環下去。'
+          ],
+          note: '理由寫一句就好，說說它為什麼打動你。' },
+        { type: 'open', q: '阿嬤說「想要做，馬上去做」。你有沒有一件想幫助別人、卻一直還沒開始的事？',
+          frame: '我想＿＿，我可以先做的一小步是＿＿。',
+          refs: [
+            '範例一：我一直想把看完的書送給需要的人，但都沒整理。第一步是這個週末先挑出五本書，帶到班上的圖書角。',
+            '範例二：我想幫班上功課跟不上的同學，但怕對方不好意思。第一步是下課時先問他：「這題要不要一起想？」',
+            '範例三：我想捐東西給動物收容所，卻一直拖著。第一步是先查收容所需要什麼，再存一個月的零用錢買飼料。'
+          ],
+          note: '一小步越具體越好，最好是這個星期就能做到的事。' }
+      ]),
+
+      malala: mission('malala', [
+        { type: 'sort', flow: true, q: '把馬拉拉的故事排成正確順序：把事件卡拉到 1～5 的格子裡。',
+          labels: ['學校被關閉', '用假名寫部落格', '校車上遇襲', '英國手術復健', '得到諾貝爾和平獎'],
+          cards: [
+            ['學校被關閉', 0],
+            ['用假名寫部落格', 1],
+            ['校車上遇襲', 2],
+            ['英國手術復健', 3],
+            ['得到諾貝爾和平獎', 4]
+          ],
+          why: '塔利班關閉女校 → 她用假名在 BBC 部落格寫下想上學的心聲 → 身分曝光後在校車上被槍擊 → 到英國手術、復健 → 2014 年 17 歲得到諾貝爾和平獎。' },
+        { type: 'choice', q: '馬拉拉的夢想是什麼？',
+          opts: ['(A) 讓每個孩子，尤其是女孩，都能安心上學', '(B) 成為很有名的部落客', '(C) 搬到英國過安全的生活', '(D) 得到諾貝爾和平獎'], a: 0,
+          why: '她從小就想上學讀書，被槍擊後仍然替全世界的女孩爭取受教權；諾貝爾和平獎是大家對她的肯定，不是她追求的目標。' },
+        { type: 'open', q: '你覺得她為了夢想付出的努力值得嗎？先選一個，再寫一句理由。',
+          opts: ['值得', '值得，但代價很大', '我還在想'],
+          frame: '因為＿＿。',
+          refs: [
+            '角度一：值得。她差點失去生命，卻讓全世界注意到女孩的受教權，鼓舞了很多女生勇敢上學。',
+            '角度二：值得，但代價很大。她的勇氣讓人佩服，不過我們追夢時也要記得保護自己的安全。',
+            '角度三：值得。她讓我知道，一個普通的孩子用一枝筆也能改變世界。'
+          ] }
+      ]),
+
+      huang: mission('huang', [
+        { type: 'sort', q: '把「他的做法」拉到對應的「他遇到的困難」下面。',
+          labels: ['看不見五線譜', '一個人到臺北求學、想放棄', '被同學嘲笑', '第一次演戲'],
+          cards: [
+            ['靠記憶練琴', 0],
+            ['在家人朋友鼓勵下堅持', 1],
+            ['選擇樂觀面對', 2],
+            ['勇敢嘗試，入圍金馬獎', 3]
+          ],
+          why: '每一個困難，他都找到自己的方法：用耳朵和記憶代替眼睛、靠身邊的人撐過想放棄的時候、用樂觀面對嘲笑，還勇敢挑戰沒做過的事。' },
+        { type: 'choice', q: '哪一句話最能代表黃裕翔面對挑戰的態度？',
+          opts: ['(A)「反正一定做不到，乾脆不要試。」', '(B)「你不去嘗試，怎麼知道自己能不能做到？」', '(C)「等別人幫我把路鋪好再說。」', '(D)「只要有天分，就不用努力練習。」'], a: 1,
+          why: '他看不見五線譜還是考上音樂系，從沒演過戲也敢主演電影，都是因為願意先試試看。' },
+        { type: 'open', q: '他說「快樂也是過一天，難過也是過一天」，你同意嗎？先選一個，再寫一句理由。',
+          opts: ['同意', '部分同意', '不同意'],
+          frame: '因為＿＿。',
+          refs: [
+            '角度一：同意。遇到改變不了的事，用開心的心情面對，日子會比較好過。',
+            '角度二：大部分同意。難過的時候可以先難過一下，但不要一直停在那裡，再慢慢找回笑容。',
+            '角度三：這句話提醒我，心情可以自己選擇，就像他看不見，還是選擇常常笑。'
+          ] }
+      ]),
+
+      liu: mission('liu', [
+        { type: 'sort', q: '把「劉大潭的發明」拉到「它解決的問題」下面。',
+          labels: ['不用腳也能開車', '短距離自己移動，出國也方便', '火災時從高樓安全逃生', '讓單手不方便的人也能做生意'],
+          cards: [
+            ['油門和煞車上加裝鐵條', 0],
+            ['手搖車', 1],
+            ['緩降機', 2],
+            ['烤地瓜架加裝支撐架', 3]
+          ],
+          why: '劉大潭說：「我的強項就是設計工具，用工具來解決問題。」他先幫自己解決不方便，再用發明幫助更多人。' },
+        { type: 'choice', q: '劉大潭有兩百多項發明，卻只申請二三十件專利，工廠牆上還掛著「關懷」。這最能看出他的什麼想法？',
+          opts: ['(A) 申請專利太麻煩，他懶得申請', '(B) 發明不只為了賺錢，更想幫助需要的人', '(C) 他覺得自己的發明大多不實用', '(D) 他只是想讓工廠牆壁看起來比較好看'], a: 1,
+          why: '他賺企業的錢，再回饋給弱勢的人，例如免費幫單手不方便的賣地瓜媽媽加裝支撐架。' },
+        { type: 'choice', q: '劉大潭到現在還有一個沒完成的夢想，是什麼？',
+          opts: ['(A) 開一間全世界最大的工廠', '(B) 發明一件機械褲，讓自己可以慢慢走路', '(C) 一年演講超過一千場', '(D) 發明會飛的汽車'], a: 1,
+          why: '他一輩子都用手撐著行動，最想發明的是能讓自己慢慢走路的機械褲。' },
+        { type: 'open', q: '劉大潭說「我的強項就是設計工具，用工具來解決問題」。如果你是發明家，你想解決生活中哪個「不方便、不安全、不舒服」的地方？',
+          frame: '不方便的地方是＿＿；我想發明＿＿',
+          refs: [
+            '範例一：學校樓梯很多，受傷的同學上下樓很辛苦，我想發明可以自己爬樓梯的輕便推車。',
+            '範例二：下雨天走廊很滑，我想發明會提醒大家「地板濕滑」的感應燈。',
+            '範例三：家裡長輩常忘記吃藥，我想發明會說話提醒、還能自動打開對應格子的藥盒。'
+          ],
+          note: '先想「誰在什麼時候覺得不方便」，再想你的發明怎麼解決，點子就會很具體。' },
+        { type: 'fill', q: '劉大潭和第三站的黃裕翔，都把身體的限制變成力量。把詞語卡拉到空格裡。',
+          lines: ['劉大潭用{0}幫助別人，黃裕翔用{1}撫慰人心。', '他們都有身體上的{2}，卻用專長幫助{3}。'],
+          words: ['發明', '音樂', '限制', '需要幫忙的人'],
+          extra: ['金錢', '讓自己出名'],
+          why: '劉大潭小時候得了小兒麻痺，用設計工具解決問題；黃裕翔從小看不見，用琴聲撫慰人心，還參加日本東北大地震的巡迴演奏。兩人都沒有讓身體的限制決定自己的人生。' }
+      ]),
+
+      vs: mission('vs', [
+        { type: 'sort', q: '追夢者大比拚：把卡片拉到「只有馬拉拉」「兩人都有」「只有威廉」。',
+          labels: ['只有馬拉拉', '兩人都有', '只有威廉'],
+          cards: [
+            ['用寫作和演講替女孩發聲', 0],
+            ['被槍擊後仍不退縮', 0],
+            ['得到諾貝爾和平獎', 0],
+            ['住在貧窮的國家', 1],
+            ['曾經沒辦法上學', 1],
+            ['相信讀書和知識能改變命運', 1],
+            ['十幾歲就讓世界看見自己', 1],
+            ['因為饑荒繳不起學費而輟學', 2],
+            ['在圖書館看圖自學物理', 2],
+            ['用廢料做出發電風車', 2]
+          ],
+          why: '兩人都曾經沒辦法上學，一個是因為塔利班不准女生讀書，一個是因為饑荒繳不起學費，但他們都沒有放棄學習，還用知識幫助了更多人。' },
+        { type: 'choice', q: '威廉的英文不太好，他是怎麼看懂圖書館裡的科學書的？',
+          opts: ['(A) 請老師一個字一個字翻譯給他聽', '(B) 看文字旁邊的圖表和圖片來學', '(C) 用電腦上網查翻譯', '(D) 看不懂就放棄，改看別的書'], a: 1,
+          why: '他在演講中說，自己英文不好，就靠文字周圍的圖表和圖片來學習；那時他甚至還沒用過電腦。' },
+        { type: 'fill', q: '馬拉拉與馭風男孩威廉有什麼相同和不一樣的地方？把詞語卡拉到比較表的空格裡。',
+          cols: ['', '馬拉拉', '威廉'],
+          rows: [
+            ['住在哪裡', '{0}', '{1}'],
+            ['為什麼沒辦法上學', '{2}', '{3}'],
+            ['用什麼改變世界', '{4}', '{5}']
+          ],
+          lines: ['相同的地方：兩人都曾經{6}，但都沒有放棄{7}。'],
+          words: ['巴基斯坦', '非洲馬拉威', '塔利班不准女生讀書', '饑荒繳不起學費', '一枝筆', '一座風車', '沒辦法上學', '學習'],
+          why: '不同：馬拉拉的困難來自塔利班不准女生上學，她用寫作和演講替別人爭取受教權；威廉的困難來自饑荒和貧窮，他靠自學做出風車，讓家裡有電、能抽水灌溉。相同：兩人都曾經沒辦法上學，卻沒有放棄學習。' },
+        { type: 'open', q: '五位追夢者中，誰最打動你？先選一位，再寫一句理由。',
+          opts: ['陳樹菊', '馬拉拉', '黃裕翔', '劉大潭', '威廉'],
+          frame: '因為＿＿。',
+          refs: [
+            '角度一：陳樹菊阿嬤。她賺錢這麼辛苦，卻把錢都留給別人。',
+            '角度二：馬拉拉。她才十幾歲，被槍擊後還是繼續為大家爭取上學的權利。',
+            '角度三：黃裕翔。他看不見卻一直保持笑容，還說「不去嘗試，怎麼知道自己能不能做到」。',
+            '角度四：劉大潭。他被拒絕兩百多次也不放棄，還用發明救人、幫助弱勢。',
+            '角度五：馭風男孩威廉。他輟學了還是自己到圖書館讀書，用廢料做出風車點亮家裡。'
+          ] }
+      ]),
+
+      dream: mission('dream', [
+        { type: 'pick', q: '五位追夢者身上，你最想學的追夢力量是什麼？',
+          opts: ['勇氣', '堅持', '樂觀', '馬上行動', '珍惜身邊的人', '願意幫助別人'],
+          why: '每一種力量都很珍貴。選好以後，想一想：這個力量可以怎麼幫你踏出夢想的第一步？' },
+        { type: 'open', q: '★ 我的夢的N次方：把句子填完整。',
+          frame: '我的夢想是＿＿；它可以幫助＿＿；可能遇到的困難是＿＿；我可以先跨出的第一步是＿＿。',
+          refs: [
+            '範例一：我的夢想是成為獸醫；它可以幫助受傷生病的動物，還有擔心牠們的主人；可能遇到的困難是要讀很多書、會怕看到動物受傷；第一步是每天讀一篇動物相關的文章，並照顧好家裡的寵物。',
+            '範例二：我的夢想是寫一本自己的小說；它可以幫助心情不好的人，讀了得到勇氣和快樂；可能遇到的困難是寫到一半沒靈感、想放棄；第一步是每天寫 100 字的日記，把有趣的點子記下來。',
+            '範例三：我的夢想是讓班上的圖書角變得更好；它可以幫助全班同學有更多好書可以讀；可能遇到的困難是書不夠、大家不愛看；第一步是發起好書交換，每人帶一本看完的書來分享。'
+          ],
+          note: '夢想可大可小，第一步越具體越好，最好是這個星期就能開始做的事。' }
+      ])
+    };
+
+    Cockpit.renderUnit({
+      title: '夢的N次方',
+      grade: '六年級資優班',
+      subject: '情意發展・生命教育與夢想',
+
+      objectives: [
+        '認識陳樹菊、馬拉拉、黃裕翔、劉大潭、馭風男孩威廉追夢的故事，說出他們遇到的困難和做法',
+        '理解「夢的N次方」：夢想不只照亮自己，幫助別人後，善的力量會一次次擴大',
+        '從五位追夢者身上找出追夢的力量：勇氣、堅持、樂觀、馬上行動',
+        '寫下自己的夢想、它可以幫助誰、可能遇到的困難，以及第一步行動'
+      ],
+
+      sections: [
+        {
+          title: '開場：什麼是「夢的N次方」？',
+          text: '為什麼叫「夢的<b>N次方</b>」？一個夢想如果只照亮自己，就只有一份力量；但如果它<b>幫助了別人</b>，被幫助的人又去幫助更多人，善的力量就會<b>一次又一次相乘</b>，變成 N 次方！<br><br>這堂課要認識五位追夢者：賣菜的陳樹菊阿嬤、為女孩爭取上學的馬拉拉、看不見卻成為鋼琴家的黃裕翔、從蜘蛛得到靈感的發明家劉大潭，還有用風車點亮家鄉的馭風男孩威廉。看看他們遇到什麼困難、怎麼做，又怎麼用自己的夢想<b>幫助別人</b>。',
+          slides: ['assets/cover.jpg']
+        },
+        {
+          title: '第一站：菜市場裡的大夢想──陳樹菊阿嬤',
+          text: '陳樹菊阿嬤 1951 年出生，只有國小畢業，身高不到 140 公分，在臺東市場賣菜五十多年。<br>▸ <b>童年</b>：家裡很窮，媽媽因為繳不出保證金，在醫院難產過世。她十三歲起擺攤賣菜，扛起家計。三弟生病時，母校仁愛國小的師生曾經發起募款幫忙，這份恩情她一直記著。<br>▸ <b>1997 年</b>：捐 100 萬元給仁愛國小，成立急難救助金。<br>▸ <b>2005 年</b>：她發現孫子讀的學校，圖書館跟她小時候一樣只有一間教室，就捐出 450 萬元蓋圖書館，命名為「陳樹菊圖書館」。<br>▸ <b>2016 年</b>：尼伯特颱風重創圖書館，她又捐 30 萬元重建，後來也有很多人跟著捐書、出力，形成<b>善的循環</b>。<br>▸ <b>榮譽</b>：2010 年入選美國《時代雜誌》百大影響力人物，2018 年有一顆小行星以她命名，2025 年臺東大學頒給她名譽博士。<br>▸ <b>簡樸生活</b>：客廳只有幾張板凳，日光燈壞了也還在用。<br><br>她說：<b>「做事情不要想很多，你想要做，馬上去做。」</b>',
+          slides: ['assets/s1_market.jpg', 'assets/s1_library.jpg'],
+          interactive: MISSIONS.chen,
+          teacherTips: [
+            '影片已分成兩段：第 1 段 0:00–9:30（圖書館、急難救助金、小行星）、第 2 段 14:50–16:35（簡樸生活、「想做就馬上去做」），跳過 9:30–14:50 獎章失竊，以及總統府、縣長來電邀她領獎的片段。',
+            '內容提到阿嬤的媽媽難產過世，講述時語氣平穩即可，不追問學生的家庭狀況。',
+            '闖關答案：1. (A)(B)。2. 1997＝捐 100 萬成立急難救助金；2005＝陳樹菊圖書館落成；2016＝再捐 30 萬重建。3. (B)。4. 想法題（先選再寫一句）。5. 句型填空。兩題都沒有標準答案。'
+          ]
+        },
+        {
+          title: '第二站：一枝筆改變世界──馬拉拉',
+          text: '馬拉拉住在巴基斯坦。<br>▸ <b>2007 年</b>：她住的地區被塔利班占領，女生的學校全被關閉，因為塔利班認為<b>女生一識字就有力量</b>。<br>▸ <b>勇敢發聲</b>：她用假名在 BBC 部落格寫下想上學的心聲，也照樣勇敢去上學，鼓舞了很多女生。<br>▸ <b>遇襲</b>：身分曝光後，她在校車上被槍擊頭部。經過搶救、到英國手術和復健，她撿回一命。<br>▸ <b>不退縮</b>：康復後，她繼續為孩子爭取受教育的權利。<br>▸ <b>2014 年</b>：17 歲的她成為最年輕的諾貝爾和平獎得主。聯合國把她的生日 7 月 12 日定為「馬拉拉日」。<br><br>她說：<b>「一個孩子、一位老師、一本書、一枝筆，就能改變世界。」</b>',
+          slides: ['assets/s2_school.jpg', 'assets/s2_pen.jpg'],
+          interactive: MISSIONS.malala,
+          teacherTips: [
+            '影片播 0:00–4:31，跳過最後一段對家長的話。',
+            '槍擊事件點到為止，重點放在她「沒有退縮」的選擇。',
+            '闖關答案：1. 學校被關閉 → 用假名寫部落格 → 校車上遇襲 → 英國手術復健 → 得到諾貝爾和平獎。2. (A)。3. 想法題，沒有標準答案。'
+          ]
+        },
+        {
+          title: '第三站：用聲音看世界──黃裕翔',
+          text: '▸ <b>失去光明</b>：因為早產造成視網膜病變，他 3 歲前還能看到模糊影像。最後的記憶，是在海邊陽光下堆沙子，畫面越來越模糊。<br>▸ <b>音樂天分</b>：3 歲時，家人發現他聽過一次的曲子就能照著彈。<br>▸ <b>靠記憶學音樂</b>：他看不見五線譜，學音樂全靠記憶。從啟明學校畢業後，考上臺灣藝術大學音樂系，是<b>第一位全盲主修鋼琴的學生</b>。<br>▸ <b>想放棄的時候</b>：第一次離家到臺北讀書，上課、住宿、吃飯都要請同學幫忙，曾經想過要放棄。在家人和朋友的鼓勵下撐了過來，2009 年畢業。<br>▸ <b>樂觀</b>：曾經被同學嘲笑，但他選擇樂觀面對。<br>▸ <b>勇敢嘗試</b>：2012 年主演電影《逆光飛翔》，演出自己的故事，還入圍金馬獎。<br><br>他說：<b>「你不去嘗試，怎麼知道自己能不能做到？」「快樂也是過一天，難過也是過一天。」「自己的夢想就是要去追求。」</b>',
+          slides: ['assets/s3_sea.jpg', 'assets/s3_piano.jpg'],
+          interactive: MISSIONS.huang,
+          teacherTips: [
+            '影片是中嘉新聞〈逆光飛翔 黃裕翔用音樂撫慰人心〉（2020，1080p），約 6 分鐘全片播放，會自動開中文字幕；片中穿插他的鋼琴演奏〈高鐵小旅行〉。',
+            '「想放棄」「被同學嘲笑」和他說的話，影片裡沒有，請學生從上面的故事讀。',
+            '課堂討論家庭話題時請用「家人」，照顧不同家庭組成的學生。',
+            '闖關答案：1. 看不見五線譜＝靠記憶練琴；一個人到臺北求學想放棄＝在家人朋友鼓勵下堅持；被同學嘲笑＝選擇樂觀面對；第一次演戲＝勇敢嘗試，入圍金馬獎。2. (B)。3. 想法題，沒有標準答案。'
+          ]
+        },
+        {
+          title: '第四站：蜘蛛給的靈感──劉大潭',
+          text: '▸ <b>童年</b>：3 歲時打小兒麻痺疫苗，當時疫苗還不成熟，結果感染小兒麻痺。從此只能用手撐著、像鱷魚一樣趴在地上走，膝蓋常常流血，腳板也磨破皮。<br>▸ <b>點子王</b>：小時候常被別人用異樣眼光看待。家人擔心他被欺負，一開始不敢讓他上學；沒想到入學後，他成了全班成績最好的學生，還是班上的「點子王」。家裡很多生活用品和工具都是他自己做的，他立志：「長大要當設計師、當發明家，幫自己發明需要的工具。」<br>▸ <b>被拒絕兩百多次</b>：讀機械科時以第一名畢業，考上逢甲大學機械系夜間部。但他去面試兩百多個工作，全部被拒絕。最後他不要求薪水，只希望對方給他一個發揮的機會。<br>▸ <b>蜘蛛的靈感</b>：1988 年，成功大學宿舍發生火災。他想到身障者遇到火災更難逃生，就開始苦思辦法。有一天去採葡萄，他看到一隻蜘蛛吐絲、慢慢垂降下來，靈感就來了！他發明了<b>緩降機</b>，得到全國比賽第一名和日內瓦發明展金牌，現在很多大樓都有裝。<br>▸ <b>關懷</b>：他有兩百多項發明，卻只申請二三十件專利，工廠牆上掛著「關懷」兩個字。他賺企業的錢，再回饋給弱勢的人。<br>▸ <b>還在追的夢</b>：他一年演講最多超過三百場，鼓勵孩子勇敢追夢；他還想發明一件「機械褲」，讓自己可以慢慢走路。<br><br>他說：<b>「要設定目標，勇敢追求夢想，遇到困難不要放棄。」</b>',
+          slides: ['assets/s4_spider.jpg', 'assets/s4_workshop.jpg'],
+          interactive: MISSIONS.liu,
+          teacherTips: [
+            '影片已分成三段：第 1 段 0:00–7:18（小兒麻痺、求學、被拒絕兩百多次）、第 2 段 7:30–12:10（蜘蛛靈感、緩降機、關懷弱勢）、第 3 段 12:30–13:30（勇敢追夢、機械褲的夢想）。跳過 7:19–7:29 火災新聞的死傷畫面，以及 12:11–12:29「貧窮會遺傳」的說法。',
+            '影片 9:43 起提到「單親媽媽」，內容是正向的（他免費幫她加裝支撐架做生意），但班上有單親學生，講述時說「一位賣地瓜的媽媽」即可，不延伸討論家庭組成。',
+            '闖關答案：1. 鐵條＝不用腳也能開車；手搖車＝短距離自己移動；緩降機＝火災時從高樓安全逃生；支撐架＝讓單手不方便的人也能做生意。2. (B)。3. (B)。4. 想法題（句型填空）。5. 發明／音樂／限制／需要幫忙的人（「金錢」「讓自己出名」是干擾卡）。'
+          ]
+        },
+        {
+          title: '第五站：追夢者大比拚──馬拉拉 vs. 馭風男孩',
+          text: '在非洲馬拉威，也有一個沒辦法上學的孩子，用知識改變了自己和家鄉──他是「馭風男孩」<b>威廉・坎寬巴</b>。<br>▸ <b>饑荒來了</b>：威廉家裡種玉米。2001 年，馬拉威發生可怕的饑荒，他們家一天只吃一餐，每個人只分到三口玉米麵。<br>▸ <b>被迫輟學</b>：在馬拉威讀中學要繳學費，家裡繳不起，14 歲的他只好離開學校。他看著乾裂的土地，告訴自己：「這不是我能接受的未來。」<br>▸ <b>圖書館自學</b>：他到圖書館讀自然科學的書，英文不好，就看文字旁邊的圖表和圖片來學。他從書上知道，<b>風車可以發電、也可以抽水灌溉</b>──能灌溉，就能對抗饑荒！<br>▸ <b>用廢料做風車</b>：他沒有材料，就到廢料場撿拖拉機的風扇、塑膠管、腳踏車的車架和舊發電機。很多人（連他的家人）都說他瘋了，他還是做下去。<br>▸ <b>燈亮了</b>：風車先點亮一盞燈，後來變成四盞，還有一台用來抽水灌溉。鄰居排隊來找他幫手機充電，後來記者也來了，他還受邀到國際舞台演講，故事寫成書、拍成電影《馭風男孩》。<br><br>他說：<b>「我嘗試了，而且我成功了。」「要相信你自己，無論發生什麼事，都不要放棄。」</b><br><br>他和第二站的馬拉拉，都曾經沒辦法上學。先看影片、完成闖關任務，交卷後再打開下面的比較卡對照。',
+          slides: ['assets/s5_windmill.jpg'],
+          interactive: MISSIONS.vs,
+          teacherTips: [
+            '影片是 TED 官方演講〈威廉坎寬巴：築夢始於追風〉，約 6 分鐘，全片播放，已設定自動開繁體中文字幕。',
+            '影片中有兩句播放前可以先提醒：他開玩笑說第一次上台時被很多「阿贊古（白人）」圍著很緊張；描述饑荒時說「食物吃進身體，卻沒有排泄」。片尾「願上帝保佑你們」是他的祝福語。',
+            '他的故事也拍成電影《馭風男孩》（2019），電影有較沉重的饑荒情節，如要在課堂播放請先看過。',
+            '闖關答案：1. 只有馬拉拉＝用寫作和演講替女孩發聲、被槍擊後仍不退縮、得到諾貝爾和平獎；兩人都有＝住在貧窮的國家、曾經沒辦法上學、相信讀書和知識能改變命運、十幾歲就讓世界看見自己；只有威廉＝因饑荒繳不起學費而輟學、在圖書館看圖自學物理、用廢料做出發電風車。2. (B)。3. 巴基斯坦／非洲馬拉威；塔利班不准女生讀書／饑荒繳不起學費；一枝筆／一座風車；相同：沒辦法上學、學習。4. 想法題，沒有標準答案。'
+          ]
+        },
+        {
+          title: '終點站：我的夢的N次方',
+          text: '五位追夢者都把自己的夢想變成<b>幫助別人的力量</b>：阿嬤的圖書館、馬拉拉的一枝筆、黃裕翔的琴聲、劉大潭的發明、威廉的風車，都讓更多人受益，夢想的力量就這樣變成 N 次方。<br><br>夢想可大可小，重要的是想一想<b>它可以幫助誰</b>，然後踏出第一步。現在輪到你了！',
+          slides: ['assets/end.jpg'],
+          interactive: MISSIONS.dream,
+          teacherTips: [
+            '第 1 題複選沒有標準答案。',
+            '可以請幾位同學分享自己的「第一步」，並約定一週後回來說說做到了沒有。'
+          ]
+        }
+      ],
+
+      summary: [
+        '夢的N次方：夢想不只照亮自己，幫助了別人，被幫助的人再去幫助更多人，善的力量就會一次次相乘。',
+        '陳樹菊阿嬤：賣菜的錢省下來蓋圖書館，「想要做，馬上去做」，善心形成循環。',
+        '馬拉拉：被槍擊也不退縮，「一個孩子、一位老師、一本書、一枝筆，就能改變世界」。',
+        '黃裕翔：看不見五線譜，靠記憶成為鋼琴家，「你不去嘗試，怎麼知道自己能不能做到？」',
+        '劉大潭：被拒絕兩百多次也不放棄，從蜘蛛得到靈感發明緩降機，用發明關懷別人。',
+        '馭風男孩威廉：因為饑荒輟學，仍到圖書館自學，用廢料做出風車點亮家鄉，「我嘗試了，而且我成功了」。',
+        '夢想可大可小，寫下自己的夢想、它可以幫助誰，然後踏出第一步！'
+      ],
+
+      teacher: {
+        mistakes: [
+          '把追夢者講成「天生就很厲害的人」：要強調他們都遇過很大的困難，是一次次選擇行動才走到今天。',
+          '討論家庭話題時預設學生家裡都有爸爸媽媽：請統一用「家人」，影片中提到媽媽、單親媽媽時不延伸討論。',
+          '要求學生的夢想一定要「很偉大」：夢想可大可小，重點是寫出具體可做的第一步。'
+        ],
+        links: [
+          { label: '台視新聞：尋找台灣感動力─捐款無數 陳樹菊仍簡樸過生活（YouTube）', url: 'https://www.youtube.com/watch?v=Q_9lczey5Tg' },
+          { label: '中視新聞：爭女性受教權 馬拉拉一枝筆改變世界（YouTube）', url: 'https://www.youtube.com/watch?v=KPx9zsKWBp0' },
+          { label: '中嘉新聞：逆光飛翔 黃裕翔用音樂撫慰人心（YouTube）', url: 'https://www.youtube.com/watch?v=i4cbUhwnaqE' },
+          { label: '華視新聞高峰會：身障發明家劉大潭 用發明改變世界（YouTube）', url: 'https://www.youtube.com/watch?v=3NqXbBINWBM' },
+          { label: 'TED：威廉坎寬巴：築夢始於追風（YouTube，含繁中字幕）', url: 'https://www.youtube.com/watch?v=crjU5hu2fag' }
+        ]
+      }
+    });
+
+    document.querySelectorAll('.cp-section h2, .pills .pill').forEach(function (n) { n.textContent = n.textContent.replace(/^\d+\.\s*/, ''); });
+    (function () { var v = document.getElementById('video'); if (v) v.remove(); document.querySelectorAll('.pills .pill').forEach(function (p) { if (p.getAttribute('href') === '#video') p.remove(); }); })();
+
+    /* 第五站：用程式排出比較卡，放在情境圖下面 */
+    (function () {
+      var sec = document.getElementById('sec6'), car = sec && sec.querySelector('.carousel');
+      if (!car) return;
+      var card = document.createElement('div');
+      card.className = 'vs';
+      var ROWS = [
+        ['住在哪裡', '巴基斯坦', '非洲馬拉威'],
+        ['為什麼沒辦法上學', '塔利班關閉女校，不准女生讀書', '饑荒來了，家裡繳不起中學學費'],
+        ['怎麼做', '用假名寫部落格、照樣去上學；被槍擊康復後繼續演講', '到圖書館看圖自學物理，從廢料場撿材料做風車'],
+        ['用什麼改變世界', '<b>一枝筆</b>：用寫作和演講替孩子爭取受教權', '<b>一座風車</b>：讓家裡有電，還能抽水灌溉'],
+        ['說過的話', '「一個孩子、一位老師、一本書、一枝筆，就能改變世界。」', '「我嘗試了，而且我成功了。」']
+      ];
+      card.innerHTML =
+        '<div class="vs-top"><div class="vs-corner"><span>🏆</span>追夢者<br>大比拚</div>' +
+          '<div class="vs-p ma"><span class="ic">✏️</span><b>馬拉拉</b><small>巴基斯坦・用一枝筆</small><span class="vs-badge">VS</span></div>' +
+          '<div class="vs-p hu"><span class="ic">💡</span><b>威廉</b><small>馬拉威・馭風男孩</small></div>' +
+        '</div>' +
+        ROWS.map(function (r) {
+          return '<div class="vs-row"><div class="vs-k">' + r[0] + '</div><div class="vs-c ma"><span>' + r[1] + '</span></div><div class="vs-c hu"><span>' + r[2] + '</span></div></div>';
+        }).join('') +
+        '<div class="vs-both"><span>★ 共同點</span>沒辦法上學也不放棄學習，用知識改變自己和身邊的人</div>';
+      /* 比較卡平常收起來，做完闖關再打開對照，避免學生照抄填空表 */
+      var wrap = document.createElement('details');
+      wrap.className = 'vs-fold';
+      wrap.innerHTML = '<summary>看比較卡（交卷後打開對照）</summary>';
+      wrap.appendChild(card);
+      car.after(wrap);
+      /* 闖關任務是稍後才畫出來的：畫好後把比較卡移到闖關任務後面 */
+      (function moveAfterGame(n) {
+        var game = sec.querySelector('.game');
+        if (game) game.after(wrap);
+        else if (n < 100) setTimeout(function () { moveAfterGame(n + 1); }, 50);
+      })(0);
+    })();
+
+    function mmss(t) { return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+    var videoRefSyncs = [];
+    new MutationObserver(function () { videoRefSyncs.forEach(function (fn) { fn(); }); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+    function attachVideoAnswers(qBox, answers) {
+      if (!qBox || !answers || !answers.length) return;
+      var rw = document.createElement('div'); rw.className = 'ref-wrap';
+      var rb = document.createElement('button'); rb.className = 'ref-btn'; rb.type = 'button';
+      var rbody = document.createElement('div'); rbody.className = 'ref-body';
+      rbody.innerHTML = '<b>參考答案：</b><br>' + answers.map(function (a, i) { return (i + 1) + '. ' + a; }).join('<br>');
+      function sync() {
+        var isT = document.body.classList.contains('teacher');
+        rb.textContent = rw.classList.contains('open') ? '▾ 收起參考答案' : (isT ? '▸ 公布「邊看邊想」參考答案' : '▸ 先自己想一想，點開看參考答案');
+      }
+      rb.onclick = function () { rw.classList.toggle('open'); sync(); };
+      rw.appendChild(rb); rw.appendChild(rbody);
+      qBox.appendChild(rw);
+      videoRefSyncs.push(sync);
+      sync();
+    }
+
+    /* 影片：封面用 YouTube 高畫質縮圖＋播放鈕，按下去才載入播放器（thumb：該影片有的最高畫質縮圖） */
+    function addVideo(secId, ytId, thumb, start, end, title, questions, answers, extra) {
+      var sec = document.getElementById(secId), task = sec && Array.prototype.filter.call(sec.querySelectorAll('h3'), function (t) { return t.textContent === '動手操作'; })[0];
+      if (!task) return;
+      var rangeTxt = '（播放 ' + mmss(start || 0) + '–' + (end ? mmss(end) : '結尾') + '）';
+      var wrap = document.createElement('div');
+      wrap.innerHTML = '<h3>影片時間：' + title + rangeTxt + '</h3><div class="video-wrap"><button type="button" class="yt-lite" aria-label="播放影片：' + title + '" style="background-image:url(https://i.ytimg.com/vi/' + ytId + '/' + thumb + '.jpg)"><span class="yt-btn"></span></button></div>' +
+        (questions ? '<div class="m-item" style="margin-top:10px"><div class="m-q">邊看邊想</div><div>' + questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('<br>') + '</div></div>' : '');
+      var btn = wrap.querySelector('.yt-lite');
+      btn.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0&autoplay=1&playsinline=1' + (start ? '&start=' + start : '') + (end ? '&end=' + end : '') + (extra || '');
+        f.title = title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        btn.replaceWith(f);
+      });
+      attachVideoAnswers(wrap.querySelector('.m-item'), answers);
+      while (wrap.firstChild) sec.insertBefore(wrap.firstChild, task);
+    }
+
+    addVideo('sec2', 'Q_9lczey5Tg', 'sddefault', 0, 570, '捐款無數 陳樹菊仍簡樸過生活（台視）第 1 段', null, null);
+    addVideo('sec2', 'Q_9lczey5Tg', 'sddefault', 890, 995, '捐款無數 陳樹菊仍簡樸過生活（台視）第 2 段', [
+      '阿嬤說捐錢蓋圖書館是一種「增值」，為什麼？',
+      '圖書館被颱風吹壞以後，發生了什麼事？'
+    ], [
+      '錢花掉就沒了，但圖書館可以讓很多孩子一直來讀書、放學有地方去。',
+      '阿嬤再捐 30 萬，也有很多人捐書、募款重建，善心形成循環。'
+    ]);
+
+    addVideo('sec3', 'KPx9zsKWBp0', 'maxresdefault', 0, 271, '爭女性受教權 馬拉拉一枝筆改變世界（中視）', [
+      '塔利班為什麼不准女生上學？',
+      '槍擊事件後，馬拉拉的力量為什麼反而更大？'
+    ], [
+      '他們認為女生一認識字就有力量。',
+      '她沒有退縮，繼續寫文章、鼓勵大家上學，世界各地都支持她。'
+    ]);
+
+    addVideo('sec4', 'i4cbUhwnaqE', 'sddefault', 0, 0, '逆光飛翔 黃裕翔用音樂撫慰人心（中嘉新聞）', [
+      '黃裕翔幾歲、在什麼場合，讓家人發現他的音樂天分？',
+      '影片最後說「音樂是他心中的那道光」，這句話是什麼意思？'
+    ], [
+      '3 歲時，在一次家庭聚會上。',
+      '他看不見，但音樂讓他找到方向和快樂，也讓他用琴聲去撫慰別人，就像黑暗中的一道光。'
+    ], '&cc_load_policy=1&cc_lang_pref=zh-TW&hl=zh-TW');
+
+    addVideo('sec5', '3NqXbBINWBM', 'maxresdefault', 0, 438, '身障發明家劉大潭 用發明改變世界（華視新聞高峰會）第 1 段', null, null);
+    addVideo('sec5', '3NqXbBINWBM', 'maxresdefault', 450, 730, '身障發明家劉大潭 用發明改變世界（華視新聞高峰會）第 2 段', null, null);
+    addVideo('sec5', '3NqXbBINWBM', 'maxresdefault', 750, 810, '身障發明家劉大潭 用發明改變世界（華視新聞高峰會）第 3 段', [
+      '面試兩百多個工作都被拒絕，劉大潭怎麼做？',
+      '緩降機的靈感是從哪裡來的？'
+    ], [
+      '他不放棄，最後不要求薪水，只請對方給他一個發揮的機會，白天工作、晚上讀書都全力以赴。',
+      '採葡萄時，看到一隻蜘蛛吐絲、慢慢垂降下來。'
+    ]);
+
+    addVideo('sec6', 'crjU5hu2fag', 'hqdefault', 0, 0, '威廉坎寬巴：築夢始於追風（TED）', [
+      '威廉為什麼會輟學？他沒有放棄學習，用了什麼方法？',
+      '他做的風車，為家裡和村子帶來了哪些改變？'
+    ], [
+      '饑荒時家裡繳不起中學學費，他只好輟學；他到圖書館讀自然科學的書，英文不好就看圖表和圖片來學。',
+      '先點亮一盞燈，後來變成四盞，另一台風車能抽水灌溉；鄰居也排隊來找他幫手機充電。'
+    ], '&cc_load_policy=1&cc_lang_pref=zh-TW&hl=zh-TW');
+
+    document.querySelectorAll('section[id^="sec"] h3').forEach(function (t) {
+      if (t.textContent === '動手操作') t.textContent = '闖關任務';
+      if (t.textContent === '資訊圖表' && t.nextElementSibling && t.nextElementSibling.classList.contains('placeholder')) { t.nextElementSibling.remove(); t.remove(); }
+    });
+
+    /* ── 我的追夢護照：每一站交卷後蓋一枚章（只存在這台平板的 localStorage，不收個資） ── */
+    var KEY = 'g6-dream-power', passport = { done: {} };
+    try { passport = Object.assign(passport, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+    var STOPS = [
+      ['chen', '陳樹菊'],
+      ['malala', '馬拉拉'],
+      ['huang', '黃裕翔'],
+      ['liu', '劉大潭'],
+      ['vs', '追夢大比拚'],
+      ['dream', '我的夢想']
+    ];
+    var panel = document.createElement('section');
+    panel.className = 'cp-section'; panel.id = 'passport';
+    panel.innerHTML = '<h2>我的追夢護照</h2><p class="hint" style="color:var(--chalk-dim)">完成每一站的闖關任務交卷後，就會蓋上一枚章（紀錄只保存在這台平板上）。</p><div class="stamps" id="stampList"></div><p class="grad" id="grad">六枚章全部集滿！你的夢想已經啟動 N 次方的力量了！</p>';
+    var anchor = document.getElementById('sec1');
+    anchor.parentNode.insertBefore(panel, anchor.nextSibling);
+    var stampEls = STOPS.map(function (s, i) {
+      var a = document.createElement('a');
+      a.className = 'stamp'; a.href = '#sec' + (i + 2);
+      a.innerHTML = '<span class="c">' + (i < 5 ? '第' + '一二三四五'[i] + '站' : '終點站') + '</span><span>' + s[1] + '</span>';
+      panel.querySelector('#stampList').appendChild(a);
+      return a;
+    });
+    function refreshStamps() {
+      var all = true;
+      STOPS.forEach(function (s, i) { var on = !!passport.done[s[0]]; stampEls[i].classList.toggle('on', on); if (!on) all = false; });
+      panel.querySelector('#grad').classList.toggle('show', all);
+    }
+    function stampDone(id) {
+      passport.done[id] = 1;
+      try { localStorage.setItem(KEY, JSON.stringify(passport)); } catch (e) {}
+      refreshStamps();
+    }
+    refreshStamps();
+  </script>
+</body>
+</html>
