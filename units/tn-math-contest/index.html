@@ -209,6 +209,7 @@
   @media (min-width: 961px) { .hero .ch-l { left: calc(50% - 470px); } .hero .ch-r { right: calc(50% - 470px); } }
   .utab.ut2 { background: var(--blue); } .utab.ut3 { background: var(--purple); }
   .utab.ut4 { background: var(--green); } .utab.ut5 { background: #F59E0B; }
+  .utab.ut6 { background: #0EA5A4; }
   .prob-wrap.img { flex-direction: column; align-items: center; padding: 16px; }
   .qimg { display: block; width: 100%; max-width: 980px; height: auto; background: #fff; }
   .ans-line { text-align: center; }
@@ -229,6 +230,32 @@
   @media (max-width: 640px) { .title { font-size: 2.05rem; }
     .prob-wrap.img { overflow-x: auto; align-items: flex-start; padding: 10px; } .qimg { min-width: 760px; }
     .swipe-tip { display: block; } .ans-reveal { font-size: 1.1rem; } .yt-wait { font-size: 1.05rem; } }
+
+  /* ===== 校園動畫風 ===== */
+  :root { --sky: #CFE8FA; --sky-2: #EAF5FC; --ground: #FFF8EC; --school-red: #C8303C; --navy: #233A6B; }
+  /* 藍天漸層到米白 */
+  body { background: linear-gradient(180deg, var(--sky) 0, var(--sky-2) 360px, var(--ground) 900px) no-repeat, var(--ground); }
+  .hero { background: none; border: 0; box-shadow: none; }
+  .hero .ch { filter: drop-shadow(0 6px 6px rgba(35,58,107,.25)); }
+  .ribbon { background: rgba(255,255,255,.92); }
+  .names b { color: var(--school-red); } .names b + b { color: var(--navy); }
+  .card { border-top: 10px solid var(--c); }
+  .talk .ch, .ending .ch { filter: drop-shadow(0 3px 3px rgba(0,0,0,.15)); }
+  footer::after { content: ""; display: block; flex-basis: 100%; height: 10px; margin-top: 18px; border-radius: 5px;
+                  background: repeating-linear-gradient(90deg, var(--school-red) 0 40px, #fff 40px 52px, #9AA3AD 52px 92px, #fff 92px 104px); }
+  /* 平板：頁首人物不超出畫面、不壓到中間的標語（手機另有排法，所以只管 641～960px） */
+  @media (min-width: 641px) and (max-width: 960px) {
+    .hero .ch-l { left: max(0px, calc(50% - 400px)); } .hero .ch-r { right: max(0px, calc(50% - 400px)); }
+    .ribbon { max-width: calc(100% - 240px); font-size: 1.05rem; }
+  }
+  /* 頁尾：小新、小化一左一右夾著解題提醒（小化用翻轉版，面向中間），三者永遠同一列 */
+  footer .foot-ch { flex: none; width: 150px; height: 230px; object-fit: contain; }
+  footer .tips { flex: 1 1 0; min-width: 0; max-width: 720px; }  /* 從 0 寬起算再長大，才不會把兩邊人物擠到下一列 */
+  @media (max-width: 1100px) { .badge { display: none; }  /* 右上角斜貼的徽章在 961～1100px 會凸出畫面 */
+                               footer .foot-ch { width: 100px; height: 160px; } footer .tips { font-size: 1.3rem; padding: 10px 20px; }
+                               footer .tips b { font-size: 1.5rem; } }
+  @media (max-width: 640px) { footer .foot-ch { width: 58px; height: 110px; } footer .tips { font-size: 1.1rem; padding: 8px 14px; }
+                              footer .tips b { font-size: 1.25rem; } }
 </style>
 </head>
 <body>
@@ -239,379 +266,379 @@
     <svg class="doodle d2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.6 10.4L36 15l-8.6 7.6L30 34l-10-5.8L10 34l2.6-11.4L4 15l11.4-1.6z" fill="#FFB3C1" stroke="#3A3A3A" stroke-width="2" stroke-linejoin="round"/></svg>
     <p class="badge">個人賽<br>精選難題</p>
     <h1 class="title"><span class="t1">臺</span><span class="t2">南</span><span class="t3">市</span><span class="t4">國</span><span class="t5">小</span><span class="t1">數</span><span class="t2">學</span><span class="t3">競</span><span class="t4">賽</span></h1>
-    <p class="ribbon">109～114 年個人賽精選 20 題｜先自己想・再看提示・最後看詳解</p>
-    <p class="names">解謎搭檔：<b>名偵探 X</b>和<b>助手 Y</b></p>
-    <img class="ch ch-l" src="../../assets/mascot/x_hello.webp" alt="名偵探 X 揮手打招呼">
-    <img class="ch ch-r" src="../../assets/mascot/y_hello.webp" alt="助手 Y 抱著大鉛筆">
+    <p class="ribbon">109～114 年個人賽精選 26 題｜先自己想・再看提示・最後看詳解</p>
+    <p class="names">解題搭檔：<b>小新</b>和<b>小化</b></p>
+    <img class="ch ch-l" src="img/mascot/x_hello.webp" alt="小新：穿新化國小校服、拍手的女生">
+    <img class="ch ch-r" src="img/mascot/y_hero.webp" alt="小化：穿新化國小校服、揮手的男生">
   </div>
   <nav class="toc" id="toc" aria-label="目錄"></nav>
 </header>
 
 <main>
-  <h2 class="unit" id="u1"><span class="utab ut1">第<b>1</b>關</span><span class="utitle">數論與倍數</span><span class="usem">5 題</span><span class="usub">韓信點兵・質因數・位值原理・倍數判別</span></h2>
+  <h2 class="unit" id="y109"><span class="utab ut1"><b>109</b></span><span class="utitle">年</span><span class="usem">7 題</span><span class="usub">數論與倍數・速率與時鐘・幾何面積・邏輯與推理</span></h2>
   <section class="card c-red" id="q1">
-    <div class="card-head"><span class="qno">第 1 題</span><h3 class="ct">兩百多顆糖果怎麼分</h3><span class="code">111 年 非選第 1 題</span></div>
+    <div class="card-head"><span class="qno">第 1 題</span><h3 class="ct">除數放大 100 倍，餘數是多少</h3><span class="code">109 年 選擇第 10 題｜數論與倍數</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/111-n01.jpg" alt="111 年 非選第 1 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/109-c10.jpg" alt="109 年 選擇第 10 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-1">答：262 顆</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-1">答：(A) 136.7626</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-1" aria-controls="ans-1" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>每 2 顆一袋剛好分完，代表糖果數是偶數；每 5 顆一袋剩 2 顆，代表個位數字只能是 2 或 7。兩個線索合起來，個位數字是多少？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>個位是 2 的數減掉 3，個位就變成 9。在兩百多的範圍裡，找一個個位是 9 的 7 的倍數。</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>把除法寫成「被除數 ＝ 除數 × 商 ＋ 餘數」：23386.3876 ＝ 2.73525 × ab50 ＋ 0.0001。</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>273.525 是 2.73525 的 100 倍。四位數 ab50 可以拆成 ab × 100 ＋ 50，乘開來看看。</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>每 2 顆一袋剛好分完 → 糖果數是偶數</li><li>每 5 顆一袋剩 2 顆 → 個位數字是 2 或 7</li><li>又是偶數 → 個位數字一定是 2</li><li>每 7 顆一袋剩 3 顆 → 糖果數 − 3 是 7 的倍數，而且個位是 9</li><li>兩百多的 7 的倍數中，個位是 9 的只有 7 × 37 ＝ 259</li><li>糖果數 ＝ 259 ＋ 3 ＝ 262（顆）</li><li>驗算：262 ÷ 5 ＝ 52 餘 2，262 ÷ 7 ＝ 37 餘 3，262 是偶數 ✓</li></ol>
-      <div class="ending"><p class="final">答案：262 顆</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>23386.3876 ＝ 2.73525 × ab50 ＋ 0.0001</li><li>ab50 ＝ ab × 100 ＋ 50（例如 1250 ＝ 12 × 100 ＋ 50）</li><li>2.73525 × (ab × 100 ＋ 50) ＝ 273.525 × ab ＋ 2.73525 × 50 ＝ 273.525 × ab ＋ 136.7625</li><li>所以 23386.3876 ＝ 273.525 × ab ＋ 136.7625 ＋ 0.0001 ＝ 273.525 × ab ＋ 136.7626</li><li>136.7626 比除數 273.525 小，可以當餘數 → 餘數是 136.7626</li><li>驗算：23386.3876 ÷ 273.525 ＝ 85 … 136.7626（ab ＝ 85，原本的商是 8550）</li></ol>
+      <div class="ending"><p class="final">答案：(A) 136.7626</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
   <section class="card c-blue" id="q2">
-    <div class="card-head"><span class="qno">第 2 題</span><h3 class="ct">三個圓的乘積都是 1785</h3><span class="code">111 年 選擇第 5 題</span></div>
+    <div class="card-head"><span class="qno">第 2 題</span><h3 class="ct">30 天能做幾件成品</h3><span class="code">109 年 選擇第 13 題｜速率與時鐘</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/111-c05.jpg" alt="111 年 選擇第 5 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/109-c13.jpg" alt="109 年 選擇第 13 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-2">答：(D) 32</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-2">答：(B) 55</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-2" aria-controls="ans-2" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>先把 1785 做質因數分解，看看它是哪 4 個質數相乘。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>三個圓都要用到的質數，填在三個圓共同的正中央。每個圓外側已經有一個數，剩下兩個交集各缺哪個質數？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>1 星期 2 日 8 時 50 分是幾日幾時幾分？做 3 件要多久、做 4 件要多久？哪一個不超過 30 日？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>算剩下的時間要借位：30 日可以寫成 29 日 23 時 60 分，再去減。</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>1785 ＝ 3 × 5 × 7 × 17</li><li>外側已經填了 3、5、7，三個圓都還缺 17</li><li>所以三圓共同的中央格填 17</li><li>左圓（3）還缺 5 和 7；右圓（5）還缺 3 和 7；下圓（7）還缺 3 和 5</li><li>左右兩圓的交集要兩邊都缺 → 填 7；左下交集填 5；右下交集填 3</li><li>驗算：左 3×7×5×17、右 5×7×3×17、下 7×5×3×17 都是 1785 ✓</li><li>4 格數字和 ＝ 17 ＋ 7 ＋ 5 ＋ 3 ＝ 32</li></ol><figure class="sol-fig"><img src="img/sol/111-c05.jpg" alt="111 年 選擇第 5 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：(D) 32</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>1 星期 2 日 8 時 50 分 ＝ 9 日 8 時 50 分</li><li>做 3 件：27 日 24 時 150 分；150 分 ＝ 2 時 30 分，26 時 ＝ 1 日 2 時 → 28 日 2 時 30 分</li><li>做 4 件要再加 9 日多，超過 30 日 → 最多做 3 件，甲 ＝ 3</li><li>剩下：30 日 ＝ 29 日 23 時 60 分，減掉 28 日 2 時 30 分 ＝ 1 日 21 時 30 分</li><li>乙 ＝ 1、丙 ＝ 21、丁 ＝ 30</li><li>甲 ＋ 乙 ＋ 丙 ＋ 丁 ＝ 3 ＋ 1 ＋ 21 ＋ 30 ＝ 55</li></ol>
+      <div class="ending"><p class="final">答案：(B) 55</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
   <section class="card c-purple" id="q3">
-    <div class="card-head"><span class="qno">第 3 題</span><h3 class="ct">1＋(1＋2)＋…換個方式數</h3><span class="code">112 年 選擇第 10 題</span></div>
+    <div class="card-head"><span class="qno">第 3 題</span><h3 class="ct">哪個鈍角三角形面積最大</h3><span class="code">109 年 選擇第 18 題｜幾何面積</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/112-c10.jpg" alt="112 年 選擇第 10 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/109-c18.jpg" alt="109 年 選擇第 18 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-3">答：(A) 1×100＋2×99＋…＋100×1</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-3">答：(A) 邊長 7、12、15 公分的三角形</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-3" aria-controls="ans-3" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>不要一個括號一個括號加。改成數一數：數字 1 一共出現在幾個括號裡？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>數字 2 從第 2 個括號才開始出現，數字 100 只出現在最後一個括號。每個數字各出現幾次？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>四個三角形都有 7 公分和 12 公分兩條邊，只有第三邊不同。把 12 公分當底，面積 ＝ 12 × 高 ÷ 2，誰的高最大？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>想像 7 公分和 12 公分兩根棒子用釘子釘住一端，可以開合。第三邊越長，兩根棒子張得越開，7 公分那根是站得比較高，還是倒得比較低？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>一共有 100 個括號，第 n 個括號是 1 ＋ 2 ＋ … ＋ n</li><li>數字 1：每個括號都有 → 出現 100 次 → 1 × 100</li><li>數字 2：第 2～100 個括號才有 → 出現 99 次 → 2 × 99</li><li>數字 3：出現 98 次 → 3 × 98</li><li>依此類推，數字 99 出現 2 次、數字 100 出現 1 次</li><li>總和 ＝ 1×100 ＋ 2×99 ＋ … ＋ 99×2 ＋ 100×1，選 (A)</li></ol>
-      <div class="ending"><p class="final">答案：(A) 1×100＋2×99＋…＋100×1</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>四個三角形的兩邊都是 7 公分、12 公分，夾角不一樣，第三邊才不一樣</li><li>把 12 公分當底，面積 ＝ 12 × 高 ÷ 2 → 高越大，面積越大</li><li>先畫兩邊夾成直角：照比例畫出來量一量，第三邊大約 13.9 公分</li><li>四個選項的第三邊（15、16、17、18）都比 13.9 長 → 夾角都超過直角，都是鈍角三角形</li><li>夾角越張開（第三邊越長），7 公分那條邊越往下倒，高就越小</li><li>所以第三邊最短的 15 公分那個，高最大、面積最大</li></ol><figure class="sol-fig"><img src="img/sol/109-c18.jpg" alt="109 年 選擇第 18 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：(A) 邊長 7、12、15 公分的三角形</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
   <section class="card c-green" id="q4">
-    <div class="card-head"><span class="qno">第 4 題</span><h3 class="ct">8abcde 是 abcde8 的 4 倍</h3><span class="code">114 年 非選第 7 題</span></div>
+    <div class="card-head"><span class="qno">第 4 題</span><h3 class="ct">兩排紅燈同時亮幾次</h3><span class="code">109 年 選擇第 20 題｜邏輯與推理</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n07.jpg" alt="114 年 非選第 7 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/109-c20.jpg" alt="109 年 選擇第 20 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-4">答：20512</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-4">答：(C) 5</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-4" aria-controls="ans-4" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>把五位數 abcde 當成一整塊，用 □ 代表它。在它後面補一個 8，每一位都往前移一位，等於 □ 乘以多少再加 8？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>在它前面補一個 8，等於 □ 再加上 800000。用「8abcde ＝ 4 × abcde8」列式。</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>上排一輪 4 秒：藍、白、紅、三色一起。紅燈在一輪的第幾秒會亮？注意第 4 秒三色一起亮，也有紅燈！</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>下排一輪 5 秒：藍、白、橘、紅、四色一起。把 30 秒內兩排紅燈亮的秒數各列出來，找出相同的。</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>用 □ 代表五位數 abcde</li><li>前面補 8：8abcde ＝ 800000 ＋ □</li><li>後面補 8：每一位往前移一位，abcde8 ＝ □ × 10 ＋ 8</li><li>800000 ＋ □ ＝ 4 × (□ × 10 ＋ 8) ＝ □ × 40 ＋ 32</li><li>兩邊都有 □：40 個 □ 比 1 個 □ 多 39 個 □，這 39 個 □ 就是 800000 − 32 ＝ 799968</li><li>□ ＝ 799968 ÷ 39 ＝ 20512</li><li>驗算：205128 × 4 ＝ 820512 ✓</li></ol>
-      <div class="ending"><p class="final">答案：20512</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>上排每 4 秒一輪，紅燈在每輪第 3、4 秒亮</li><li>上排紅燈：3、4、7、8、11、12、15、16、19、20、23、24、27、28 秒</li><li>下排每 5 秒一輪，紅燈在每輪第 4、5 秒亮</li><li>下排紅燈：4、5、9、10、14、15、19、20、24、25、29、30 秒</li><li>兩排都有的：4、15、19、20、24 秒，共 5 次</li></ol><figure class="sol-fig"><img src="img/sol/109-c20.jpg" alt="109 年 選擇第 20 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：(C) 5</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
   <section class="card c-red" id="q5">
-    <div class="card-head"><span class="qno">第 5 題</span><h3 class="ct">只用 1 和 0 的六位數</h3><span class="code">114 年 非選第 10 題</span></div>
+    <div class="card-head"><span class="qno">第 5 題</span><h3 class="ct">丁一定在甲的北方嗎</h3><span class="code">109 年 非選第 1 題｜邏輯與推理</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n10.jpg" alt="114 年 非選第 10 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/109-n01.jpg" alt="109 年 非選第 1 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-5">答：211110</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-5">答：不正確（正方形轉成菱形擺時，丁在甲的正東方）</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-5" aria-controls="ans-5" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>是 5 的倍數，個位只能是 0 或 5；這裡只有 1 和 0，所以個位是多少？六位數的最高位（十萬位）又一定是多少？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>是 3 的倍數，各位數字和要是 3 的倍數。每一位不是 1 就是 0，所以要放幾個 1？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>題目只說四個人站在正方形的四個頂點，有說正方形的邊一定是東西向、南北向嗎？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>試著把正方形轉 45 度，擺成菱形：讓乙在最上面、丙在最下面。甲站在哪裡，乙才會在甲的東北方？這時丁在哪裡？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>5 的倍數 → 個位是 0</li><li>六位數 → 十萬位是 1</li><li>3 的倍數 → 1 的個數是 3 的倍數；個位是 0，最多 5 個 1 → 剛好 3 個 1</li><li>十萬位用掉 1 個，還有 2 個 1 放在萬、千、百、十位</li><li>最小：2 個 1 放在最低的位 → 甲 ＝ 100110</li><li>最大：2 個 1 放在最高的位 → 乙 ＝ 111000</li><li>甲 ＋ 乙 ＝ 100110 ＋ 111000 ＝ 211110</li></ol>
-      <div class="ending"><p class="final">答案：211110</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>要說「一定」是錯的，只要找到一個例子不符合就好（這叫舉反例）</li><li>把正方形轉成菱形擺：乙在最北的頂點，丙在最南的頂點 → 乙在丙的北方 ✓</li><li>甲站在最西的頂點 → 乙在甲的右上方，也就是東北方 ✓</li><li>剩下的丁站在最東的頂點 → 丁在甲的正東方，不是北方</li><li>兩個條件都符合，丁卻不在甲的北方 → 小明的說法不正確</li></ol><figure class="sol-fig"><img src="img/sol/109-n01.jpg" alt="109 年 非選第 1 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：不正確（正方形轉成菱形擺時，丁在甲的正東方）</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <h2 class="unit" id="u2"><span class="utab ut2">第<b>2</b>關</span><span class="utitle">幾何面積</span><span class="usem">5 題</span><span class="usub">蝴蝶模型・輔助線・放大圖・內角和</span></h2>
-  <section class="card c-red" id="q6">
-    <div class="card-head"><span class="qno">第 6 題</span><h3 class="ct">平行四邊形的蝴蝶模型</h3><span class="code">109 年 非選第 4 題</span></div>
+  <section class="card c-blue" id="q6">
+    <div class="card-head"><span class="qno">第 6 題</span><h3 class="ct">303303 是 303 的幾倍</h3><span class="code">109 年 非選第 3 題｜數論與倍數</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/109-n04.jpg" alt="109 年 非選第 4 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/109-n03.jpg" alt="109 年 非選第 3 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-6">答：12 又 <span class="frac"><span class="num">2</span><span class="den">3</span></span> 平方公分</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-6">答：a ＝ 1001</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-6" aria-controls="ans-6" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>先標記：左下 B、右下 C、右上 D，上邊的分割點叫 E，兩條線的交點叫 O。連一條 EB，△EBC 和 △DBC 底都是 BC、高也一樣，面積有什麼關係？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>共用頂點、高相同的兩個三角形，面積比 ＝ 底邊比。丁 : △EBO 和 丙 : 乙，都等於哪兩段的比？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>先只看一個數：303303 是 303 的幾倍？把它拆成 303000 ＋ 303 想想看。</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>404404、505505……每一個是不是都是前面那個三位數的同一個倍數？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>標記：左上 A、左下 B、右下 C、右上 D，上邊分割點 E，兩線交點 O</li><li>連 EB：△EBC 和 △DBC 同底 BC、等高，面積相等</li><li>兩個都扣掉乙（△OBC）→ △EBO ＝ 丙 ＝ 8 平方公分</li><li>丁（△EDO）和 △EBO 共用頂點 E，底 DO、OB 在同一條線 BD 上，所以高一樣 → 面積比 ＝ 底的比 → DO : OB ＝ 6 : 8 ＝ 3 : 4</li><li>丙（△DOC）和乙（△BOC）也共用頂點 C，底 DO、OB 一樣在 BD 上 → 丙 : 乙 ＝ DO : OB ＝ 3 : 4 → 乙 ＝ 8 × <span class="frac"><span class="num">4</span><span class="den">3</span></span> ＝ <span class="frac"><span class="num">32</span><span class="den">3</span></span></li><li>對角線 BD 把平行四邊形分成一樣大的兩半 → 甲 ＋ 丁 ＝ 乙 ＋ 丙</li><li>甲 ＝ <span class="frac"><span class="num">32</span><span class="den">3</span></span> ＋ 8 − 6 ＝ <span class="frac"><span class="num">38</span><span class="den">3</span></span> ＝ 12 又 <span class="frac"><span class="num">2</span><span class="den">3</span></span>（平方公分）</li></ol><figure class="sol-fig"><img src="img/sol/109-n04.jpg" alt="109 年 非選第 4 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：12 又 <span class="frac"><span class="num">2</span><span class="den">3</span></span> 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>303303 ＝ 303000 ＋ 303 ＝ 303 × 1000 ＋ 303 × 1 ＝ 303 × 1001</li><li>同樣地，404404 ＝ 404 × 1001，505505 ＝ 505 × 1001，……，909909 ＝ 909 × 1001</li><li>乙 ＝ 303 × 1001 ＋ 404 × 1001 ＋ … ＋ 909 × 1001</li><li>乘法分配律：乙 ＝ (303 ＋ 404 ＋ … ＋ 909) × 1001 ＝ 甲 × 1001</li><li>所以 a ＝ 1001（不用真的把甲、乙算出來）</li></ol>
+      <div class="ending"><p class="final">答案：a ＝ 1001</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <section class="card c-blue" id="q7">
-    <div class="card-head"><span class="qno">第 7 題</span><h3 class="ct">正方形裡的斜線面積</h3><span class="code">112 年 非選第 10 題</span></div>
+  <section class="card c-purple" id="q7">
+    <div class="card-head"><span class="qno">第 7 題</span><h3 class="ct">平行四邊形的蝴蝶模型</h3><span class="code">109 年 非選第 4 題｜幾何面積</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/112-n10.jpg" alt="112 年 非選第 10 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/109-n04.jpg" alt="109 年 非選第 4 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-7">答：42 平方公分</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-7">答：12 又 <span class="frac"><span class="num">2</span><span class="den">3</span></span> 平方公分</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-7" aria-controls="ans-7" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>左邊的斜線是四邊形，不好算。把下底那個點叫 S，連 AS，把它切成兩個三角形。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>△AQS 的底 AQ ＝ 3、高是 DS；右邊斜線三角形的底 RT ＝ 3、高是 SC。DS ＋ SC 是多少？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>先標記：左下 B、右下 C、右上 D，上邊的分割點叫 E，兩條線的交點叫 O。連一條 EB，△EBC 和 △DBC 底都是 BC、高也一樣，面積有什麼關係？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>共用頂點、高相同的兩個三角形，面積比 ＝ 底邊比。丁 : △EBO 和 丙 : 乙，都等於哪兩段的比？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>下底的點叫 S，連 AS，左邊斜線分成 △APS 和 △AQS</li><li>△APS：底 AP ＝ 4，高 ＝ AD ＝ 12 → 4 × 12 ÷ 2 ＝ 24</li><li>△AQS：底 AQ ＝ 3，高 ＝ DS → 3 × DS ÷ 2</li><li>右邊斜線 △SRT：底 RT ＝ 3，高 ＝ SC → 3 × SC ÷ 2</li><li>合起來：3 × (DS ＋ SC) ÷ 2 ＝ 3 × 12 ÷ 2 ＝ 18</li><li>斜線面積和 ＝ 24 ＋ 18 ＝ 42（平方公分）</li></ol><figure class="sol-fig"><img src="img/sol/112-n10.jpg" alt="112 年 非選第 10 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：42 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>標記：左上 A、左下 B、右下 C、右上 D，上邊分割點 E，兩線交點 O</li><li>連 EB：△EBC 和 △DBC 同底 BC、等高，面積相等</li><li>兩個都扣掉乙（△OBC）→ △EBO ＝ 丙 ＝ 8 平方公分</li><li>丁（△EDO）和 △EBO 共用頂點 E，底 DO、OB 在同一條線 BD 上，所以高一樣 → 面積比 ＝ 底的比 → DO : OB ＝ 6 : 8 ＝ 3 : 4</li><li>丙（△DOC）和乙（△BOC）也共用頂點 C，底 DO、OB 一樣在 BD 上 → 丙 : 乙 ＝ DO : OB ＝ 3 : 4 → 乙 ＝ 8 × <span class="frac"><span class="num">4</span><span class="den">3</span></span> ＝ <span class="frac"><span class="num">32</span><span class="den">3</span></span></li><li>對角線 BD 把平行四邊形分成一樣大的兩半 → 甲 ＋ 丁 ＝ 乙 ＋ 丙</li><li>甲 ＝ <span class="frac"><span class="num">32</span><span class="den">3</span></span> ＋ 8 − 6 ＝ <span class="frac"><span class="num">38</span><span class="den">3</span></span> ＝ 12 又 <span class="frac"><span class="num">2</span><span class="den">3</span></span>（平方公分）</li></ol><figure class="sol-fig"><img src="img/sol/109-n04.jpg" alt="109 年 非選第 4 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：12 又 <span class="frac"><span class="num">2</span><span class="den">3</span></span> 平方公分</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <section class="card c-purple" id="q8">
-    <div class="card-head"><span class="qno">第 8 題</span><h3 class="ct">正方形內部的一點 P</h3><span class="code">113 年 非選第 3 題</span></div>
+  <h2 class="unit" id="y110"><span class="utab ut2"><b>110</b></span><span class="utitle">年</span><span class="usem">2 題</span><span class="usub">邏輯與推理・速率與時鐘</span></h2>
+  <section class="card c-red" id="q8">
+    <div class="card-head"><span class="qno">第 8 題</span><h3 class="ct">兩奇一偶的等腰三角形</h3><span class="code">110 年 非選第 9 題｜邏輯與推理</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/113-n03.jpg" alt="113 年 非選第 3 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/110-n09.jpg" alt="110 年 非選第 9 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-8">答：15 平方公分</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-8">答：45 種</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-8" aria-controls="ans-8" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>先用「△PAB 是正方形的 <span class="frac"><span class="num">1</span><span class="den">7</span></span>，面積 15 平方公分」求出正方形面積。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>△PAD 的高是 P 到左邊的距離，△PBC 的高是 P 到右邊的距離，兩個高加起來剛好是邊長。所以 △PAD ＋ △PBC 是正方形面積的幾分之幾？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>等腰三角形有兩個角一樣大。要「兩個奇數、一個偶數」，哪兩個角是奇數？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>三個角加起來 180 度。底角是奇數時，頂角 ＝ 180 − 2 × 底角，一定是偶數嗎？底角最大可以到幾度？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>正方形面積 ＝ 15 ÷ <span class="frac"><span class="num">1</span><span class="den">7</span></span> ＝ 105</li><li>△PAD 的底 AD、△PBC 的底 BC，都等於邊長</li><li>兩個三角形的高（P 到左邊、P 到右邊的距離）加起來 ＝ 邊長</li><li>△PAD ＋ △PBC ＝ 邊長 × 邊長 ÷ 2 ＝ 105 ÷ 2 ＝ 52.5</li><li>△PAD : △PBC ＝ 2 : 5 → △PAD ＝ 52.5 × <span class="frac"><span class="num">2</span><span class="den">7</span></span> ＝ 15</li></ol><figure class="sol-fig"><img src="img/sol/113-n03.jpg" alt="113 年 非選第 3 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：15 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>一樣大的兩個角，一定同是奇數或同是偶數</li><li>兩奇一偶 → 兩個底角是奇數，頂角是偶數</li><li>頂角 ＝ 180 − 2 × 底角，一定是偶數 ✓</li><li>頂角要大於 0 → 底角小於 90 度</li><li>底角可以是 1、3、5、…、89 度</li><li>1 到 89 的奇數有 (89 − 1) ÷ 2 ＋ 1 ＝ 45 個</li></ol>
+      <div class="ending"><p class="final">答案：45 種</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <section class="card c-green" id="q9">
-    <div class="card-head"><span class="qno">第 9 題</span><h3 class="ct">越放越大的直角三角形</h3><span class="code">113 年 非選第 9 題</span></div>
+  <section class="card c-blue" id="q9">
+    <div class="card-head"><span class="qno">第 9 題</span><h3 class="ct">圓形跑道追追追</h3><span class="code">110 年 非選第 10 題｜速率與時鐘</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/113-n09.jpg" alt="113 年 非選第 9 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/110-n10.jpg" alt="110 年 非選第 10 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-9">答：① <span class="frac"><span class="num">125</span><span class="den">16</span></span> 公分　② <span class="frac"><span class="num">1875</span><span class="den">128</span></span> 平方公分</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-9">答：10 分鐘</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-9" aria-controls="ans-9" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>三角形乙的較長股，剛好貼在甲的斜邊 5 公分上。甲的較長股是 4 公分，所以乙是甲的幾倍放大圖？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>丙又用同樣的方法把乙放大。邊長放大幾倍，面積就放大「幾倍 × 幾倍」。</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>直徑 250 公尺用不到！把一圈當成 1，甲每分鐘跑幾分之幾圈？乙呢？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>甲先跑 5 分鐘，領先幾圈？乙每分鐘比甲多跑幾圈？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>甲：3、4、5 公分，面積 3 × 4 ÷ 2 ＝ 6</li><li>乙的較長股貼在甲的斜邊 5 上 → 乙是甲的 <span class="frac"><span class="num">5</span><span class="den">4</span></span> 倍</li><li>丙的較長股貼在乙的斜邊上 → 丙是乙的 <span class="frac"><span class="num">5</span><span class="den">4</span></span> 倍</li><li>丙是甲的 <span class="frac"><span class="num">5</span><span class="den">4</span></span> × <span class="frac"><span class="num">5</span><span class="den">4</span></span> ＝ <span class="frac"><span class="num">25</span><span class="den">16</span></span> 倍</li><li>① 丙的最長邊 ＝ 5 × <span class="frac"><span class="num">25</span><span class="den">16</span></span> ＝ <span class="frac"><span class="num">125</span><span class="den">16</span></span>（公分）</li><li>② 丙的面積 ＝ 6 × <span class="frac"><span class="num">25</span><span class="den">16</span></span> × <span class="frac"><span class="num">25</span><span class="den">16</span></span> ＝ <span class="frac"><span class="num">1875</span><span class="den">128</span></span>（平方公分）</li></ol><figure class="sol-fig"><img src="img/sol/113-n09.jpg" alt="113 年 非選第 9 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：① <span class="frac"><span class="num">125</span><span class="den">16</span></span> 公分　② <span class="frac"><span class="num">1875</span><span class="den">128</span></span> 平方公分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>把一圈當作 1：甲每分鐘跑 <span class="frac"><span class="num">1</span><span class="den">30</span></span> 圈，乙每分鐘跑 <span class="frac"><span class="num">1</span><span class="den">20</span></span> 圈</li><li>甲先跑 5 分鐘：領先 <span class="frac"><span class="num">1</span><span class="den">30</span></span> × 5 ＝ <span class="frac"><span class="num">1</span><span class="den">6</span></span> 圈</li><li>乙每分鐘比甲多跑 <span class="frac"><span class="num">1</span><span class="den">20</span></span> − <span class="frac"><span class="num">1</span><span class="den">30</span></span> ＝ <span class="frac"><span class="num">1</span><span class="den">60</span></span> 圈</li><li>追上時間 ＝ <span class="frac"><span class="num">1</span><span class="den">6</span></span> ÷ <span class="frac"><span class="num">1</span><span class="den">60</span></span> ＝ 10（分鐘）</li><li>直徑 250 公尺是多出來的資料，不用算圓周長</li></ol><figure class="sol-fig"><img src="img/sol/110-n10.jpg" alt="110 年 非選第 10 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：10 分鐘</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
+  <h2 class="unit" id="y111"><span class="utab ut3"><b>111</b></span><span class="utitle">年</span><span class="usem">4 題</span><span class="usub">數論與倍數・幾何面積・容器與水位</span></h2>
   <section class="card c-red" id="q10">
-    <div class="card-head"><span class="qno">第 10 題</span><h3 class="ct">五邊形內角和的三種切法</h3><span class="code">111 年 非選第 8 題</span></div>
+    <div class="card-head"><span class="qno">第 10 題</span><h3 class="ct">三個圓的乘積都是 1785</h3><span class="code">111 年 選擇第 5 題｜數論與倍數</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/111-n08.jpg" alt="111 年 非選第 8 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/111-c05.jpg" alt="111 年 選擇第 5 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-10">答：540</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-10">答：(D) 32</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-10" aria-controls="ans-10" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>五邊形的內角和是多少度？（從一個頂點連對角線，可以切成幾個三角形？）</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>圖一中間那一點，周圍多算了一整圈；圖二底邊上那一點，多算了一個平角。各是幾度？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>先把 1785 做質因數分解，看看它是哪 4 個質數相乘。</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>三個圓都要用到的質數，填在三個圓共同的正中央。每個圓外側已經有一個數，剩下兩個交集各缺哪個質數？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>五邊形內角和 ＝ 180 × 3 ＝ 540 度</li><li>圖一：5 個三角形，中間點的一圈 360 度不是內角 → a ＝ 360</li><li>圖二：4 個三角形，底邊上那一點的平角 180 度不是內角 → b ＝ 180</li><li>圖三：3 個三角形的角剛好都是內角 → c ＝ 0</li><li>a ＋ b ＋ c ＝ 360 ＋ 180 ＋ 0 ＝ 540</li></ol><figure class="sol-fig"><img src="img/sol/111-n08.jpg" alt="111 年 非選第 8 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：540</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>1785 ＝ 3 × 5 × 7 × 17</li><li>外側已經填了 3、5、7，三個圓都還缺 17</li><li>所以三圓共同的中央格填 17</li><li>左圓（3）還缺 5 和 7；右圓（5）還缺 3 和 7；下圓（7）還缺 3 和 5</li><li>左右兩圓的交集要兩邊都缺 → 填 7；左下交集填 5；右下交集填 3</li><li>驗算：左 3×7×5×17、右 5×7×3×17、下 7×5×3×17 都是 1785 ✓</li><li>4 格數字和 ＝ 17 ＋ 7 ＋ 5 ＋ 3 ＝ 32</li></ol><figure class="sol-fig"><img src="img/sol/111-c05.jpg" alt="111 年 選擇第 5 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：(D) 32</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <h2 class="unit" id="u3"><span class="utab ut3">第<b>3</b>關</span><span class="utitle">速率與時鐘</span><span class="usem">3 題</span><span class="usub">環形追趕・歪時鐘・前進後退</span></h2>
-  <section class="card c-red" id="q11">
-    <div class="card-head"><span class="qno">第 11 題</span><h3 class="ct">圓形跑道追追追</h3><span class="code">110 年 非選第 10 題</span></div>
+  <section class="card c-blue" id="q11">
+    <div class="card-head"><span class="qno">第 11 題</span><h3 class="ct">兩百多顆糖果怎麼分</h3><span class="code">111 年 非選第 1 題｜數論與倍數</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/110-n10.jpg" alt="110 年 非選第 10 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/111-n01.jpg" alt="111 年 非選第 1 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-11">答：10 分鐘</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-11">答：262 顆</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-11" aria-controls="ans-11" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>直徑 250 公尺用不到！把一圈當成 1，甲每分鐘跑幾分之幾圈？乙呢？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>甲先跑 5 分鐘，領先幾圈？乙每分鐘比甲多跑幾圈？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>每 2 顆一袋剛好分完，代表糖果數是偶數；每 5 顆一袋剩 2 顆，代表個位數字只能是 2 或 7。兩個線索合起來，個位數字是多少？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>個位是 2 的數減掉 3，個位就變成 9。在兩百多的範圍裡，找一個個位是 9 的 7 的倍數。</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>把一圈當作 1：甲每分鐘跑 <span class="frac"><span class="num">1</span><span class="den">30</span></span> 圈，乙每分鐘跑 <span class="frac"><span class="num">1</span><span class="den">20</span></span> 圈</li><li>甲先跑 5 分鐘：領先 <span class="frac"><span class="num">1</span><span class="den">30</span></span> × 5 ＝ <span class="frac"><span class="num">1</span><span class="den">6</span></span> 圈</li><li>乙每分鐘比甲多跑 <span class="frac"><span class="num">1</span><span class="den">20</span></span> − <span class="frac"><span class="num">1</span><span class="den">30</span></span> ＝ <span class="frac"><span class="num">1</span><span class="den">60</span></span> 圈</li><li>追上時間 ＝ <span class="frac"><span class="num">1</span><span class="den">6</span></span> ÷ <span class="frac"><span class="num">1</span><span class="den">60</span></span> ＝ 10（分鐘）</li><li>直徑 250 公尺是多出來的資料，不用算圓周長</li></ol><figure class="sol-fig"><img src="img/sol/110-n10.jpg" alt="110 年 非選第 10 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：10 分鐘</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>每 2 顆一袋剛好分完 → 糖果數是偶數</li><li>每 5 顆一袋剩 2 顆 → 個位數字是 2 或 7</li><li>又是偶數 → 個位數字一定是 2</li><li>每 7 顆一袋剩 3 顆 → 糖果數 − 3 是 7 的倍數，而且個位是 9</li><li>兩百多的 7 的倍數中，個位是 9 的只有 7 × 37 ＝ 259</li><li>糖果數 ＝ 259 ＋ 3 ＝ 262（顆）</li><li>驗算：262 ÷ 5 ＝ 52 餘 2，262 ÷ 7 ＝ 37 餘 3，262 是偶數 ✓</li></ol>
+      <div class="ending"><p class="final">答案：262 顆</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <section class="card c-blue" id="q12">
-    <div class="card-head"><span class="qno">第 12 題</span><h3 class="ct">沒有數字的歪時鐘</h3><span class="code">114 年 非選第 4 題</span></div>
+  <section class="card c-purple" id="q12">
+    <div class="card-head"><span class="qno">第 12 題</span><h3 class="ct">五邊形內角和的三種切法</h3><span class="code">111 年 非選第 8 題｜幾何面積</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n04.jpg" alt="114 年 非選第 4 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/111-n08.jpg" alt="111 年 非選第 8 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-12">答：3 點 40 分</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-12">答：540</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-12" aria-controls="ans-12" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>長的是分針、短的是時針。分針剛好對準刻度，代表分鐘數是 5 的倍數。130 度 ＝ 幾大格又多幾度？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>時針每分鐘走 0.5 度。時針還差 10 度才走到下一個刻度，代表這一大格它已經走了幾度？等於走了幾分鐘？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>五邊形的內角和是多少度？（從一個頂點連對角線，可以切成幾個三角形？）</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>圖一中間那一點，周圍多算了一整圈；圖二底邊上那一點，多算了一個平角。各是幾度？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>長針是分針，對準刻度 → 分鐘數是 5 的倍數；短針是時針</li><li>每大格 30 度：130 ＝ 30 × 4 ＋ 10</li><li>從時針順時針轉 130 度到分針：時針還差 10 度才到下一個刻度，這一大格已走了 20 度</li><li>時針每分鐘走 0.5 度 → 20 ÷ 0.5 ＝ 40 分鐘，分針指在 8</li><li>分針在 240 度，時針在 240 − 130 ＝ 110 度，介於 3（90 度）和 4（120 度）之間</li><li>所以是 3 點 40 分</li></ol><figure class="sol-fig"><img src="img/sol/114-n04.jpg" alt="114 年 非選第 4 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：3 點 40 分</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>五邊形內角和 ＝ 180 × 3 ＝ 540 度</li><li>圖一：5 個三角形，中間點的一圈 360 度不是內角 → a ＝ 360</li><li>圖二：4 個三角形，底邊上那一點的平角 180 度不是內角 → b ＝ 180</li><li>圖三：3 個三角形的角剛好都是內角 → c ＝ 0</li><li>a ＋ b ＋ c ＝ 360 ＋ 180 ＋ 0 ＝ 540</li></ol><figure class="sol-fig"><img src="img/sol/111-n08.jpg" alt="111 年 非選第 8 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：540</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <section class="card c-purple" id="q13">
-    <div class="card-head"><span class="qno">第 13 題</span><h3 class="ct">機器貓前進 4 步後退 2 步</h3><span class="code">114 年 選擇第 7 題</span></div>
+  <section class="card c-green" id="q13">
+    <div class="card-head"><span class="qno">第 13 題</span><h3 class="ct">三個量杯倒來倒去</h3><span class="code">111 年 非選第 9 題｜容器與水位</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/114-c07.jpg" alt="114 年 選擇第 7 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/111-n09.jpg" alt="111 年 非選第 9 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-13">答：(C) 88</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-13">答：370 毫升</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-13" aria-controls="ans-13" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>前進 4 步、後退 2 步算一輪：一輪花幾秒？淨前進幾步？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>小心！最後一次只要前進就碰到 32，不會再後退。先算：走到哪個數字時，下一次前進 4 步剛好到 32？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>三個量杯的水加起來一直不變，總共是多少毫升？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>從最後一次往回推：C 倒水後，A、B 都變成原來的 4 倍、等於 240 毫升，那倒水前 A、B 各是多少？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>一輪：前進 4 步＋後退 2 步，花 6 秒，淨前進 2 步</li><li>最後一次前進 4 步就到 32，不用再退 → 先走到 32 − 4 ＝ 28</li><li>走到 28 要 28 ÷ 2 ＝ 14 輪，花 14 × 6 ＝ 84 秒</li><li>前 14 輪最遠只走到 30，沒有提早碰到 32</li><li>再前進 4 步：84 ＋ 4 ＝ 88 秒</li></ol><figure class="sol-fig"><img src="img/sol/114-c07.jpg" alt="114 年 選擇第 7 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：(C) 88</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>總水量 ＝ 240 × 3 ＝ 720 毫升，倒來倒去都不變</li><li>第 3 次倒水前：A ＝ 240 ÷ 4 ＝ 60，B ＝ 60，C ＝ 720 − 120 ＝ 600</li><li>第 2 次倒水前：A ＝ 60 ÷ 3 ＝ 20，C ＝ 600 ÷ 3 ＝ 200，B ＝ 720 − 220 ＝ 500</li><li>第 1 次倒水前：B ＝ 500 ÷ 2 ＝ 250，C ＝ 200 ÷ 2 ＝ 100，A ＝ 720 − 350 ＝ 370</li><li>驗算：370、250、100 → 20、500、200 → 60、60、600 → 240、240、240 ✓</li></ol><figure class="sol-fig"><img src="img/sol/111-n09.jpg" alt="111 年 非選第 9 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：370 毫升</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <h2 class="unit" id="u4"><span class="utab ut4">第<b>4</b>關</span><span class="utitle">容器與水位</span><span class="usem">2 題</span><span class="usub">倒水逆推・破洞水槽</span></h2>
+  <h2 class="unit" id="y112"><span class="utab ut4"><b>112</b></span><span class="utitle">年</span><span class="usem">4 題</span><span class="usub">數論與倍數・邏輯與推理・容器與水位・幾何面積</span></h2>
   <section class="card c-red" id="q14">
-    <div class="card-head"><span class="qno">第 14 題</span><h3 class="ct">三個量杯倒來倒去</h3><span class="code">111 年 非選第 9 題</span></div>
+    <div class="card-head"><span class="qno">第 14 題</span><h3 class="ct">1＋(1＋2)＋…換個方式數</h3><span class="code">112 年 選擇第 10 題｜數論與倍數</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/111-n09.jpg" alt="111 年 非選第 9 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/112-c10.jpg" alt="112 年 選擇第 10 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-14">答：370 毫升</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-14">答：(A) 1×100＋2×99＋…＋100×1</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-14" aria-controls="ans-14" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>三個量杯的水加起來一直不變，總共是多少毫升？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>從最後一次往回推：C 倒水後，A、B 都變成原來的 4 倍、等於 240 毫升，那倒水前 A、B 各是多少？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>不要一個括號一個括號加。改成數一數：數字 1 一共出現在幾個括號裡？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>數字 2 從第 2 個括號才開始出現，數字 100 只出現在最後一個括號。每個數字各出現幾次？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>總水量 ＝ 240 × 3 ＝ 720 毫升，倒來倒去都不變</li><li>第 3 次倒水前：A ＝ 240 ÷ 4 ＝ 60，B ＝ 60，C ＝ 720 − 120 ＝ 600</li><li>第 2 次倒水前：A ＝ 60 ÷ 3 ＝ 20，C ＝ 600 ÷ 3 ＝ 200，B ＝ 720 − 220 ＝ 500</li><li>第 1 次倒水前：B ＝ 500 ÷ 2 ＝ 250，C ＝ 200 ÷ 2 ＝ 100，A ＝ 720 − 350 ＝ 370</li><li>驗算：370、250、100 → 20、500、200 → 60、60、600 → 240、240、240 ✓</li></ol><figure class="sol-fig"><img src="img/sol/111-n09.jpg" alt="111 年 非選第 9 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：370 毫升</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>一共有 100 個括號，第 n 個括號是 1 ＋ 2 ＋ … ＋ n</li><li>數字 1：每個括號都有 → 出現 100 次 → 1 × 100</li><li>數字 2：第 2～100 個括號才有 → 出現 99 次 → 2 × 99</li><li>數字 3：出現 98 次 → 3 × 98</li><li>依此類推，數字 99 出現 2 次、數字 100 出現 1 次</li><li>總和 ＝ 1×100 ＋ 2×99 ＋ … ＋ 99×2 ＋ 100×1，選 (A)</li></ol>
+      <div class="ending"><p class="final">答案：(A) 1×100＋2×99＋…＋100×1</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
   <section class="card c-blue" id="q15">
-    <div class="card-head"><span class="qno">第 15 題</span><h3 class="ct">有破洞的水槽</h3><span class="code">112 年 非選第 6 題</span></div>
+    <div class="card-head"><span class="qno">第 15 題</span><h3 class="ct">農夫賣桃子倒著推</h3><span class="code">112 年 非選第 4 題｜邏輯與推理</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/112-n06.jpg" alt="112 年 非選第 6 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/112-n04.jpg" alt="112 年 非選第 4 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-15">答：540 分鐘（9 小時）</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-15">答：428 顆</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-15" aria-controls="ans-15" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>破洞在 50 公分高。水位還沒到破洞前不會漏，注滿下面 50 公分要幾分鐘？（1 公升 ＝ 1000 立方公分）</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>剩下的時間在注滿上面 30 公分，這段時間邊注邊漏。每分鐘實際增加多少公升？破洞每分鐘漏多少？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>從最後往前想：第六天吃掉的 10 顆，就是第五天賣完後剩下的。第五天賣「一半多 4 顆」，剩下的是「一半少 4 顆」。</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>「剩下的 ＋ 4」就是第四天剩下的一半，再乘 2 就回到前一天。遇到「一半少 3 顆」時，剩下的是「一半多 3 顆」，要先減 3 再乘 2。</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>下層 50 公分：90 × 60 × 50 ＝ 270000 立方公分 ＝ 270 公升</li><li>還沒到破洞不漏水：270 ÷ 3 ＝ 90 分鐘</li><li>上層 30 公分：90 × 60 × 30 ＝ 162000 立方公分 ＝ 162 公升，花了 150 − 90 ＝ 60 分鐘</li><li>每分鐘實際增加 162 ÷ 60 ＝ 2.7 公升 → 破洞每分鐘漏 3 − 2.7 ＝ 0.3 公升</li><li>關掉水龍頭後，上層 162 公升要漏 162 ÷ 0.3 ＝ 540 分鐘</li><li>540 分鐘 ＝ 9 小時</li></ol><figure class="sol-fig"><img src="img/sol/112-n06.jpg" alt="112 年 非選第 6 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：540 分鐘（9 小時）</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>倒著推：賣了「一半多 □ 顆」→ 剩下「一半少 □ 顆」→ 往回推要「先加 □，再乘 2」</li><li>第五天賣完剩 10 顆 → 第四天剩下：(10 ＋ 4) × 2 ＝ 28 顆</li><li>第四天賣「一半少 3 顆」，剩下是「一半多 3 顆」→ 第三天剩下：(28 − 3) × 2 ＝ 50 顆</li><li>第三天賣「一半多 1 顆」→ 第二天剩下：(50 ＋ 1) × 2 ＝ 102 顆</li><li>第二天賣「一半多 5 顆」→ 第一天剩下：(102 ＋ 5) × 2 ＝ 214 顆</li><li>第一天賣了一半 → 原來採收：214 × 2 ＝ 428 顆</li><li>驗算（順著走）：428 → 剩 214 → 剩 102 → 剩 50 → 剩 28 → 剩 10 ✓</li></ol>
+      <div class="ending"><p class="final">答案：428 顆</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <h2 class="unit" id="u5"><span class="utab ut5">第<b>5</b>關</span><span class="utitle">邏輯與推理</span><span class="usem">5 題</span><span class="usub">牛頓問題・奇偶分析・配對・最不利原則</span></h2>
-  <section class="card c-red" id="q16">
-    <div class="card-head"><span class="qno">第 16 題</span><h3 class="ct">農夫賣桃子倒著推</h3><span class="code">112 年 非選第 4 題</span></div>
+  <section class="card c-purple" id="q16">
+    <div class="card-head"><span class="qno">第 16 題</span><h3 class="ct">有破洞的水槽</h3><span class="code">112 年 非選第 6 題｜容器與水位</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/112-n04.jpg" alt="112 年 非選第 4 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/112-n06.jpg" alt="112 年 非選第 6 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-16">答：428 顆</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-16">答：540 分鐘（9 小時）</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-16" aria-controls="ans-16" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>從最後往前想：第六天吃掉的 10 顆，就是第五天賣完後剩下的。第五天賣「一半多 4 顆」，剩下的是「一半少 4 顆」。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>「剩下的 ＋ 4」就是第四天剩下的一半，再乘 2 就回到前一天。遇到「一半少 3 顆」時，剩下的是「一半多 3 顆」，要先減 3 再乘 2。</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>破洞在 50 公分高。水位還沒到破洞前不會漏，注滿下面 50 公分要幾分鐘？（1 公升 ＝ 1000 立方公分）</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>剩下的時間在注滿上面 30 公分，這段時間邊注邊漏。每分鐘實際增加多少公升？破洞每分鐘漏多少？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>倒著推：賣了「一半多 □ 顆」→ 剩下「一半少 □ 顆」→ 往回推要「先加 □，再乘 2」</li><li>第五天賣完剩 10 顆 → 第四天剩下：(10 ＋ 4) × 2 ＝ 28 顆</li><li>第四天賣「一半少 3 顆」，剩下是「一半多 3 顆」→ 第三天剩下：(28 − 3) × 2 ＝ 50 顆</li><li>第三天賣「一半多 1 顆」→ 第二天剩下：(50 ＋ 1) × 2 ＝ 102 顆</li><li>第二天賣「一半多 5 顆」→ 第一天剩下：(102 ＋ 5) × 2 ＝ 214 顆</li><li>第一天賣了一半 → 原來採收：214 × 2 ＝ 428 顆</li><li>驗算（順著走）：428 → 剩 214 → 剩 102 → 剩 50 → 剩 28 → 剩 10 ✓</li></ol>
-      <div class="ending"><p class="final">答案：428 顆</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>下層 50 公分：90 × 60 × 50 ＝ 270000 立方公分 ＝ 270 公升</li><li>還沒到破洞不漏水：270 ÷ 3 ＝ 90 分鐘</li><li>上層 30 公分：90 × 60 × 30 ＝ 162000 立方公分 ＝ 162 公升，花了 150 − 90 ＝ 60 分鐘</li><li>每分鐘實際增加 162 ÷ 60 ＝ 2.7 公升 → 破洞每分鐘漏 3 − 2.7 ＝ 0.3 公升</li><li>關掉水龍頭後，上層 162 公升要漏 162 ÷ 0.3 ＝ 540 分鐘</li><li>540 分鐘 ＝ 9 小時</li></ol><figure class="sol-fig"><img src="img/sol/112-n06.jpg" alt="112 年 非選第 6 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：540 分鐘（9 小時）</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <section class="card c-blue" id="q17">
-    <div class="card-head"><span class="qno">第 17 題</span><h3 class="ct">兩奇一偶的等腰三角形</h3><span class="code">110 年 非選第 9 題</span></div>
+  <section class="card c-green" id="q17">
+    <div class="card-head"><span class="qno">第 17 題</span><h3 class="ct">正方形裡的斜線面積</h3><span class="code">112 年 非選第 10 題｜幾何面積</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/110-n09.jpg" alt="110 年 非選第 9 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/112-n10.jpg" alt="112 年 非選第 10 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-17">答：45 種</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-17">答：42 平方公分</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-17" aria-controls="ans-17" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>等腰三角形有兩個角一樣大。要「兩個奇數、一個偶數」，哪兩個角是奇數？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>三個角加起來 180 度。底角是奇數時，頂角 ＝ 180 − 2 × 底角，一定是偶數嗎？底角最大可以到幾度？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>左邊的斜線是四邊形，不好算。把下底那個點叫 S，連 AS，把它切成兩個三角形。</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>△AQS 的底 AQ ＝ 3、高是 DS；右邊斜線三角形的底 RT ＝ 3、高是 SC。DS ＋ SC 是多少？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>一樣大的兩個角，一定同是奇數或同是偶數</li><li>兩奇一偶 → 兩個底角是奇數，頂角是偶數</li><li>頂角 ＝ 180 − 2 × 底角，一定是偶數 ✓</li><li>頂角要大於 0 → 底角小於 90 度</li><li>底角可以是 1、3、5、…、89 度</li><li>1 到 89 的奇數有 (89 − 1) ÷ 2 ＋ 1 ＝ 45 個</li></ol>
-      <div class="ending"><p class="final">答案：45 種</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>下底的點叫 S，連 AS，左邊斜線分成 △APS 和 △AQS</li><li>△APS：底 AP ＝ 4，高 ＝ AD ＝ 12 → 4 × 12 ÷ 2 ＝ 24</li><li>△AQS：底 AQ ＝ 3，高 ＝ DS → 3 × DS ÷ 2</li><li>右邊斜線 △SRT：底 RT ＝ 3，高 ＝ SC → 3 × SC ÷ 2</li><li>合起來：3 × (DS ＋ SC) ÷ 2 ＝ 3 × 12 ÷ 2 ＝ 18</li><li>斜線面積和 ＝ 24 ＋ 18 ＝ 42（平方公分）</li></ol><figure class="sol-fig"><img src="img/sol/112-n10.jpg" alt="112 年 非選第 10 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：42 平方公分</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <section class="card c-purple" id="q18">
-    <div class="card-head"><span class="qno">第 18 題</span><h3 class="ct">兩兩相加的 6 個和</h3><span class="code">113 年 非選第 1 題</span></div>
+  <h2 class="unit" id="y113"><span class="utab ut5"><b>113</b></span><span class="utitle">年</span><span class="usem">4 題</span><span class="usub">邏輯與推理・幾何面積</span></h2>
+  <section class="card c-red" id="q18">
+    <div class="card-head"><span class="qno">第 18 題</span><h3 class="ct">兩兩相加的 6 個和</h3><span class="code">113 年 非選第 1 題｜邏輯與推理</span></div>
     <div class="qbody"><div class="qa">
     <div class="prob-wrap img"><img class="qimg" src="img/q/113-n01.jpg" alt="113 年 非選第 1 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
@@ -620,61 +647,188 @@
       <button type="button" class="btn" data-toggle="ans-18" aria-controls="ans-18" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>4 個數由小到大叫 a、b、c、d。最小的和是哪兩個相加？最大的和呢？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>4 ＝ a ＋ b，17 ＝ c ＋ d。一位整數裡，哪兩個不同的數加起來是 17？a、b 又有哪幾種可能？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>4 個數由小到大叫 a、b、c、d。最小的和是哪兩個相加？最大的和呢？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>4 ＝ a ＋ b，17 ＝ c ＋ d。一位整數裡，哪兩個不同的數加起來是 17？a、b 又有哪幾種可能？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>最小的和 a ＋ b ＝ 4，最大的和 c ＋ d ＝ 17</li><li>一位整數最大是 9 → c ＋ d ＝ 17 只能是 8 ＋ 9</li><li>a ＋ b ＝ 4 可能是 0 ＋ 4 或 1 ＋ 3</li><li>試 0、4、8、9：兩兩的和是 4、8、9、12、13、17，沒有 10 ✗</li><li>試 1、3、8、9：兩兩的和是 4、9、10、11、12、17 ✓（沒列出的是 11）</li></ol>
-      <div class="ending"><p class="final">答案：1、3、8、9</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+      <div class="ending"><p class="final">答案：1、3、8、9</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <section class="card c-green" id="q19">
-    <div class="card-head"><span class="qno">第 19 題</span><h3 class="ct">三個人都答對的題目</h3><span class="code">113 年 非選第 8 題</span></div>
+  <section class="card c-blue" id="q19">
+    <div class="card-head"><span class="qno">第 19 題</span><h3 class="ct">正方形內部的一點 P</h3><span class="code">113 年 非選第 3 題｜幾何面積</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/113-n08.jpg" alt="113 年 非選第 8 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/113-n03.jpg" alt="113 年 非選第 3 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-19">答：1 題</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-19">答：15 平方公分</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-19" aria-controls="ans-19" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>先算每個人各答錯幾題。</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>要讓「三個人都答對」的題目越少越好，就讓三個人答錯的題目完全不重複。</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>先用「△PAB 是正方形的 <span class="frac"><span class="num">1</span><span class="den">7</span></span>，面積 15 平方公分」求出正方形面積。</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>△PAD 的高是 P 到左邊的距離，△PBC 的高是 P 到右邊的距離，兩個高加起來剛好是邊長。所以 △PAD ＋ △PBC 是正方形面積的幾分之幾？</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
-    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>80 分對 8 題、錯 2 題；70 分錯 3 題；60 分錯 4 題</li><li>讓三人答錯的題目完全不重複：最多 2 ＋ 3 ＋ 4 ＝ 9 題有人答錯</li><li>10 題中至少有 10 − 9 ＝ 1 題是三個人都答對的</li></ol><figure class="sol-fig"><img src="img/sol/113-n08.jpg" alt="113 年 非選第 8 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：1 題</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>正方形面積 ＝ 15 ÷ <span class="frac"><span class="num">1</span><span class="den">7</span></span> ＝ 105</li><li>△PAD 的底 AD、△PBC 的底 BC，都等於邊長</li><li>兩個三角形的高（P 到左邊、P 到右邊的距離）加起來 ＝ 邊長</li><li>△PAD ＋ △PBC ＝ 邊長 × 邊長 ÷ 2 ＝ 105 ÷ 2 ＝ 52.5</li><li>△PAD : △PBC ＝ 2 : 5 → △PAD ＝ 52.5 × <span class="frac"><span class="num">2</span><span class="den">7</span></span> ＝ 15</li></ol><figure class="sol-fig"><img src="img/sol/113-n03.jpg" alt="113 年 非選第 3 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：15 平方公分</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
-  <section class="card c-red" id="q20">
-    <div class="card-head"><span class="qno">第 20 題</span><h3 class="ct">大正方體塗紅漆</h3><span class="code">114 年 非選第 1 題</span></div>
+  <section class="card c-purple" id="q20">
+    <div class="card-head"><span class="qno">第 20 題</span><h3 class="ct">三個人都答對的題目</h3><span class="code">113 年 非選第 8 題｜邏輯與推理</span></div>
     <div class="qbody"><div class="qa">
-    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n01.jpg" alt="114 年 非選第 1 題題目" loading="lazy"></div>
+    <div class="prob-wrap img"><img class="qimg" src="img/q/113-n08.jpg" alt="113 年 非選第 8 題題目" loading="lazy"></div>
     <p class="swipe-tip">← 題目可以左右滑動 →</p>
-    <div class="ans-line"><p class="ans-reveal" id="ans-20">答：52</p></div>
+    <div class="ans-line"><p class="ans-reveal" id="ans-20">答：1 題</p></div>
     <div class="row">
       <button type="button" class="btn" data-toggle="ans-20" aria-controls="ans-20" aria-pressed="false">顯示答案</button>
     </div>
     <h3 class="sec"><span class="snum">1</span>先想一想</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">名偵探 X：線索一次看一個，自己推理看看！</span></div>
-    <details class="hint"><summary><span class="bulb">💡</span>提示 1</summary><p>343 ＝ 7 × 7 × 7，大正方體每邊有幾個小正方體？</p></details><details class="hint"><summary><span class="bulb">💡</span>提示 2</summary><p>三面塗色的在角上，兩面塗色的在稜上（不含兩端的角）。正方體有幾個角？幾條稜？</p></details>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>先算每個人各答錯幾題。</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>要讓「三個人都答對」的題目越少越好，就讓三個人答錯的題目完全不重複。</p></details>
     </div><div class="qb">
     <h3 class="sec"><span class="snum">2</span>解題影片</h3>
-    <div class="talk"><img class="ch" src="../../assets/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">助手 Y：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>80 分對 8 題、錯 2 題；70 分錯 3 題；60 分錯 4 題</li><li>讓三人答錯的題目完全不重複：最多 2 ＋ 3 ＋ 4 ＝ 9 題有人答錯</li><li>10 題中至少有 10 − 9 ＝ 1 題是三個人都答對的</li></ol><figure class="sol-fig"><img src="img/sol/113-n08.jpg" alt="113 年 非選第 8 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：1 題</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-green" id="q21">
+    <div class="card-head"><span class="qno">第 21 題</span><h3 class="ct">越放越大的直角三角形</h3><span class="code">113 年 非選第 9 題｜幾何面積</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/113-n09.jpg" alt="113 年 非選第 9 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-21">答：① <span class="frac"><span class="num">125</span><span class="den">16</span></span> 公分　② <span class="frac"><span class="num">1875</span><span class="den">128</span></span> 平方公分</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-21" aria-controls="ans-21" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>三角形乙的較長股，剛好貼在甲的斜邊 5 公分上。甲的較長股是 4 公分，所以乙是甲的幾倍放大圖？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>丙又用同樣的方法把乙放大。邊長放大幾倍，面積就放大「幾倍 × 幾倍」。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>甲：3、4、5 公分，面積 3 × 4 ÷ 2 ＝ 6</li><li>乙的較長股貼在甲的斜邊 5 上 → 乙是甲的 <span class="frac"><span class="num">5</span><span class="den">4</span></span> 倍</li><li>丙的較長股貼在乙的斜邊上 → 丙是乙的 <span class="frac"><span class="num">5</span><span class="den">4</span></span> 倍</li><li>丙是甲的 <span class="frac"><span class="num">5</span><span class="den">4</span></span> × <span class="frac"><span class="num">5</span><span class="den">4</span></span> ＝ <span class="frac"><span class="num">25</span><span class="den">16</span></span> 倍</li><li>① 丙的最長邊 ＝ 5 × <span class="frac"><span class="num">25</span><span class="den">16</span></span> ＝ <span class="frac"><span class="num">125</span><span class="den">16</span></span>（公分）</li><li>② 丙的面積 ＝ 6 × <span class="frac"><span class="num">25</span><span class="den">16</span></span> × <span class="frac"><span class="num">25</span><span class="den">16</span></span> ＝ <span class="frac"><span class="num">1875</span><span class="den">128</span></span>（平方公分）</li></ol><figure class="sol-fig"><img src="img/sol/113-n09.jpg" alt="113 年 非選第 9 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：① <span class="frac"><span class="num">125</span><span class="den">16</span></span> 公分　② <span class="frac"><span class="num">1875</span><span class="den">128</span></span> 平方公分</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
+  <h2 class="unit" id="y114"><span class="utab ut6"><b>114</b></span><span class="utitle">年</span><span class="usem">5 題</span><span class="usub">速率與時鐘・邏輯與推理・數論與倍數</span></h2>
+  <section class="card c-red" id="q22">
+    <div class="card-head"><span class="qno">第 22 題</span><h3 class="ct">機器貓前進 4 步後退 2 步</h3><span class="code">114 年 選擇第 7 題｜速率與時鐘</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/114-c07.jpg" alt="114 年 選擇第 7 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-22">答：(C) 88</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-22" aria-controls="ans-22" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>前進 4 步、後退 2 步算一輪：一輪花幾秒？淨前進幾步？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>小心！最後一次只要前進就碰到 32，不會再後退。先算：走到哪個數字時，下一次前進 4 步剛好到 32？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>一輪：前進 4 步＋後退 2 步，花 6 秒，淨前進 2 步</li><li>最後一次前進 4 步就到 32，不用再退 → 先走到 32 − 4 ＝ 28</li><li>走到 28 要 28 ÷ 2 ＝ 14 輪，花 14 × 6 ＝ 84 秒</li><li>前 14 輪最遠只走到 30，沒有提早碰到 32</li><li>再前進 4 步：84 ＋ 4 ＝ 88 秒</li></ol><figure class="sol-fig"><img src="img/sol/114-c07.jpg" alt="114 年 選擇第 7 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：(C) 88</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-blue" id="q23">
+    <div class="card-head"><span class="qno">第 23 題</span><h3 class="ct">大正方體塗紅漆</h3><span class="code">114 年 非選第 1 題｜邏輯與推理</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n01.jpg" alt="114 年 非選第 1 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-23">答：52</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-23" aria-controls="ans-23" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>343 ＝ 7 × 7 × 7，大正方體每邊有幾個小正方體？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>三面塗色的在角上，兩面塗色的在稜上（不含兩端的角）。正方體有幾個角？幾條稜？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
     <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
     <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
     <details class="steps"><summary>打開一步一步的算法</summary><ol><li>7 × 7 × 7 ＝ 343 → 每邊 7 個小正方體</li><li>三面塗色的在 8 個頂點 → a ＝ 8</li><li>兩面塗色的在 12 條稜上，每條扣掉兩端：7 − 2 ＝ 5 個</li><li>b ＝ 5 × 12 ＝ 60</li><li>b − a ＝ 60 − 8 ＝ 52</li></ol><figure class="sol-fig"><img src="img/sol/114-n01.jpg" alt="114 年 非選第 1 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
-      <div class="ending"><p class="final">答案：52</p><img class="ch" src="../../assets/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">助手 Y：驗算通過，才算破案！</span></div></details>
+      <div class="ending"><p class="final">答案：52</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-purple" id="q24">
+    <div class="card-head"><span class="qno">第 24 題</span><h3 class="ct">沒有數字的歪時鐘</h3><span class="code">114 年 非選第 4 題｜速率與時鐘</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n04.jpg" alt="114 年 非選第 4 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-24">答：3 點 40 分</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-24" aria-controls="ans-24" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>長的是分針、短的是時針。分針剛好對準刻度，代表分鐘數是 5 的倍數。130 度 ＝ 幾大格又多幾度？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>時針每分鐘走 0.5 度。時針還差 10 度才走到下一個刻度，代表這一大格它已經走了幾度？等於走了幾分鐘？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>長針是分針，對準刻度 → 分鐘數是 5 的倍數；短針是時針</li><li>每大格 30 度：130 ＝ 30 × 4 ＋ 10</li><li>從時針順時針轉 130 度到分針：時針還差 10 度才到下一個刻度，這一大格已走了 20 度</li><li>時針每分鐘走 0.5 度 → 20 ÷ 0.5 ＝ 40 分鐘，分針指在 8</li><li>分針在 240 度，時針在 240 − 130 ＝ 110 度，介於 3（90 度）和 4（120 度）之間</li><li>所以是 3 點 40 分</li></ol><figure class="sol-fig"><img src="img/sol/114-n04.jpg" alt="114 年 非選第 4 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：3 點 40 分</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-green" id="q25">
+    <div class="card-head"><span class="qno">第 25 題</span><h3 class="ct">8abcde 是 abcde8 的 4 倍</h3><span class="code">114 年 非選第 7 題｜數論與倍數</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n07.jpg" alt="114 年 非選第 7 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-25">答：20512</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-25" aria-controls="ans-25" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>把五位數 abcde 當成一整塊，用 □ 代表它。在它後面補一個 8，每一位都往前移一位，等於 □ 乘以多少再加 8？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>在它前面補一個 8，等於 □ 再加上 800000。用「8abcde ＝ 4 × abcde8」列式。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>用 □ 代表五位數 abcde</li><li>前面補 8：8abcde ＝ 800000 ＋ □</li><li>後面補 8：每一位往前移一位，abcde8 ＝ □ × 10 ＋ 8</li><li>800000 ＋ □ ＝ 4 × (□ × 10 ＋ 8) ＝ □ × 40 ＋ 32</li><li>兩邊都有 □：40 個 □ 比 1 個 □ 多 39 個 □，這 39 個 □ 就是 800000 − 32 ＝ 799968</li><li>□ ＝ 799968 ÷ 39 ＝ 20512</li><li>驗算：205128 × 4 ＝ 820512 ✓</li></ol>
+      <div class="ending"><p class="final">答案：20512</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-red" id="q26">
+    <div class="card-head"><span class="qno">第 26 題</span><h3 class="ct">只用 1 和 0 的六位數</h3><span class="code">114 年 非選第 10 題｜數論與倍數</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/114-n10.jpg" alt="114 年 非選第 10 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-26">答：211110</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-26" aria-controls="ans-26" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>是 5 的倍數，個位只能是 0 或 5；這裡只有 1 和 0，所以個位是多少？六位數的最高位（十萬位）又一定是多少？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>是 3 的倍數，各位數字和要是 3 的倍數。每一位不是 1 就是 0，所以要放幾個 1？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_hello.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>5 的倍數 → 個位是 0</li><li>六位數 → 十萬位是 1</li><li>3 的倍數 → 1 的個數是 3 的倍數；個位是 0，最多 5 個 1 → 剛好 3 個 1</li><li>十萬位用掉 1 個，還有 2 個 1 放在萬、千、百、十位</li><li>最小：2 個 1 放在最低的位 → 甲 ＝ 100110</li><li>最大：2 個 1 放在最高的位 → 乙 ＝ 111000</li><li>甲 ＋ 乙 ＝ 100110 ＋ 111000 ＝ 211110</li></ol>
+      <div class="ending"><p class="final">答案：211110</p><img class="ch" src="img/mascot/y_check.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
 </main>
-<footer><div class="duo"><img class="ch" src="../../assets/mascot/duo_cheer.webp" alt="名偵探 X 和助手 Y" loading="lazy"></div><div class="tips"><b>解題提醒</b>｜先畫圖找關係・一步一步列式・算完要驗算</div><p>臺南市國小數學競賽・精選難題<br><span class="src">題目來源：臺南市公私立國民小學數學競賽（個人賽）109～114 年歷屆試題</span></p></footer>
+<footer><img class="ch foot-ch" src="img/mascot/x_hello.webp" alt="小新" loading="lazy"><div class="tips"><b>解題提醒</b>｜先畫圖找關係・一步一步列式・算完要驗算</div><img class="ch foot-ch" src="img/mascot/y_hero.webp" alt="小化" loading="lazy"><p>臺南市國小數學競賽・精選難題<br><span class="src">題目來源：臺南市公私立國民小學數學競賽（個人賽）109～114 年歷屆試題</span></p></footer>
 
 <script>
   (function () {
@@ -729,6 +883,10 @@
     function syncFromHash() {
       var id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
       if (!id) { activate(panels[0].dataset.unit, false); return; }
+      if (id === "toc") {
+        if (!document.querySelector(".unit-panel.active")) activate(panels[0].dataset.unit, false);
+        toc.scrollIntoView({ behavior: "smooth" }); return;
+      }
       var target = document.getElementById(id);
       var owner = target ? target.closest(".unit-panel") : null;
       activate(owner ? owner.dataset.unit : id, false);
@@ -738,6 +896,8 @@
     syncFromHash();
     var top = document.createElement("a");
     top.className = "to-top"; top.href = "#toc"; top.textContent = "↑ 回目錄";
+    // 回目錄只捲動、不改網址：改網址會觸發 hashchange，把頁面切回第一個年份
+    top.addEventListener("click", function (e) { e.preventDefault(); toc.scrollIntoView({ behavior: "smooth" }); });
     document.body.appendChild(top);
     window.addEventListener("scroll", function () { top.classList.toggle("on", window.scrollY > toc.offsetTop + toc.offsetHeight); }, { passive: true });
   })();
