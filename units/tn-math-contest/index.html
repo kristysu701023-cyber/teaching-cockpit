@@ -209,7 +209,7 @@
   @media (min-width: 961px) { .hero .ch-l { left: calc(50% - 470px); } .hero .ch-r { right: calc(50% - 470px); } }
   .utab.ut2 { background: var(--blue); } .utab.ut3 { background: var(--purple); }
   .utab.ut4 { background: var(--green); } .utab.ut5 { background: #F59E0B; }
-  .utab.ut6 { background: #0EA5A4; }
+  .utab.ut6 { background: #0EA5A4; } .utab.ut7 { background: var(--school-red, #C8303C); }
   .prob-wrap.img { flex-direction: column; align-items: center; padding: 16px; }
   .qimg { display: block; width: 100%; max-width: 980px; height: auto; background: #fff; }
   .ans-line { text-align: center; }
@@ -270,7 +270,7 @@
     <svg class="doodle d2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.6 10.4L36 15l-8.6 7.6L30 34l-10-5.8L10 34l2.6-11.4L4 15l11.4-1.6z" fill="#FFB3C1" stroke="#3A3A3A" stroke-width="2" stroke-linejoin="round"/></svg>
     <p class="badge">個人賽<br>精選難題</p>
     <h1 class="title"><span class="t1">臺</span><span class="t2">南</span><span class="t3">市</span><span class="t4">國</span><span class="t5">小</span><span class="t1">數</span><span class="t2">學</span><span class="t3">競</span><span class="t4">賽</span></h1>
-    <p class="ribbon">109～114 年個人賽精選 26 題｜先自己想・再看提示・最後看詳解</p>
+    <p class="ribbon">109～115 年個人賽精選 32 題｜先自己想・再看提示・最後看詳解</p>
     <p class="names">解題搭檔：<b>小新</b>和<b>小化</b></p>
     <img class="ch ch-l" src="img/mascot/x_note.webp" alt="小新：穿新化國小校服、抱著筆記本的女生">
     <img class="ch ch-r" src="img/mascot/y_hero.webp" alt="小化：穿新化國小校服、揮手的男生">
@@ -831,8 +831,135 @@
       <div class="ending"><p class="final">答案：211110</p><img class="ch" src="img/mascot/y_thumb.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
     </div></div>
   </section>
+  <h2 class="unit" id="y115"><span class="utab ut7"><b>115</b></span><span class="utitle">年</span><span class="usem">6 題</span><span class="usub">邏輯與推理・幾何面積・數論與倍數</span></h2>
+  <section class="card c-red" id="q27">
+    <div class="card-head"><span class="qno">第 27 題</span><h3 class="ct">長方形切一刀會變成什麼</h3><span class="code">115 年 選擇第 8 題｜邏輯與推理</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/115-c08.jpg" alt="115 年 選擇第 8 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-27">答：(C) 只有甲、乙、丙</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-27" aria-controls="ans-27" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>拿一張長方形紙實際畫一條直線看看：這條線可以從哪一邊切到哪一邊？分成「穿過角」和「不穿過角」兩大類來想。</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>長方形的 4 個角都是直角。切完以後，原本的直角會被留在哪一張紙卡上？有直角的三角形、梯形，還可能是正三角形、等腰梯形嗎？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_point.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>直線切一刀，只會多出 1 條新的邊；紙卡其他的邊，都是原本長方形的邊（或邊的一段）</li><li>從上邊直直切到下邊，切在「寬的長度」的位置 → 切出一個正方形，甲說對</li><li>直直切出來的兩張是正方形或長方形，兩組對邊都平行，都是平行四邊形 → 乙說對</li><li>只切掉一個角（從相鄰兩邊各取一點切下去）→ 切下一個三角形，剩下的一張有 5 個角，是五邊形 → 丙說對</li><li>會切出三角形的切法有三種：切掉一個角、從一個角斜切到對面的邊、沿對角線切。三角形另外 2 條邊都來自長方形相鄰的兩邊，一定帶著原本的一個直角，是直角三角形；正三角形的 3 個角都是 60 度 → 丁說錯</li><li>會切出梯形的切法有兩種：從一邊斜切到對面的邊、從一個角斜切到對面的邊。梯形另外 3 條邊來自長方形的三條邊，一定留著原本相鄰的 2 個直角，是直角梯形</li><li>等腰梯形的兩個底角一樣大；如果兩個底角都是直角，就變成長方形，不是梯形了。直角梯形一個底角是直角、另一個不是 → 不可能是等腰梯形，戊說錯</li><li>說對的是甲、乙、丙，選 (C)</li></ol><figure class="sol-fig"><img src="img/sol/115-c08.jpg" alt="115 年 選擇第 8 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：(C) 只有甲、乙、丙</p><img class="ch" src="img/mascot/y_thumb.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-blue" id="q28">
+    <div class="card-head"><span class="qno">第 28 題</span><h3 class="ct">兩個圓柱的體積比</h3><span class="code">115 年 選擇第 10 題｜幾何面積</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/115-c10.jpg" alt="115 年 選擇第 10 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-28">答：(A) 1：1</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-28" aria-controls="ans-28" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>側面攤開是長方形：側面積 ＝ 底面圓周長 × 高。圓周長的比和半徑的比一樣，是 5 : 3。</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>側面積的比是 3 : 5，圓周長的比是 5 : 3，那麼高的比是多少？體積 ＝ 半徑 × 半徑 × 3.14 × 高，再把三個比乘起來。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_point.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>半徑比 5 : 3 → 底面圓周長的比也是 5 : 3</li><li>側面積 ＝ 圓周長 × 高，所以高 ＝ 側面積 ÷ 圓周長</li><li>把甲、乙的圓周長看成 5 份和 3 份，側面積看成 3 份和 5 份</li><li>甲的高 : 乙的高 ＝ <span class="frac"><span class="num">3</span><span class="den">5</span></span> : <span class="frac"><span class="num">5</span><span class="den">3</span></span> ＝ 9 : 25（兩邊都乘 15）</li><li>體積 ＝ 半徑 × 半徑 × 3.14 × 高，3.14 兩邊都有，可以不看</li><li>甲 : 乙 ＝ (5 × 5 × 9) : (3 × 3 × 25) ＝ 225 : 225 ＝ 1 : 1</li><li>驗算：設甲半徑 5、高 9，乙半徑 3、高 25；側面積 2 × 3.14 × 5 × 9 : 2 × 3.14 × 3 × 25 ＝ 45 : 75 ＝ 3 : 5 ✓；體積 5 × 5 × 9 : 3 × 3 × 25 ＝ 225 : 225 ＝ 1 : 1 ✓</li></ol>
+      <div class="ending"><p class="final">答案：(A) 1：1</p><img class="ch" src="img/mascot/y_thumb.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-purple" id="q29">
+    <div class="card-head"><span class="qno">第 29 題</span><h3 class="ct">膠帶捲起來變多粗</h3><span class="code">115 年 非選第 3 題｜幾何面積</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/115-n03.jpg" alt="115 年 非選第 3 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-29">答：1 和 2 之間</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-29" aria-controls="ans-29" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>膠帶寬 5 公分，剛好和木棒一樣高。緊密捲好以後，大圓柱的體積 ＝ 木棒的體積 ＋ 膠帶的體積。膠帶是一個很薄的長方體，體積是多少？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>大圓柱的高還是 5 公分，用體積 ÷ 高，就得到大圓柱的底面積。半徑 × 半徑 ＝ 底面積 ÷ 3.14，這個數介於哪兩個整數的平方之間？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_point.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>膠帶寬 5 公分 ＝ 木棒高 5 公分，緊密捲好後高還是 5 公分，大圓柱體積 ＝ 木棒體積 ＋ 膠帶體積</li><li>膠帶體積 ＝ 1200 × 5 × 0.02 ＝ 120（立方公分）</li><li>木棒體積 ＝ 2 × 2 × 3.14 × 5 ＝ 62.8（立方公分）</li><li>大圓柱體積 ＝ 62.8 ＋ 120 ＝ 182.8（立方公分），底面積 ＝ 182.8 ÷ 5 ＝ 36.56（平方公分）</li><li>大圓半徑 × 半徑 ＝ 36.56 ÷ 3.14 ＝ 11.64…</li><li>3 × 3 ＝ 9、4 × 4 ＝ 16，11.64… 在 9 和 16 中間 → 大圓半徑介於 3 和 4 公分之間</li><li>增加的半徑 a ＝ 大圓半徑 − 2，介於 1 和 2 之間</li></ol>
+      <div class="ending"><p class="final">答案：1 和 2 之間</p><img class="ch" src="img/mascot/y_thumb.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-green" id="q30">
+    <div class="card-head"><span class="qno">第 30 題</span><h3 class="ct">差是 21 的兩個數</h3><span class="code">115 年 非選第 6 題｜數論與倍數</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/115-n06.jpg" alt="115 年 非選第 6 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-30">答：63 和 42</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-30" aria-controls="ans-30" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>兩數的最大公因數一定是「兩數的差」的因數，也是「最小公倍數」的因數。所以最大公因數也是 105 的因數。21 和 105 的公因數有哪些？</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>一個一個試：把兩數寫成「最大公因數 × 甲」、「最大公因數 × 乙」，甲、乙互質。最小公倍數 ＝ 最大公因數 × 甲 × 乙。</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_point.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>最大公因數能整除兩數，也能整除兩數的差 21 和最小公倍數 → 也能整除 105（最小公倍數 − 最大公因數）</li><li>21 和 105 的公因數：1、3、7、21</li><li>設最大公因數是 □，兩數是 □ × 甲、□ × 乙（甲比乙大，甲、乙互質），最小公倍數 ＝ □ × 甲 × 乙</li><li>兩數的差 ＝ □ × 甲 − □ × 乙 ＝ □ × (甲 − 乙) ＝ 21 → 甲 − 乙 ＝ 21 ÷ □</li><li>最小公倍數 − 最大公因數 ＝ □ × 甲 × 乙 − □ ＝ □ × (甲 × 乙 − 1) ＝ 105 → 甲 × 乙 ＝ 105 ÷ □ ＋ 1</li><li>□ ＝ 21：甲 − 乙 ＝ 1，甲 × 乙 ＝ 5 ＋ 1 ＝ 6 → 甲 ＝ 3、乙 ＝ 2 ✓</li><li>□ ＝ 7：甲 − 乙 ＝ 3，甲 × 乙 ＝ 15 ＋ 1 ＝ 16（16×1、8×2、4×4，差都不是 3）→ 不行</li><li>□ ＝ 3：甲 − 乙 ＝ 7，甲 × 乙 ＝ 35 ＋ 1 ＝ 36（36×1、18×2、12×3、9×4、6×6，差都不是 7）→ 不行</li><li>□ ＝ 1：甲 − 乙 ＝ 21，甲 × 乙 ＝ 105 ＋ 1 ＝ 106（106×1、53×2，差都不是 21）→ 不行</li><li>兩數 ＝ 21 × 3 ＝ 63 和 21 × 2 ＝ 42</li><li>驗算：63 − 42 ＝ 21；最大公因數 21、最小公倍數 126，126 − 21 ＝ 105 ✓</li></ol>
+      <div class="ending"><p class="final">答案：63 和 42</p><img class="ch" src="img/mascot/y_thumb.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-red" id="q31">
+    <div class="card-head"><span class="qno">第 31 題</span><h3 class="ct">竹籤搭出 4×5×3 的長方體</h3><span class="code">115 年 非選第 7 題｜邏輯與推理</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/115-n07.jpg" alt="115 年 非選第 7 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-31">答：286 根</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-31" aria-controls="ans-31" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>不要一根一根數，把竹籤分成三個方向：橫的（長）、前後的（寬）、直立的（高）。先用 1×1×1 的 12 根試試看。</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>長的方向：每一條長是 4 根竹籤接起來。這種線在寬和高的格子點上各有一條，一共有幾條？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_point.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>長 4、寬 5、高 3，把竹籤分成三個方向來數</li><li>像植樹問題，兩端都要算：寬 5 格有 5 ＋ 1 ＝ 6 排點、高 3 格有 3 ＋ 1 ＝ 4 層點</li><li>長的方向：每條 4 根；一共 6 × 4 ＝ 24 條 → 4 × 24 ＝ 96 根</li><li>寬的方向：每條 5 根；長有 4 ＋ 1 ＝ 5 排點、高有 4 層點 → 5 × 4 ＝ 20 條 → 5 × 20 ＝ 100 根</li><li>高的方向：每條 3 根；長有 5 排點、寬有 6 排點 → 5 × 6 ＝ 30 條 → 3 × 30 ＝ 90 根</li><li>合計 96 ＋ 100 ＋ 90 ＝ 286（根）</li><li>用題目驗證：2×2×1 → 2 × 3 × 2 ＋ 2 × 3 × 2 ＋ 1 × 3 × 3 ＝ 12 ＋ 12 ＋ 9 ＝ 33 ✓</li></ol>
+      <div class="ending"><p class="final">答案：286 根</p><img class="ch" src="img/mascot/y_thumb.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
+  <section class="card c-blue" id="q32">
+    <div class="card-head"><span class="qno">第 32 題</span><h3 class="ct">平行四邊形裡有幾個正三角形</h3><span class="code">115 年 非選第 9 題｜幾何面積</span></div>
+    <div class="qbody"><div class="qa">
+    <div class="prob-wrap img"><img class="qimg" src="img/q/115-n09.jpg" alt="115 年 非選第 9 題題目" loading="lazy"></div>
+    <p class="swipe-tip">← 題目可以左右滑動 →</p>
+    <div class="ans-line"><p class="ans-reveal" id="ans-32">答：24 倍</p></div>
+    <div class="row">
+      <button type="button" class="btn" data-toggle="ans-32" aria-controls="ans-32" aria-pressed="false">顯示答案</button>
+    </div>
+    <h3 class="sec"><span class="snum">1</span>先想一想</h3>
+    <div class="talk"><img class="ch" src="img/mascot/x_think.webp" alt="" loading="lazy"><span class="bubble">小新：線索一次看一個，自己想想看！</span></div>
+    <details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 1</summary><p>111 和 148 都是 37 的幾倍？平行四邊形的另一個角是 180 − 120 ＝ 60 度，正三角形的角也是 60 度。</p></details><details class="hint"><summary><span class="bulb" aria-hidden="true">💡</span>提示 2</summary><p>在平行四邊形裡，每隔 37 公分畫和兩邊平行的線，會切出一格一格邊長 37 公分的小菱形。每個小菱形可以再切成幾個正三角形？</p></details>
+    </div><div class="qb">
+    <h3 class="sec"><span class="snum">2</span>解題影片</h3>
+    <div class="talk"><img class="ch" src="img/mascot/y_point.webp" alt="" loading="lazy"><span class="bubble">小化：想好了嗎？一起來看解題影片吧！</span></div>
+    <div class="yt-wait"><div>解題影片製作中<small>先打開下面的文字詳解吧！</small></div></div>
+    <h3 class="sec"><span class="snum">3</span>文字詳解</h3>
+    <details class="steps"><summary>打開一步一步的算法</summary><ol><li>111 ＝ 37 × 3，148 ＝ 37 × 4</li><li>平行四邊形相鄰兩角合起來是 180 度，所以另一個角是 60 度</li><li>每隔 37 公分畫和兩邊平行的線，切出 4 × 3 ＝ 12 個小菱形（每個角是 60 度和 120 度）</li><li>每個小菱形再連一條短的對角線：兩邊都是 37 公分、夾角 60 度，另外兩個角相等，都是 (180 − 60) ÷ 2 ＝ 60 度，所以分成 2 個邊長 37 公分的正三角形</li><li>一共 12 × 2 ＝ 24 個圖形甲 → b 是 a 的 24 倍</li></ol><figure class="sol-fig"><img src="img/sol/115-n09.jpg" alt="115 年 非選第 9 題解答圖" loading="lazy"><figcaption>解答圖</figcaption></figure>
+      <div class="ending"><p class="final">答案：24 倍</p><img class="ch" src="img/mascot/y_thumb.webp" alt="" loading="lazy"><span class="bubble">小化：驗算通過，才算解開！</span></div></details>
+    </div></div>
+  </section>
 </main>
-<footer><img class="ch foot-ch" src="img/mascot/x_wave.webp" alt="小新" loading="lazy"><div class="tips"><b>解題提醒</b>｜先畫圖找關係・一步一步列式・算完要驗算</div><img class="ch foot-ch" src="img/mascot/y_hero.webp" alt="小化" loading="lazy"><p>臺南市國小數學競賽・精選難題<br><span class="src">題目來源：臺南市公私立國民小學數學競賽（個人賽）109～114 年歷屆試題</span></p></footer>
+<footer><img class="ch foot-ch" src="img/mascot/x_wave.webp" alt="小新" loading="lazy"><div class="tips"><b>解題提醒</b>｜先畫圖找關係・一步一步列式・算完要驗算</div><img class="ch foot-ch" src="img/mascot/y_hero.webp" alt="小化" loading="lazy"><p>臺南市國小數學競賽・精選難題<br><span class="src">題目來源：臺南市公私立國民小學數學競賽（個人賽）109～115 年歷屆試題</span></p></footer>
 
 <script>
   (function () {
