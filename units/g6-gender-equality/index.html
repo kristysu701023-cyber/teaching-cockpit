@@ -39,6 +39,17 @@
     .ref-wrap.open .ref-body { display: block; }
     .ref-note { font-size: .82rem; color: var(--chalk-dim); margin-top: 6px; }
     .bin .bio { line-height: 1.7; }
+    .film-btn { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 8px; box-sizing: border-box; text-decoration: none; line-height: 1.4; }
+    /* 人物影片彈窗：關閉時把播放器整個移除，影片就會停 */
+    .film-dlg { width: min(960px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); margin: auto; padding: 14px; box-sizing: border-box; border: 0; border-radius: var(--radius); background: var(--board-2); color: var(--chalk); overflow: auto; }
+    .film-dlg::backdrop { background: rgba(0,0,0,.75); }
+    .film-dlg.no-modal { display: block; position: fixed; z-index: 300; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .film-shade { position: fixed; inset: 0; z-index: 299; background: rgba(0,0,0,.75); }
+    .film-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .film-head b { color: var(--title); font-size: 1.1rem; }
+    .film-head .g-btn { flex: none; }
+    .film-segs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .film-dlg .video-wrap { max-width: calc((100vh - 190px) * 16 / 9); margin: 0 auto; }
     .why .fame { margin: 4px 0 8px; padding-left: 1.2em; }
     .why .fame li { margin: 4px 0; }
     .why .works { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; max-width: 760px; }
@@ -229,6 +240,76 @@
       return { chip: chip };
     }
 
+    /* ── 人物影片：按「看影片」在頁面上跳出播放視窗 ──
+     * film：{ id, title, segs: [[開始秒, 結束秒], …], noCc }；不寫 segs 就播整支，noCc 會把字幕關掉。
+     * 影片擁有者不開放嵌入時改用 { link, title }，按鈕會開新分頁到 YouTube。 */
+    function filmButton(name, film) {
+      if (film.link) {
+        var a = h('a', 'g-btn g-main film-btn', '看影片（開新分頁）');
+        a.href = film.link; a.target = '_blank'; a.rel = 'noopener';
+        a.title = film.title; a.setAttribute('aria-label', '看' + name + '的影片（開新分頁到 YouTube）');
+        return a;
+      }
+      var b = h('button', 'g-btn g-main film-btn', '看影片');
+      b.type = 'button'; b.setAttribute('aria-label', '看' + name + '的影片');
+      b.onclick = function () { openFilm(name, film); };
+      return b;
+    }
+    function openFilm(name, film) {
+      var dlg = h('dialog', 'film-dlg'), head = h('div', 'film-head'), close = h('button', 'g-btn', '關閉'), wrap = h('div', 'video-wrap');
+      var segs = film.segs || [[0, 0]], tabs = [], frame = null, shade = null, opener = document.activeElement;
+      dlg.setAttribute('aria-label', name + '的影片');
+      close.type = 'button'; close.onclick = shut;
+      // 先移除播放器再關視窗，影片立刻停；close 事件會晚一點才觸發，只留給 Esc 用
+      function shut() { window.removeEventListener('message', onMsg); wrap.replaceChildren(); frame = null; document.removeEventListener('keydown', onEsc); document.removeEventListener('focusin', keepIn); if (dlg.close && dlg.open) dlg.close(); dlg.remove(); if (shade) { shade.remove(); shade = null; if (opener) opener.focus({ preventScroll: true }); } }
+      function keepIn(e) { if (!dlg.contains(e.target)) close.focus(); }  // 按 Tab 不會跑到背景
+      function onEsc(e) { if (e.key === 'Escape') shut(); }
+      head.appendChild(h('b', '', name + '：' + film.title)); head.appendChild(close); dlg.appendChild(head);
+      function send(msg) { if (frame && frame.contentWindow) frame.contentWindow.postMessage(JSON.stringify(msg), 'https://www.youtube-nocookie.com'); }
+      function onMsg(e) {  // 播放器回報狀態時再關一次字幕：YouTube 有時會自己打開
+        if (!frame || e.source !== frame.contentWindow || e.origin !== 'https://www.youtube-nocookie.com') return;
+        var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+        if (d.event === 'onReady' || d.event === 'onStateChange' || d.event === 'onApiChange') send({ event: 'command', func: 'unloadModule', args: ['captions'] });
+      }
+      function play(i) {
+        var s = segs[i], src = 'https://www.youtube-nocookie.com/embed/' + film.id + '?rel=0&autoplay=1&playsinline=1';
+        if (s[0]) src += '&start=' + s[0];
+        if (s[1]) src += '&end=' + s[1];
+        if (film.noCc) src += '&cc_load_policy=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+        tabs.forEach(function (b, k) { b.classList.toggle('picked', k === i); });
+        frame = h('iframe'); frame.title = film.title;
+        frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; frame.allowFullscreen = true;
+        if (film.noCc) frame.onload = function () {
+          send({ event: 'listening', id: 1, channel: 'widget' });
+          ['onReady', 'onStateChange', 'onApiChange'].forEach(function (n) { send({ event: 'command', func: 'addEventListener', args: [n], id: 1, channel: 'widget' }); });
+        };
+        frame.src = src;
+        wrap.replaceChildren(frame);
+      }
+      if (segs.length > 1) {
+        var bar = h('div', 'film-segs');
+        segs.forEach(function (s, i) {
+          var b = h('button', 'g-btn', '片段' + '一二三'[i] + ' ' + mmss(s[0]) + '–' + mmss(s[1]));
+          b.type = 'button'; b.onclick = function () { play(i); };
+          tabs.push(b); bar.appendChild(b);
+        });
+        dlg.appendChild(bar);
+      }
+      dlg.appendChild(wrap);
+      if (film.noCc) window.addEventListener('message', onMsg);
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) { var r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) shut(); } });
+      dlg.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
+      dlg.addEventListener('close', shut);
+      document.body.appendChild(dlg);
+      if (dlg.showModal) dlg.showModal();
+      else {  // 舊版 Safari（15.4 以前）沒有原生對話框：自己鋪一層遮罩，點遮罩或按 Esc 關閉
+        shade = h('div', 'film-shade'); shade.onclick = shut;
+        document.body.insertBefore(shade, dlg);
+        dlg.classList.add('no-modal'); document.addEventListener('keydown', onEsc); document.addEventListener('focusin', keepIn); close.focus();
+      }
+      play(0);
+    }
+
     // 題型：fill 填空（把答案卡拉進空格）、sort 分類（把卡片拉進分類框）、
     //       choice 單選、multi 複選、pick 自由複選（沒有標準答案）、vote 自由單選（沒有標準答案）、
     //       grid 勾選表格（沒有標準答案）、open 自由書寫
@@ -279,7 +360,11 @@
                 b.appendChild(h('div', 'bin-t', lb));
                 z.dataset.bin = li;
                 b.appendChild(z);
-                if (it.bios) b.appendChild(h('div', 'why bio', it.bios[li]));  // 介紹：交卷後才顯示（同 .why）
+                if (it.bios) {  // 介紹和「看影片」：交卷後才顯示（同 .why）
+                  var bio = h('div', 'why bio', it.bios[li]);
+                  if (it.films && it.films[li]) bio.appendChild(filmButton(lb, it.films[li]));
+                  b.appendChild(bio);
+                }
                 bins.appendChild(b);
               });
               card.appendChild(bins);
@@ -568,6 +653,15 @@
           '來自台東，小時候家境不富裕，國中開始練舉重。很多人說女生力氣小，她卻在東京奧運拿下舉重金牌，還多次打破世界紀錄，被稱為「舉重女神」。',
           '在她的家鄉波蘭，女生不能上大學，她就自己存錢到法國巴黎讀書。她發現了鐳和釙兩種新元素，是第一位得到諾貝爾獎的女性，而且得了兩次，一次物理、一次化學。',
           '出生在伊拉克，設計的建築充滿彎彎的曲線。一開始她的設計常被說「蓋不出來」，但她沒有放棄，後來成為第一位得到普立茲克建築獎的女性。淡水的淡江大橋，就是她的事務所設計的。'
+        ], films: [
+          { id: 'F6r9ODYINkU', title: 'TVBS《看板人物》', segs: [[56, 161], [222, 347]] },
+          null,  // 林懷民：台視那支（_LM7SH7mEvg）被版權方擋住、不能在網頁播放，等換片
+          { id: 'pfc8yfLvff8', title: '從圍棋學會的三件事（104 掌聲）' },
+          // 頻道不開放嵌入，只能連到 YouTube 看
+          { link: 'https://www.youtube.com/watch?v=yW2uKqUYz_8', title: '前進里約的故事（Vamos Sports 翊起運動）' },
+          { id: 'Atwl4x_unnI', title: '居禮夫人的天資（TED-Ed）', noCc: true },
+          // 4:15 之後是電視台宣傳，不播
+          { id: '76G4DfIbanc', title: '札哈・哈蒂建築特展（TVBS 新聞）', segs: [[0, 255]] }
         ], why: '<ul class="fame">' +
           '<li><b>吳季剛</b>：服裝設計師。小時候就愛幫娃娃縫衣服，後來替美國第一夫人設計禮服。打破「男生不該玩娃娃、做衣服」。</li>' +
           '<li><b>林懷民</b>：舞蹈家。創辦臺灣的「雲門舞集」，帶著舞團到世界各地演出。打破「男生不跳舞」。</li>' +
@@ -697,6 +791,7 @@
             '學習單沒有這一站的題目（職業會在之後的單元再談），口頭討論即可。',
             '影片「TVBS《看板人物》吳季剛」播兩段：片段一 0:56–2:41、片段二 3:42–5:47（約 4 分鐘）。時間夠可以再播 6:50–7:06 媽媽的結語。',
             '影片參考答案：1. 幫娃娃縫製衣服（1:16–1:22）。2. 他堅持自己的興趣，沒有因為負面評論而放棄（4:29–4:50）。3.「我只有一件事做對了，就是沒有去阻止他」（4:21–4:29）。',
+            '名人牆交卷後，人物介紹下面有「看影片」。林懷民的影片還沒放（原本選的那支不能在網頁播放）；札哈・哈蒂播到 4:15（後面是電視台宣傳）；郭婞淳的頻道不開放嵌入，會開新分頁到 YouTube；居禮夫人已設定不顯示字幕。',
             '影片「三立新聞：因為是女孩！面對同工不同酬」播 0:00–2:35（後面是三立 APP 廣告，網頁會自動停）。原片是挪威金融工會為國際婦女節拍的實驗。影片裡「全球男女工資差別要消失還得等 170 年」是當時世界經濟論壇報告的估計，之後每年的報告數字會更新。',
             '影片參考答案：1. 一樣的工作（把藍球、紅球分開放），女生拿到的糖果卻比較少（0:24–1:30）。2. 男生說「她跟我一樣厲害，所以她應該拿到一樣多的獎賞」「不然這樣就不公平啦」（1:48–1:59）。3. 開放題：小孩一眼就看出不公平，大人卻常常習以為常（2:12–2:35）。',
             '闖關答案：1. 幫娃娃縫製衣服；2. 堅持自己的興趣；3. 吳季剛 服裝設計師、林懷民 舞蹈家、黑嘉嘉 圍棋職業棋士、郭婞淳 舉重選手、居禮夫人 科學家、札哈・哈蒂 建築師；4. 兩人做一樣的工作，女生拿到的糖果卻比較少；5. 做一樣的工作，卻因為性別拿到不一樣的薪水；6. 說「她跟我一樣厲害，應該拿一樣多」，把糖果分成一樣多；7. 開放題，他可能放棄天分，世界少了一位設計師，大人的支持會影響孩子敢不敢做自己；8. 開放題，特質要和職業有關。'
