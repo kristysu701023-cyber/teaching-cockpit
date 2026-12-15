@@ -3,6 +3,9 @@
 > 只留最近 2～3 次的進度；較舊的紀錄收工時搬到 Obsidian `教學駕駛艙｜歷程紀錄.md`。
 
 ## ⏯️ 目前做到哪
+- 2026-12-15（Claude Code）：`91b1dff` 推上線（推前 Antigravity 外部審查：可以推送）
+  - `units/tn-math-contest/`：各年度分頁題號都從第 1 題開始，原卷題號以「原卷：」小字保留；錨點改 `#q{年}-{n}`（舊的 `#q8` 這類連結會失效）。產生器在「國小數學競賽題目解答」專案。
+  - `units/g5-math-puzzles/`：第五單元 15 支解題影片換成重新配音版的新 YouTube ID（舊片尚未刪除）。
 - 2026-12-11（Claude）：**《夢的N次方》網站上線＋學習單完成**
   - 網站 `units/g6-dream-power/` 和首頁單元卡已推上 GitHub Pages，確認上線。
     - 五站：陳樹菊、馬拉拉、黃裕翔、劉大潭、馭風男孩威廉。
@@ -39,6 +42,6 @@
 - 生圖、排版、敏感度規則同前（見 AGENTS.md 與 Obsidian 歷程紀錄）。
 
 ## 🕐 最後更新
-- 時間：2026-12-11 16:05
-- 更新者：Claude @ LAPTOP-IUMJF2MM
-- Git push：✅ 已推 (a0fa3e0)
+- 時間：2026-12-15
+- 更新者：Claude Code @ LAPTOP-IUMJF2MM
+- Git push：待推（網頁 `91b1dff` 已推）
