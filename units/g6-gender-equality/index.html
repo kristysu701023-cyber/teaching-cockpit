@@ -38,6 +38,7 @@
     .ref-body { display: none; margin-top: 8px; background: #fff8e6; border-left: 4px solid #e0a82e; border-radius: 8px; padding: 10px 14px; color: var(--chalk); font-size: .92rem; line-height: 1.65; }
     .ref-wrap.open .ref-body { display: block; }
     .ref-note { font-size: .82rem; color: var(--chalk-dim); margin-top: 6px; }
+    .bin .bio { line-height: 1.7; }
     .why .fame { margin: 4px 0 8px; padding-left: 1.2em; }
     .why .fame li { margin: 4px 0; }
     .why .works { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; max-width: 760px; }
@@ -278,6 +279,7 @@
                 b.appendChild(h('div', 'bin-t', lb));
                 z.dataset.bin = li;
                 b.appendChild(z);
+                if (it.bios) b.appendChild(h('div', 'why bio', it.bios[li]));  // 介紹：交卷後才顯示（同 .why）
                 bins.appendChild(b);
               });
               card.appendChild(bins);
@@ -559,6 +561,13 @@
           ['舉重選手：打破「女生力氣小」', 3],
           ['科學家：打破「女生不適合科學」', 4],
           ['建築師：打破「建築是男人的工作」', 5]
+        ], bios: [
+          '小時候最喜歡玩娃娃、幫娃娃做衣服，有人覺得男生不該這樣，但媽媽一直支持他。長大後他到紐約當服裝設計師，美國第一夫人蜜雪兒‧歐巴馬在總統就職舞會上，就是穿他設計的禮服。',
+          '小時候看了一部舞蹈電影就愛上跳舞，長大後在 1973 年創立雲門舞集，是台灣第一個現代舞團。他讓世界看見男生也能用身體跳出力量和美，雲門也到很多國家演出。',
+          '很多人以為下棋、算計是男生比較擅長的事，但黑嘉嘉 14 歲就成為職業棋士，是台灣段位最高的女棋士。為了下棋，她每天練習好幾個小時，和男生女生的高手同場比賽。',
+          '來自台東，小時候家境不富裕，國中開始練舉重。很多人說女生力氣小，她卻在東京奧運拿下舉重金牌，還多次打破世界紀錄，被稱為「舉重女神」。',
+          '在她的家鄉波蘭，女生不能上大學，她就自己存錢到法國巴黎讀書。她發現了鐳和釙兩種新元素，是第一位得到諾貝爾獎的女性，而且得了兩次，一次物理、一次化學。',
+          '出生在伊拉克，設計的建築充滿彎彎的曲線。一開始她的設計常被說「蓋不出來」，但她沒有放棄，後來成為第一位得到普立茲克建築獎的女性。淡水的淡江大橋，就是她的事務所設計的。'
         ], why: '<ul class="fame">' +
           '<li><b>吳季剛</b>：服裝設計師。小時候就愛幫娃娃縫衣服，後來替美國第一夫人設計禮服。打破「男生不該玩娃娃、做衣服」。</li>' +
           '<li><b>林懷民</b>：舞蹈家。創辦臺灣的「雲門舞集」，帶著舞團到世界各地演出。打破「男生不跳舞」。</li>' +
