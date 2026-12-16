@@ -214,6 +214,18 @@
   .u5-stage.sm .u5-face > b { font-size: 1rem; }
   .u5-face > b { position: absolute; inset: 0; display: grid; place-items: center; font: 900 1.5rem var(--hand);
                  color: var(--ink); border: 2.5px solid var(--pen); border-radius: 3px; backface-visibility: visible; opacity: .9; }
+  .u5-edge { position: absolute; border-radius: 5px; }
+  .u5-edge.L { left: -5px; top: -2px; bottom: -2px; width: 10px; } .u5-edge.R { right: -5px; top: -2px; bottom: -2px; width: 10px; }
+  .u5-edge.U { top: -5px; left: -2px; right: -2px; height: 10px; } .u5-edge.D { bottom: -5px; left: -2px; right: -2px; height: 10px; }
+  .u5-edge.TL, .u5-edge.TR, .u5-edge.BR { width: 18px; height: 18px; border-radius: 50%; }
+  .u5-edge.TL { left: -9px; top: -9px; } .u5-edge.TR { right: -9px; top: -9px; } .u5-edge.BR { right: -9px; bottom: -9px; }
+  .eA { background: #D7263D; } .eB { background: #1E5FB3; } .eC { background: #1B7F4B; } .eD { background: #7B3FB5; } .eE { background: #A85400; }
+  .u5-far { position: absolute; width: 1px; height: 1px; } .u5-far.L { left: -30px; top: 50%; } .u5-far.R { right: -30px; top: 50%; }
+  .u5-far.U { top: -24px; left: 50%; } .u5-far.D { bottom: -24px; left: 50%; }
+  .u5-far.TL { left: -26px; top: -26px; } .u5-far.TR { right: -26px; top: -26px; } .u5-far.BR { right: -26px; bottom: -30px; }
+  .u5-stage.sm .u5-far.L { left: 10px; top: calc(100% + 17px); }   /* 窄螢幕左邊放不下，名牌改放在邊的下端 */
+  .u5-tag { position: absolute; z-index: 2; transform: translate(-50%, -50%); padding: 1px 7px; border-radius: 9px; border: 2px solid #fff; color: #fff;
+            font: 900 1.05rem var(--hand); line-height: 1.3; white-space: nowrap; pointer-events: none; }
   .u5-msg { text-align: center; font-weight: 900; font-size: 1.2rem; min-height: 1.8em; margin: 6px 0 0; }
   .u5-msg.ok { color: var(--green-ink); } .u5-msg.no { color: var(--red-ink); }
   .u5-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
@@ -1426,7 +1438,7 @@
 <!-- U5_JS_START -->
 <script>
 (function () {
-  var NETS = {"n1": ["1-4-1 型（1）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [0, -1]], null], "n2": ["1-4-1 型（2）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, -1]], null], "n3": ["1-4-1 型（3）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [2, -1]], null], "n4": ["1-4-1 型（4）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [3, -1]], null], "n5": ["1-4-1 型（5）", [[0, 0], [1, 0], [2, 0], [3, 0], [1, 1], [1, -1]], null], "n6": ["1-4-1 型（6）", [[0, 0], [1, 0], [2, 0], [3, 0], [1, 1], [2, -1]], null], "n7": ["2-3-1 型（1）", [[0, 0], [1, 0], [2, 0], [-1, 1], [0, 1], [0, -1]], null], "n8": ["2-3-1 型（2）", [[0, 0], [1, 0], [2, 0], [-1, 1], [0, 1], [1, -1]], null], "n9": ["2-3-1 型（3）", [[0, 0], [1, 0], [2, 0], [-1, 1], [0, 1], [2, -1]], null], "n10": ["2-2-2 階梯型", [[1, 1], [0, 2], [1, 2], [2, 1], [2, 0], [3, 0]], null], "n11": ["3-3 型", [[2, 1], [0, 1], [1, 1], [2, 0], [3, 0], [4, 0]], null], "q533": ["數5-3 二2：甲乙丙丁戊己", [[1, 0], [0, 1], [0, 0], [2, 0], [3, 0], [1, -1]], ["丙", "甲", "乙", "戊", "己", "丁"]], "q543": ["數5-4 二3：阿哲的正方體", [[1, 0], [1, 1], [0, 0], [2, 0], [2, -1], [3, -1]], ["乙", "3", "甲", "6", "丙", "5"]], "q553": ["數5-5 二3：邊 A 和誰重合", [[1, 1], [0, 2], [1, 2], [2, 1], [2, 0], [3, 0]], ["", "含A邊", "", "", "含B邊", ""]], "q554": ["數5-5 二4：A 點碰到誰", [[1, 0], [0, 1], [0, 0], [2, 0], [3, 0], [3, -1]], ["", "含A點", "含B點", "", "含C點", ""]], "q575": ["數5-7 第5題：數字展開圖", [[1, 0], [1, 1], [0, 0], [2, 0], [3, 0], [3, -1]], ["65", "38", "57", "21", "73", "50"]], "x1": ["✗ 數5-3 一7 (A)", [[2, 0], [0, 0], [1, 0], [2, 1], [3, 1], [3, 2]], null], "x2": ["✗ 數5-3 一7 (C)", [[0, 2], [1, 2], [2, 2], [3, 2], [0, 1], [0, 0]], null], "x3": ["✗ 數5-3 一7 (D)", [[2, 2], [0, 2], [1, 2], [3, 2], [2, 1], [2, 0]], null]};
+  var NETS = {"n1": ["1-4-1 型（1）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [0, -1]], null], "n2": ["1-4-1 型（2）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, -1]], null], "n3": ["1-4-1 型（3）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [2, -1]], null], "n4": ["1-4-1 型（4）", [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [3, -1]], null], "n5": ["1-4-1 型（5）", [[0, 0], [1, 0], [2, 0], [3, 0], [1, 1], [1, -1]], null], "n6": ["1-4-1 型（6）", [[0, 0], [1, 0], [2, 0], [3, 0], [1, 1], [2, -1]], null], "n7": ["2-3-1 型（1）", [[0, 0], [1, 0], [2, 0], [-1, 1], [0, 1], [0, -1]], null], "n8": ["2-3-1 型（2）", [[0, 0], [1, 0], [2, 0], [-1, 1], [0, 1], [1, -1]], null], "n9": ["2-3-1 型（3）", [[0, 0], [1, 0], [2, 0], [-1, 1], [0, 1], [2, -1]], null], "n10": ["2-2-2 階梯型", [[1, 1], [0, 2], [1, 2], [2, 1], [2, 0], [3, 0]], null], "n11": ["3-3 型", [[2, 1], [0, 1], [1, 1], [2, 0], [3, 0], [4, 0]], null], "q533": ["數5-3 二2：甲乙丙丁戊己", [[1, 0], [0, 1], [0, 0], [2, 0], [3, 0], [1, -1]], ["丙", "甲", "乙", "戊", "己", "丁"]], "q543": ["數5-4 二3：阿哲的正方體", [[1, 0], [1, 1], [0, 0], [2, 0], [2, -1], [3, -1]], ["乙", "3", "甲", "6", "丙", "5"]], "q553": ["數5-5 二3：邊 A 和誰重合", [[1, 1], [0, 2], [1, 2], [2, 1], [2, 0], [3, 0]], ["", "", "", "", "", ""]], "q554": ["數5-5 二4：A 點碰到誰", [[1, 0], [0, 1], [0, 0], [2, 0], [3, 0], [3, -1]], ["", "", "", "", "", ""]], "q575": ["數5-7 第5題：數字展開圖", [[1, 0], [1, 1], [0, 0], [2, 0], [3, 0], [3, -1]], ["65", "38", "57", "21", "73", "50"]], "x1": ["✗ 數5-3 一7 (A)", [[2, 0], [0, 0], [1, 0], [2, 1], [3, 1], [3, 2]], null], "x2": ["✗ 數5-3 一7 (C)", [[0, 2], [1, 2], [2, 2], [3, 2], [0, 1], [0, 0]], null], "x3": ["✗ 數5-3 一7 (D)", [[2, 2], [0, 2], [1, 2], [3, 2], [2, 1], [2, 0]], null]}, EDGES = {"q553": [[1, "L", "A"], [4, "D", "B"], [5, "D", "C"], [5, "R", "D"], [5, "U", "E"]], "q554": [[1, "TL", "A"], [2, "BR", "B"], [4, "TL", "C"], [4, "TR", "D"], [5, "BR", "E"]]};
   var pick = document.getElementById("fold-pick");
   if (!pick) return;
   var PALETTE = ["#FFD6DC", "#CFE5FF", "#E4D6FF", "#D3F2DC", "#FFF1A8", "#FFDDBF"];
@@ -1458,10 +1470,11 @@
   function Folder(box) {
   var scene = box.querySelector(".u5-scene"), stage = box.querySelector(".u5-stage");
   var slider = box.querySelector(".fold-t"), msg = box.querySelector(".u5-msg"), pair = box.querySelector(".fold-pair");
-  var faces = [], rx = -24, ry = 28, cur;
+  var faces = [], tags = [], rx = -24, ry = 28, cur;
   function size() { return stage.clientWidth < 500 ? 58 : 92; }
   function build(k) {
     cur = k; scene.innerHTML = ""; faces = [];
+    tags.forEach(function (g) { g.tag.remove(); }); tags = [];
     var cells = NETS[k][1], labels = NETS[k][2], S = size();
     // 面的大小只由這裡決定（CSS 讀 --fs），避免 CSS 斷點和 JS 算的格距不一致而重疊或裂開
     stage.style.setProperty("--fs", S + "px"); stage.classList.toggle("sm", S < 70);
@@ -1500,10 +1513,47 @@
         el[key(c)].appendChild(d); el[kk] = d; faces.push({ el: d, dir: s[2] });
       });
     }
+    // 題目指定的邊（粗線）或點（圓點）：貼在那一面上跟著摺，名牌浮在最上層、永遠正著看
+    (EDGES[k] || []).forEach(function (e) {
+      var bar = document.createElement("i"), far = document.createElement("i"), tag = document.createElement("span");
+      bar.className = "u5-edge " + e[1] + " e" + e[2]; far.className = "u5-far " + e[1];
+      el[key(cells[e[0]])].appendChild(bar); el[key(cells[e[0]])].appendChild(far);
+      tag.className = "u5-tag e" + e[2]; tag.textContent = (e[1].length > 1 ? "點" : "邊") + e[2]; stage.appendChild(tag);
+      tags.push({ bar: bar, far: far, tag: tag });
+    });
     faces.ok = ok; paint(); update();
   }
   function paint() {
     scene.querySelectorAll(".u5-face > b").forEach(function (b) { b.style.background = pair.checked ? b.dataset.pair : b.dataset.base; });
+  }
+  function placeTags() {
+    if (!tags.length) return;
+    var sr = stage.getBoundingClientRect();
+    if (!sr.width || !sr.height) return;   // 收合中量不到位置，等顯示時 ResizeObserver 再算
+    function at(e) { var q = e.getBoundingClientRect(); return [q.left + q.width / 2 - sr.left - stage.clientLeft, q.top + q.height / 2 - sr.top - stage.clientTop]; }
+    // 攤平時名牌在那條邊（那個點）的外側；越摺越往正方體外面移，才不會蓋住線和點
+    var t = slider.value / 100, cx = stage.clientWidth / 2, cy = stage.clientHeight / 2;
+    var ps = tags.map(function (g) {
+      var m = at(g.bar), f = at(g.far), vx = m[0] - cx, vy = m[1] - cy, len = Math.hypot(vx, vy);
+      if (len < 1) return f;
+      return [f[0] * (1 - t) + (m[0] + vx / len * 42) * t, f[1] * (1 - t) + (m[1] + vy / len * 42) * t];
+    });
+    // 重合的邊或點，名牌會擠在一起：往重疊較少的方向推開，每個都看得到
+    var W = tags.map(function (g) { return g.tag.offsetWidth; }), H = 32;
+    function keep(p, i) { p[0] = Math.max(W[i] / 2 + 3, Math.min(sr.width - W[i] / 2 - 3, p[0])); p[1] = Math.max(18, Math.min(sr.height - 18, p[1])); }
+    ps.forEach(keep);
+    for (var n = 0, hit = true; hit && n < 40; n++) {
+      hit = false;
+      for (var i = 0; i < ps.length; i++) for (var j = i + 1; j < ps.length; j++) {
+        var dx = ps[j][0] - ps[i][0], dy = ps[j][1] - ps[i][1], ox = (W[i] + W[j]) / 2 + 4 - Math.abs(dx), oy = H - Math.abs(dy);
+        if (ox < .5 || oy < .5) continue;
+        var ax = ox <= oy ? 0 : 1, m = (ax ? oy * (dy < 0 ? -1 : 1) : ox * (dx < 0 ? -1 : 1)) / 2;
+        ps[i][ax] -= m; ps[j][ax] += m; keep(ps[i], i); keep(ps[j], j); hit = true;
+      }
+    }
+    tags.forEach(function (g, i) {
+      g.tag.style.left = ps[i][0] + "px"; g.tag.style.top = ps[i][1] + "px";
+    });
   }
   function update() {
     var t = slider.value / 100, a = 90 * t, S = faces[0].S;
@@ -1516,9 +1566,11 @@
       if (f.dir === "D") st.transform = "rotateX(" + (-a) + "deg)";
     });
     scene.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+    placeTags();
     if (t >= 1) { msg.textContent = faces.ok ? "✅ 可以摺成正方體！" : "❌ 有兩個面疊在一起，還缺一個面，摺不成正方體。"; msg.className = "u5-msg " + (faces.ok ? "ok" : "no"); }
     else { msg.textContent = t > 0 ? "摺疊中……" : "先猜猜看：這個展開圖可以摺成正方體嗎？"; msg.className = "u5-msg"; }
   }
+  if (window.ResizeObserver) new ResizeObserver(placeTags).observe(stage);
   slider.addEventListener("input", update);
   pair.addEventListener("change", paint);
   var timer = null, playBtn = box.querySelector(".fold-play");
