@@ -112,6 +112,14 @@
     .breath-title { font-size: 1.15rem; font-weight: 700; color: #224b45; }
     .breath-phase { font-size: 1.05rem; font-weight: 700; color: #2b645c; min-height: 1.6em; }
     .breath-sub { color: #485e5a; font-size: .94rem; line-height: 1.55; }
+
+    /* YouTube 封面：用影片內的畫面＋播放鈕，點了才載入（避開原縮圖上的字） */
+    .video-wrap { position: relative; border-radius: 8px; overflow: hidden; background: #000; }
+    .yt-lite { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: #000 center / cover no-repeat; }
+    .yt-btn { position: absolute; left: 50%; top: 50%; width: 76px; height: 54px; margin: -27px 0 0 -38px; background: #FF0033; border-radius: 14px; transition: transform .15s; }
+    .yt-btn::after { content: ""; position: absolute; left: 30px; top: 15px; border-style: solid; border-width: 12px 0 12px 21px; border-color: transparent transparent transparent #fff; }
+    .yt-lite:hover .yt-btn, .yt-lite:focus-visible .yt-btn { transform: scale(1.1); }
+    .yt-lite:focus-visible { outline: 4px solid #f2c94c; outline-offset: -6px; }
   </style>
 </head>
 <body>
@@ -735,13 +743,27 @@
       sync();
     }
 
-    function addVideo(secId, ytId, start, title, questions, end, extra, answers) {
+    /* thumb：有給就改用封面（i.ytimg.com 的影片內畫面）＋播放鈕，點了才載入播放器 */
+    function addVideo(secId, ytId, start, title, questions, end, extra, answers, thumb) {
       var sec = document.getElementById(secId), task = sec && Array.prototype.filter.call(sec.querySelectorAll('h3'), function (t) { return t.textContent === '動手操作'; })[0];
       if (!task) return;
       var rangeTxt = (start || end) ? '（播放 ' + mmss(start || 0) + '–' + (end ? mmss(end) : '結尾') + '）' : '';
       var wrap = document.createElement('div');
-      wrap.innerHTML = '<h3>影片時間：' + title + rangeTxt + '</h3><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0' + (start ? '&start=' + start : '') + (end ? '&end=' + end : '') + (extra || '') + '" title="' + title + '" loading="lazy" allowfullscreen></iframe></div>' +
+      var src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0' + (start ? '&start=' + start : '') + (end ? '&end=' + end : '') + (extra || '');
+      var player = thumb
+        ? '<button type="button" class="yt-lite" aria-label="播放影片：' + title + '" style="background-image:url(https://i.ytimg.com/vi/' + ytId + '/' + thumb + '.jpg)"><span class="yt-btn" aria-hidden="true"></span></button>'
+        : '<iframe src="' + src + '" title="' + title + '" loading="lazy" allowfullscreen></iframe>';
+      wrap.innerHTML = '<h3>影片時間：' + title + rangeTxt + '</h3><div class="video-wrap">' + player + '</div>' +
         (questions ? '<div class="m-item" style="margin-top:10px"><div class="m-q">邊看邊想</div><div>' + questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('<br>') + '</div></div>' : '');
+      var btn = wrap.querySelector('.yt-lite');
+      if (btn) btn.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = src + '&autoplay=1&playsinline=1';
+        f.title = title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        btn.replaceWith(f);
+      });
       attachVideoAnswers(wrap.querySelector('.m-item'), answers);
       while (wrap.firstChild) sec.insertBefore(wrap.firstChild, task);
     }
@@ -758,7 +780,7 @@
       '參考想法：流淚不是軟弱，而是大腦與身體幫助情緒恢復平衡、自我療癒的自然保護機制！'
     ]);
 
-    addVideo('sec2', 'NxhtZmOkWbY', 12, '當情緒升起，你控制得住嗎？三隻小豬實戰給你看（青春愛讀書）第 1 段', null, 284);
+    addVideo('sec2', 'NxhtZmOkWbY', 12, '當情緒升起，你控制得住嗎？三隻小豬實戰給你看（青春愛讀書）第 1 段', null, 284, null, null, 'maxres2');
     addVideo('sec2', 'NxhtZmOkWbY', 294, '當情緒升起，你控制得住嗎？三隻小豬實戰給你看（青春愛讀書）第 2 段', [
       '小紅帽和三隻小豬遇到大野狼時，誰沒有出現「恐懼」的情緒？這說明情緒最初的功能是什麼？',
       '大腦裡負責拉響情緒警鈴的是哪個部位？負責理智邏輯思考、調節情緒反應的又是哪個部位？',
@@ -767,7 +789,7 @@
       '小紅帽沒有恐懼而陷入危險，三隻小豬因為恐懼而蓋房子保護自己；說明情緒最初的功能是為了「保護我們生存」。',
       '「杏仁核」負責發出情緒警鈴；「前額葉」負責理智思考、調節並安撫過度反應的杏仁核。',
       '大野狼的杏仁核過度運作、憤怒蓋過了前額葉的理智訊號。豬小弟的方法：① 意識並說出自己的情緒（「我知道我在焦慮，但水泥屋很堅固」）→ ② 先不做後悔的決定 → ③ 用「深呼吸急凍槍」讓杏仁核冷靜 → ④ 專心做具體的事轉移焦慮。'
-    ]);
+    ], 'maxres2');
 
     addVideo('sec3', 'ZQnMlFCHJLA', 0, '情緒起伏大，該怎麼辦？（兒福聯盟 × 臺灣吧）第 1 段', null, 104);
     addVideo('sec3', 'ZQnMlFCHJLA', 109, '情緒起伏大，該怎麼辦？（兒福聯盟 × 臺灣吧）第 2 段', [
