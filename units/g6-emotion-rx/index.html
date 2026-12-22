@@ -50,7 +50,7 @@
 
     /* 拖曳答案卡 */
     .fill-text { line-height: 2.4; }
-    .blank { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 6em; min-height: 44px; vertical-align: middle; margin: 0 4px; padding: 1px; border: 2px dashed var(--blue); background: #f4f8fd; border-radius: 999px; }
+    .blank { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 6em; min-height: 44px; vertical-align: middle; margin: 0 4px; padding: 1px; border: 2px dashed var(--blue); background: #f4f8fd; border-radius: 8px; }
     .blank .chip-d { margin: 0; }
     .blank:empty::after { content: '　'; }
     .blank:not(:empty) { min-width: 0; min-height: 0; padding: 0; border-color: transparent; background: none; }
@@ -61,7 +61,7 @@
     .blank.wrong:empty { border-color: var(--pink); border-style: solid; background: #fbe5e3; }
     .bank { display: flex; flex-wrap: wrap; gap: 8px; min-height: 56px; padding: 10px; border: 2px dashed var(--line); border-radius: 10px; background: var(--board); }
     .done .bank:empty { display: none; }
-    .chip-d { min-height: 40px; padding: 4px 14px; border-radius: 999px; border: 1.5px solid var(--blue); background: #e3eefa; color: var(--chalk); font: inherit; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+    .chip-d { min-height: 40px; padding: 4px 14px; border-radius: 8px; border: 1.5px solid var(--blue); background: #e3eefa; color: var(--chalk); font: inherit; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
     body.dragging, body.dragging * { user-select: none; -webkit-user-select: none; cursor: grabbing; }
     .chip-d.sel { outline: 3px solid var(--yellow); outline-offset: 2px; }
     .chip-d.lift { opacity: .35; }
@@ -78,7 +78,8 @@
     .bins.flow .bin { flex: 1 1 0; min-width: 0; }
     .flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--title); font-size: 1.5rem; font-weight: 700; flex: 0 0 auto; }
     @media (max-width: 680px) { .bins.flow { flex-direction: column; } .flow-arrow { transform: rotate(90deg); } }
-    .binzone { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 92px; padding: 6px; border-radius: 8px; background: var(--board-3); }
+    .binzone { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-height: 92px; padding: 6px; border-radius: 8px; background: var(--board-3); }
+    .binzone .chip-d { width: 100%; text-align: center; line-height: 1.4; padding: 6px 10px; }
 
     /* 第三站特色互動：4-2-6 慢吐深呼吸光圈計時器 */
     .breath-card {
